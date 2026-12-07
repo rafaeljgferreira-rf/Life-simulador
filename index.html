@@ -111,7 +111,18 @@ li{grid-template-columns:36px minmax(0,1fr)}
     <p class="sub">Consulta um tema para veres as regras e os custos.</p>
 <details class="help-topic"><summary>🎮 Como jogar</summary><p><b>Como jogar:</b> Avança um ano de cada vez. Estuda, trabalha, gere as despesas e toma decisões nos eventos. A saúde e a felicidade influenciam a tua vida.</p><p><b>Saúde, Felicidade e Inteligência:</b> Mantém os teus atributos elevados praticando exercício, cuidando de ti e estudando.</p><p>Avançar um ano atualiza rendimentos, despesas, investimentos e acontecimentos. Usa os separadores para tomar decisões antes de avançar.</p></details>
 <details class="help-topic"><summary>💾 Guardar e recuperar progresso</summary><p>O progresso é guardado automaticamente neste dispositivo. Exporta uma cópia antes de atualizar a aplicação ou mudar de telemóvel.</p><p><b>Exportar:</b> descarrega um ficheiro JSON com o progresso.</p><p><b>Importar:</b> seleciona uma cópia JSON anteriormente exportada. A importação substitui o progresso atual após confirmação.</p><div class="row"><button onclick="exportGame()">Exportar jogo</button><button onclick="document.getElementById('importGameFile').click()">Importar jogo</button><input id="importGameFile" type="file" accept=".json,application/json" hidden></div></details>
-<details class="help-topic"><summary>💼 Carreira e formação</summary><p><b>V9:</b> Formação profissional (500 € ajustados à inflação), esforço e descanso estão disponíveis uma vez por ano. Desempenho melhora a probabilidade de aumento e promoção; stress elevado prejudica saúde e felicidade. Recessão e desempenho baixo aumentam o risco de despedimento. Novos percursos: PSP, GNR, PJ, bombeiros, ensino, magistratura, desporto e emergência pré-hospitalar. Cursos, requisitos, postos e salários são simplificações do jogo, não concursos oficiais. Os novos percursos começam no primeiro cargo após formação.</p><p><b>Desemprego e Subsídio:</b> Deixar de trabalhar após os 18 anos não dá rendimento automático. Só recebes subsídio de desemprego se tiveres trabalhado pelo menos 1 ano (65% do último salário, sujeito a limite). O subsídio não é uma pensão de reforma.</p><p><b>Carreira Militar:</b> Militares não recebem aumentos salariais por assumirem responsabilidades adicionais. A progressão de patente exige 3 a 5 anos de serviço no posto atual.</p><p><b>Trabalho e impostos:</b> Os salários indicados são brutos anuais. O jogo usa uma taxa simplificada de 20% sobre rendimentos tributáveis, que não reproduz os escalões reais de IRS.</p><p>Podes fazer até 3 candidaturas por ano. Os cursos mostram duração, preço e inteligência exigida. A Academia Militar admite civis até aos 21 anos; a via de praças e sargentos até aos 24. A carreira militar exige saúde superior a 70. As promoções civis exigem experiência e avaliação positiva; consulta o próximo cargo no menu Progressão. Na política, cada campanha custa 4 000 € e existe uma candidatura por ano.</p></details>
+<details class="help-topic"><summary>💼 Carreira e formação</summary><p><b>V9:</b> Formação profissional (500 € ajustados à inflação), esforço e descanso estão disponíveis uma vez por ano. Desempenho melhora a probabilidade de aumento e promoção; stress elevado prejudica saúde e felicidade. Recessão e desempenho baixo aumentam o risco de despedimento nas carreiras civis empresariais. Novos percursos: PSP, GNR, PJ, bombeiros, ensino e magistratura. Cursos, requisitos, postos e salários são simplificações do jogo, não concursos oficiais. Os novos percursos começam no primeiro cargo após formação. PSP e GNR seguem as regras específicas no tema abaixo.</p><p><b>Desemprego e Subsídio:</b> Deixar de trabalhar após os 18 anos não dá rendimento automático. Só recebes subsídio de desemprego se tiveres trabalhado pelo menos 1 ano (65% do último salário, sujeito a limite). O subsídio não é uma pensão de reforma.</p><p><b>Carreira Militar:</b> Militares não recebem aumentos salariais por assumirem responsabilidades adicionais. A progressão de patente exige 3 a 5 anos de serviço no posto atual.</p><p><b>Trabalho e impostos:</b> Os salários indicados são brutos anuais. O jogo usa uma taxa simplificada de 20% sobre rendimentos tributáveis, que não reproduz os escalões reais de IRS.</p><p>Podes fazer até 3 candidaturas por ano. Os cursos mostram duração, preço e inteligência exigida. A Academia Militar admite civis até aos 21 anos; a via de praças e sargentos até aos 24. A carreira militar exige saúde superior a 70. As promoções civis exigem experiência e avaliação positiva; consulta o próximo cargo no menu Progressão. Na política, cada campanha custa 4 000 € e existe uma candidatura por ano.</p></details>
+<details class="help-topic"><summary>👮 PSP e GNR — carreiras e salários</summary>
+<p><b>PSP:</b> Agente → agente principal (6 anos) → agente coordenador (14 anos como principal). Com 5 anos de serviço podes concorrer ao Curso de Formação de Chefes (1 ano), sem ter de ser agente coordenador. Chefe → chefe principal → chefe coordenador (8 anos em cada categoria). Oficiais: ingresso pelo ISCPSI, do subcomissário ao superintendente-chefe.</p>
+<p><b>GNR:</b> Guarda → guarda principal (8 anos) → cabo (8) → cabo-chefe (7) → cabo-mor (5). Com 3 anos de serviço e menos de 40 anos, podes concorrer ao Curso de Formação de Sargentos (2 anos; furriel é graduação durante a formação). Segundo-sargento → primeiro-sargento (4) → sargento-ajudante (7) → sargento-chefe (5) → sargento-mor (4). Oficiais: formação pela Academia Militar, de alferes a tenente-general; os últimos postos dependem de nomeação.</p>
+<p><b>Ingresso:</b> agentes PSP dos 18 aos 34 anos; guardas GNR dos 18 aos 26. Oficiais: civis PSP até aos 20 e GNR até aos 21; para candidatos internos aplicam-se limites específicos (simplificados no jogo). Exige saúde acima de 70.</p><p><b>Salários:</b> base mensal das tabelas DGAEP de 2026 + suplemento geral de risco de 20% da base e 400 €; 14 pagamentos anuais. Não são incluídos suplementos de patrulha, turnos, alimentação nem outros suplementos variáveis. A inflação do jogo atualiza estes valores. As posições remuneratórias e concursos são simplificados (4 anos com desempenho favorável por posição; formação e avaliação simulam requisitos legais). As promoções não são garantidas; não há aumentos negociados nem despedimentos empresariais na PSP/GNR. A reforma mantém a regra geral do jogo.</p>
+<p><b>Remunerações de referência:</b> base e total bruto anual na primeira posição (2026).</p><div id="securityPayTable"></div><p><b>Fontes:</b> <a href="https://www.dgaep.gov.pt/upload/catalogo/SRAP_2026_0211.pdf" target="_blank" rel="noopener">DGAEP — SRAP 2026, pp. 21–23</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-114584637" target="_blank" rel="noopener">Estatuto PSP</a>; <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/30-2017-106642828" target="_blank" rel="noopener">Estatuto GNR</a>; <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/50-a-2024-885585347" target="_blank" rel="noopener">Suplemento de risco</a>.</p></details>
+<details class="help-topic"><summary>⚖️ Magistratura e Polícia Judiciária</summary>
+<p><b>PJ:</b> licenciatura, concurso (até 30 anos na via civil), formação IPJCC (aproximada a um ano, com bolsa do nível 8). Após nomeação, período experimental de um ano e acesso à segunda posição remuneratória. Inspetor → inspetor-chefe (7 anos) → coordenador de investigação criminal (4 anos) → coordenador superior (5 anos). As promoções dependem de concurso, avaliação de mérito e formação adequada.</p>
+<p><b>Magistraturas:</b> Direito e parte curricular do mestrado (5 anos no jogo), concurso CEJ, dois anos como auditor de justiça com bolsa e um ano de estágio remunerado. Judicial: juiz de direito → juiz desembargador → juiz conselheiro. Ministério Público: procurador da República → procurador-geral-adjunto. Juízos especializados são colocações opcionais, não novas categorias. Presidente do STJ, procurador-geral da República e direção da PJ são cargos específicos, não promoções automáticas.</p>
+<p><b>Salários:</b> bases oficiais de 2026 em 14 pagamentos anuais. PJ: suplemento de missão de 1 071,48 €/mês para inspetores e coordenadores. Magistrados nomeados: assume-se que não existe habitação oficial e inclui-se compensação de 875 €/mês (não aplicada à formação/estágio por simplificação). Escalões por antiguidade dos magistrados; restantes posições da PJ após 4 anos de avaliação favorável no jogo. O concurso para Relação/MP exige mérito e vagas; 15 anos de serviço e 5 anos na Relação para o Supremo são limites de jogabilidade, não mínimos legais fixos. Requisitos de saúde, formação e concursos são simplificados. Mantém-se a reforma do jogo aos 66 anos.</p>
+<div id="justicePayTable"></div>
+<p><b>Fontes:</b> <a href="https://www.dgaep.gov.pt/upload/catalogo/SRAP_2026_0211.pdf" target="_blank" rel="noopener">DGAEP — SRAP 2026 (pp. 9, 24 e 35)</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2019-205105236" target="_blank" rel="noopener">Estatuto PJ</a>; <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-c-2023-835994079" target="_blank" rel="noopener">Suplemento PJ</a>; <a href="https://cej.justica.gov.pt/Ingresso/Ingresso-nas-magistraturas" target="_blank" rel="noopener">CEJ</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/1985-34488375" target="_blank" rel="noopener">Estatuto judicial</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2019-127728219" target="_blank" rel="noopener">Estatuto MP</a>.</p></details>
 <details class="help-topic"><summary>🏦 Economia, banco e reforma</summary><p><b>Economia:</b> A partir dos 18 anos, inflação e ciclos económicos alteram preços, rendas, salários civis e resultados de mercado e negócios. O banco oferece crédito pessoal a cinco anos; saldo negativo paga juros de 12% ao ano. Modelo simplificado para o jogo.</p><p><b>Reforma & Acumulação:</b> Ao reformar-te (66 anos ou 62 nas Forças Armadas), recebes uma pensão baseada na média dos salários reais e nos anos de descontos (2% por ano, máximo 80%). Se voltares a trabalhar depois de reformado, o novo salário acumula com a pensão!</p><p>O crédito pessoal tem taxa fixa, prazo de cinco anos e limite de esforço de 35% do salário e pensão brutos, contando os encargos de créditos existentes. Não é concedido com saldo negativo.</p></details>
 <details class="help-topic"><summary>📈 Investimentos e empresas</summary><p><b>Investimentos e negócios:</b> Os resultados mudam anualmente e podes perder dinheiro. A partir dos 20 anos podes abrir várias empresas. Cada uma tem capital inicial, faturação, custos operacionais, risco e valor de venda. Os lucros são estimativas, não garantias. Cada empresa tem funcionários, filiais, reputação, caixa e dívida próprios. Contratar aumenta capacidade e custos; publicidade melhora vendas durante um ano. Gerentes reduzem risco e sobrecarga. Podes distribuir 0%, 50% ou 100% do resultado disponível após imposto simplificado de 20% e serviço da dívida. O restante fica na caixa da empresa e pode financiar expansão. O crédito empresarial tem taxa fixa e amortização anual; o proprietário responde pela dívida residual. Ações de gestão limitadas a uma vez por ano por empresa e tipo de ação.</p><p>Podes abrir várias empresas do mesmo tipo. Faturação não é lucro. O capital inicial é pago com dinheiro pessoal. Consulta a previsão e os resultados do último ano antes de expandir. A publicidade dura um ano. A caixa empresarial e o saldo pessoal são distintos.</p></details>
 <details class="help-topic"><summary>❤️ Relações e família</summary><p><b>Relações & Coabitação:</b> Podes viver com o parceiro e partilhar o orçamento familiar. Os filhos aumentam as despesas.</p><p><b>Despesas da Casa & Filhos:</b> Água e luz variam com o tamanho do imóvel. O supermercado aumenta se o parceiro mora contigo e pelo número de filhos (custo médio anual ajustado à realidade de Portugal: 4.800€/ano por filho).</p><p>A procura de relação está disponível a partir dos 16 anos. Viver juntos e casar exige 18 anos. Os casamentos custam 4 000 € ou 15 000 €. O investimento na educação dos filhos está disponível dos 6 aos 24 anos, uma vez por ano. A compensação por divórcio é calculada sobre metade do património na comunhão geral, metade do aumento patrimonial na comunhão de adquiridos e zero na separação de bens. A pensão de alimentos é de 1 200 € por filho menor por ano, ajustada à inflação.</p><p>O parceiro contribui com 40% do salário bruto para o agregado e poupa 10% separadamente. A separação aplica uma compensação em dinheiro conforme o regime escolhido; a pensão de alimentos é simplificada. O testamento atribui um terço ao filho escolhido. Com vários herdeiros, os bens são convertidos em dinheiro; com herdeiro único, os ativos e dívidas são transmitidos. Estas regras são modelos de jogo, não legislação portuguesa.</p></details>
@@ -166,7 +177,7 @@ coz:{n:"Cozinha (curso profissional)",req:0,yrs:2,cost:0,sup:false,ico:"🍳"},
 inf:{n:"Informática (curso profissional)",req:0,yrs:2,cost:0,sup:false,ico:"💻"}
 };
 
-Object.assign(COURSES,{"psp":{"n":"Formação PSP","req":45,"yrs":1,"cost":0,"sup":false,"ico":"👮"},"gnr":{"n":"Formação GNR","req":45,"yrs":1,"cost":0,"sup":false,"ico":"👮"},"pj":{"n":"Investigação criminal","req":65,"yrs":4,"cost":3500,"sup":true,"ico":"🔎"},"bom":{"n":"Formação de bombeiro","req":30,"yrs":1,"cost":0,"sup":false,"ico":"🚒"},"edu":{"n":"Ensino","req":55,"yrs":5,"cost":4500,"sup":true,"ico":"📚"},"mag":{"n":"Magistratura","req":75,"yrs":7,"cost":6000,"sup":true,"ico":"⚖️"},"desp":{"n":"Formação desportiva","req":30,"yrs":2,"cost":1000,"sup":false,"ico":"⚽"},"inem":{"n":"Emergência pré-hospitalar","req":45,"yrs":2,"cost":1000,"sup":false,"ico":"🚑"}});
+Object.assign(COURSES,{"psp":{"n":"Formação PSP","req":45,"yrs":1,"cost":0,"sup":false,"ico":"👮"},"gnr":{"n":"Formação GNR","req":45,"yrs":1,"cost":0,"sup":false,"ico":"👮"},"pj":{"n":"Investigação criminal","req":65,"yrs":4,"cost":3500,"sup":true,"ico":"🔎"},"bom":{"n":"Formação de bombeiro","req":30,"yrs":1,"cost":0,"sup":false,"ico":"🚒"},"edu":{"n":"Ensino","req":55,"yrs":5,"cost":4500,"sup":true,"ico":"📚"},"mag":{"n":"Magistratura","req":75,"yrs":7,"cost":6000,"sup":true,"ico":"⚖️"}});
 const JOBS={
 pt:[["Caixa de supermercado",4500],["Ajudante de café",4000],["Estafeta",5000]],
 none:[["Empregado de loja",14000],["Motorista",16000],["Operário fabril",14500],["Rececionista",14200],["Pedreiro",17000],["Cabeleireiro",14000],["Padeiro",14500],["Segurança",14000],["Agricultor",13500],["Motorista de táxi",15500],["Empregado de mesa",13500],["Operador de call center",14500],["Jardineiro",13500],["Canalizador",19000],["Mecânico automóvel",17500],["Operador de armazém",14500]],
@@ -205,7 +216,203 @@ const CAREER_LADDERS={
   coz:[["Ajudante de cozinha",13000],["Cozinheiro",16000],["Subchefe de cozinha",21000],["Chefe de cozinha",27000],["Chef executivo",36000]],
   inf:[["Técnico de suporte júnior",18000],["Técnico de informática",22000],["Programador",30000],["Programador sénior",39000],["Diretor de engenharia",50000]]
 };
-Object.assign(CAREER_LADDERS,{"psp":[["Agente PSP",19000],["Agente principal PSP",23000],["Chefe PSP",29000]],"gnr":[["Guarda GNR",19000],["Guarda principal GNR",23000],["Cabo GNR",27000],["Sargento GNR",32000]],"pj":[["Inspetor PJ estagiário",24000],["Inspetor PJ",34000],["Inspetor-chefe PJ",45000]],"bom":[["Bombeiro profissional",16000],["Bombeiro de 1.ª",21000],["Chefe de equipa",27000]],"edu":[["Professor contratado",23000],["Professor do quadro",30000],["Professor sénior",42000]],"mag":[["Auditor de justiça",22000],["Magistrado",42000],["Magistrado sénior",65000]],"desp":[["Atleta de clube local",14000],["Atleta profissional",30000],["Atleta de elite",75000]],"inem":[["Técnico de emergência júnior",17000],["Técnico de emergência",22000],["Coordenador de emergência",29000]]});
+Object.assign(CAREER_LADDERS,{"pj":[["Inspetor PJ estagiário",24000],["Inspetor PJ",34000],["Inspetor-chefe PJ",45000]],"bom":[["Bombeiro profissional",16000],["Bombeiro de 1.ª",21000],["Chefe de equipa",27000]],"edu":[["Professor contratado",23000],["Professor do quadro",30000],["Professor sénior",42000]],"mag":[["Auditor de justiça",22000],["Magistrado",42000],["Magistrado sénior",65000]]});
+// DGAEP SRAP 2026, pp. 21–23. Bases mensais por posição remuneratória.
+const SECURITY={
+ psp:[
+ ["Agente PSP",[1074.56,1130.72,1236,1288.62,1341.25,1393.88,1446.51]],
+ ["Agente principal PSP",[1446.51,1499.15,1551.78,1604.41,1657.04,1709.68]],
+ ["Agente coordenador PSP",[1709.68,1762.31]],
+ ["Chefe PSP",[1551.78,1604.41,1657.04,1709.68,1762.31,1867.57]],
+ ["Chefe principal PSP",[1974.41,2028.62,2082.84,2137.05,2191.27]],
+ ["Chefe coordenador PSP",[2191.27,2245.48]]
+ ],
+ gnr:[
+ ["Guarda GNR",[1074.56,1130.72,1183.35,1236,1288.62,1341.25,1393.88,1446.51]],
+ ["Guarda principal GNR",[1236,1288.62,1341.25,1393.88,1446.51,1499.15]],
+ ["Cabo GNR",[1393.88,1499.15,1551.78,1604.41,1657.04]],
+ ["Cabo-chefe GNR",[1604.41,1657.04,1709.68]],
+ ["Cabo-mor GNR",[1709.68,1762.31]],
+ ["Segundo-sargento GNR",[1499.15,1551.78]],
+ ["Primeiro-sargento GNR",[1604.41,1657.04,1709.68,1762.31]],
+ ["Sargento-ajudante GNR",[1814.94,1867.57,1920.20,1974.41,2028.62]],
+ ["Sargento-chefe GNR",[2028.62,2082.84,2137.05,2191.27]],
+ ["Sargento-mor GNR",[2191.27,2353.90]]
+ ],
+ pspo:[
+ ["Subcomissário PSP",[1762.31,1867.57,1920.20,1974.41,2028.62,2137.05,2191.27]],
+ ["Comissário PSP",[2245.48,2299.69,2353.90,2408.11,2462.31,2516.53]],
+ ["Subintendente PSP",[2570.73,2624.97,2734.36,2790.67,2847.25]],
+ ["Intendente PSP",[2904.18,2961.89,3077.29,3134.97,3192.67]],
+ ["Superintendente PSP",[3308.07,3538.86,3769.65,3827.36]],
+ ["Superintendente-chefe PSP",[3942.76,4173.55]]
+ ],
+ gnro:[
+ ["Alferes GNR",[1604.41,1657.04,1709.68]],
+ ["Tenente GNR",[1762.31,1867.57,1920.20]],
+ ["Capitão GNR",[2191.27,2245.48,2299.69,2353.90,2408.11,2462.31]],
+ ["Major GNR",[2516.53,2624.97,2734.36,2790.67]],
+ ["Tenente-coronel GNR",[2847.25,2961.89,3077.29,3134.97,3192.67]],
+ ["Coronel GNR",[3250.36,3538.86,3769.65]],
+ ["Brigadeiro-general GNR",[3827.36,3885.06]],
+ ["Major-general GNR",[3942.76,4173.55]],
+ ["Tenente-general GNR",[4462.07,4692.84]]
+ ]
+};
+// PJ: SRAP 2026 pp. 9, 24; magistraturas: p. 35; CEJ and EPPJ.
+const PJ_MISSION=1071.48; // 15% da remuneração do diretor nacional (7143,20 €)
+const MAG_BASE=[3857.33,4428.78,5000.24,5428.83,5714.56];
+Object.assign(SECURITY,{
+ pj:[
+ ["Formando PJ — IPJCC",[1074.56]],
+ ["Inspetor PJ",[1974.41,2082.84,2137.05,2191.27,2245.48,2299.69,2408.11,2516.53,2624.97,2734.36,2847.25,2961.89]],
+ ["Inspetor-chefe PJ",[2904.18,2961.89,3019.58,3077.29,3134.97,3192.67,3250.36,3308.07,3365.77,3423.48,3538.86,3654.25]],
+ ["Coordenador de investigação criminal PJ",[3365.77,3423.48,3481.16,3538.86,3596.57,3654.25,3711.96,3827.36,3942.76,4000.45]],
+ ["Coordenador superior de investigação criminal PJ",[4058.13,4115.88,4173.55,4231.26,4288.94,4346.65,4404.35,4462.07,4519.75,4635.14]]
+ ],
+ mag:[
+ ["Auditor de justiça (Judicial)",[1428.64]],
+ ["Juiz estagiário",[2857.28]],
+ ["Juiz de direito",MAG_BASE],
+ ["Juiz de direito — juízo especializado",[6286.02]],
+ ["Juiz desembargador",[6857.47,7143.20]],
+ ["Juiz conselheiro",[7428.93]]
+ ],
+ mp:[
+ ["Auditor de justiça (MP)",[1428.64]],
+ ["Procurador da República estagiário",[2857.28]],
+ ["Procurador da República",MAG_BASE],
+ ["Procurador da República — juízo especializado",[6286.02]],
+ ["Procurador-geral-adjunto",[6857.47,7143.20]]
+ ]
+});
+const JUSTICE_KEYS=["pj","mag","mp"];
+const isMag=k=>k==="mag"||k==="mp";
+const isJustice=k=>JUSTICE_KEYS.includes(k);
+function magStep(years){return years>=18?4:years>=15?3:years>=11?2:years>=7?1:0}
+const LEGACY_JUSTICE={"Inspetor PJ estagiário":"Formando PJ — IPJCC","Auditor de justiça":"Auditor de justiça (Judicial)","Magistrado":"Juiz de direito","Magistrado sénior":"Juiz desembargador"};
+function securitySupplement(base,k,r){return k==="pj"?(r===0?0:PJ_MISSION):isMag(k)?(r>=2?875:0):base*.2+400}
+function securityAnnual(base,k,r){return Math.round((base+securitySupplement(base,k,r))*14)}
+for(const [k,rows] of Object.entries(SECURITY))CAREER_LADDERS[k]=rows.map(([n,b],r)=>[n,securityAnnual(b[0],k,r)]);
+Object.assign(COURSES.pj,{n:"Criminologia — via PJ",yrs:3,cost:3500});
+Object.assign(COURSES.mag,{n:"Direito + mestrado — Magistratura judicial",yrs:5,cost:6000});
+Object.assign(COURSES,{
+ mp:{n:"Direito + mestrado — Ministério Público",req:75,yrs:5,cost:6000,sup:true,ico:"⚖️"},
+ pspo:{n:"Oficiais PSP — ISCPSI",req:65,yrs:5,cost:0,sup:true,ico:"👮"},
+ gnro:{n:"Oficiais GNR — Academia Militar",req:65,yrs:5,cost:0,sup:true,ico:"🎖️"}
+});
+function securityJob(){return !!s.job&&!!SECURITY[s.lad?.k]}
+function securityBase(){const l=s.lad,scale=SECURITY[l.k][l.r][1];return Math.max(l.floor||0,scale[Math.min(l.step||0,scale.length-1)])}
+function securityPay(){return Math.round(securityAnnual(securityBase(),s.lad.k,s.lad.r)*s.priceIndex)}
+function normalizeSecurity(){
+ if(s.job==="Sargento GNR")s.job="Segundo-sargento GNR";
+ if(LEGACY_JUSTICE[s.job])s.job=LEGACY_JUSTICE[s.job];
+ const k=careerKeyForJob(s.job);if(!SECURITY[k])return;
+ const r=SECURITY[k].findIndex(x=>x[0]===s.job),old=s.lad;
+ if(!old||old.k!==k||old.r!==r||!Number.isFinite(old.service)){
+  const y=old?.k===k?Math.max(0,old.y||0):0;
+  const service=y+(k==="pj"?([0,1,8,12,17][r]||0):isMag(k)?([0,2,3,11,15,20][r]||0):k==="psp"?([0,6,20,5,13,21][r]||0):k==="gnr"?([0,8,16,23,28,3,7,14,19,23][r]||0):0);
+  s.lad={k,r,y,service,step:k==="pj"&&r===1&&y>=1?1:0,stepYears:0,trainingAt:careerStats().training||0};
+  if(isMag(k)&&r===2)s.lad.step=magStep(service);
+  if(isMag(k)&&r===4&&y>=5)s.lad.step=1;
+ }
+ s.sal=securityPay();s.lastSal=s.sal;
+}
+function securityOptions(){
+ const {k,r,y,service}=s.lad;
+ const opt=[];
+ const add=(to,years,course="",train=0,total=false,duration=0,ageLimit=66)=>{
+  const elapsed=total?service:y;
+  opt.push({to,years,course,train,elapsed,duration,ageLimit});
+ };
+ if(k==="psp"){
+  if(r===0)add(1,6,"90 h de formação",1);
+  if(r===1)add(2,14,"Formação de promoção",1);
+  if(r<=2)add(3,5,"Curso de Formação de Chefes",0,true,1);
+  if(r===3)add(4,8,"120 h de formação",2);
+  if(r===4)add(5,8,"Formação de promoção",1);
+ }else if(k==="gnr"){
+  if(r===0)add(1,8);
+  if(r===1)add(2,8,"Curso de promoção a cabo",1);
+  if(r===2)add(3,7);
+  if(r===3)add(4,5);
+  if(r<=4)add(5,3,"Curso de Formação de Sargentos",0,true,2,40);
+  if(r===5)add(6,4);
+  if(r===6)add(7,7,"Curso de promoção a sargento-ajudante",1);
+  if(r===7)add(8,5);
+  if(r===8)add(9,4);
+ }else if(k==="pj"){
+  if(r===1)add(2,7,"Concurso + curso IPJCC",1);
+  if(r===2)add(3,4,"Concurso + curso IPJCC",1);
+  if(r===3)add(4,5,"Concurso curricular e discussão pública",1);
+ }else if(isMag(k)){
+  // O mérito e as vagas são legais; os 15/5 anos são regras de jogo, não requisitos legais fixos.
+  if(r===2)add(3,11,"Colocação especializada (mérito)",1,true);
+  if(r===2||r===3)add(4,15,"Concurso curricular (mérito)",1,true);
+  if(k==="mag"&&r===4)add(5,5,"Concurso de acesso ao Supremo Tribunal",1);
+ }else if(k==="pspo"&&r<5){
+  add(r+1,[5,5,5,5,4][r],["90 h de formação","Curso de Comando e Direção Policial","75 h de formação","Curso de Direção e Estratégia Policial",""][r],[1,1,1,1,0][r]);
+ }else if(k==="gnro"&&r<8){
+  add(r+1,[2,4,7,5,4,4,0,0][r],["","Curso de promoção a capitão","Curso de promoção a oficial superior","","","Curso de promoção a oficial general","Nomeação para cargo","Nomeação para cargo"][r],[0,1,1,0,0,1,0,0][r]);
+ }
+ return opt;
+}
+function securityEligible(o){return !s.dead&&!s.pending&&s.age<66&&s.age<o.ageLimit&&!s.study&&!s.lad.school&&!used.securityPromotion&&o.elapsed>=o.years&&careerStats().performance>=(isJustice(s.lad.k)?75:55)&&s.h>=60&&careerStats().training-(s.lad.trainingAt||0)>=o.train}
+function securityPromote(to){
+ const l=s.lad,k=l.k,oldBase=securityBase(),scale=SECURITY[k][to][1];
+ const step=scale.findIndex(v=>v>oldBase),idx=step<0?scale.length-1:step;
+ s.lad={k,r:to,y:0,service:l.service,step:idx,stepYears:0,floor:oldBase,trainingAt:careerStats().training};
+ if(isMag(k)&&to===2)s.lad.step=magStep(s.lad.service);
+ s.job=SECURITY[k][to][0];s.sal=securityPay();s.lastSal=s.sal;s.f+=5;log("Passas a "+s.job+" ("+eur(s.sal)+" brutos/ano).","good");
+}
+function securityApply(to){
+ if(!securityJob())return;
+ const o=securityOptions().find(x=>x.to===to);if(!o||!securityEligible(o))return;
+ used.securityPromotion=1;
+ const general=s.lad.k==="gnro"&&to>=7;const judicialTop=isMag(s.lad.k)&&to>=4;
+ if(Math.random()<(general?.15:judicialTop?.30+(careerStats().performance-75)/100:Math.min(.9,.5+careerStats().performance/250))){
+  if(o.duration){s.lad.school={to,left:o.duration};log("Admitido ao "+o.course+".","good")}
+  else securityPromote(to);
+ }else log("Não obtiveste vaga ou aprovação este ano.","bad");
+ norm();render()
+}
+function securityYear(){
+ const l=s.lad;l.service++;l.stepYears=(l.stepYears||0)+1;
+ const scale=SECURITY[l.k][l.r][1];
+ if(l.k==="pj"&&l.r===0){if(l.y>=1){securityPromote(1);s.lad.service=0}return}
+ if(isMag(l.k)){
+   if(l.r===0&&l.y>=2){securityPromote(1);return}
+   if(l.r===1&&l.y>=1){securityPromote(2);return}
+   const step=l.r===2?magStep(l.service):l.r===4&&l.y>=5?1:0;
+   if(step>(l.step||0)){l.step=step;log("Avanças um escalão remuneratório.","good")}
+   s.sal=securityPay();return;
+ }
+ if(l.k==="pj"&&l.r===1&&l.y>=1&&(l.step||0)===0){l.step=1;l.stepYears=0;log("Concluis o período experimental de inspetor e passas à 2.ª posição.","good")}
+ if(l.stepYears>=4&&careerStats().performance>=55&&(l.step||0)<scale.length-1){l.step++;l.stepYears=0;log("Avanças uma posição remuneratória.","good")}
+ if(l.school&&--l.school.left<=0)securityPromote(l.school.to);
+ s.sal=securityPay();
+}
+function securityPanel(){
+ const l=s.lad,base=securityBase();
+ let h='<h2>Progressão · '+(l.k==="pj"?"Polícia Judiciária":l.k==="mag"?"Magistratura judicial":l.k==="mp"?"Ministério Público":l.k.startsWith("psp")?"PSP":"GNR")+'</h2><p><b>'+s.job+'</b> · '+l.y+' ano(s) no posto · '+l.service+' de serviço</p><p class="sub">Base mensal: '+eur(base*s.priceIndex)+(securitySupplement(base,l.k,l.r)?' · '+(isMag(l.k)?'Compensação':l.k==='pj'?'Suplemento de missão':'Suplemento de risco')+': '+eur(securitySupplement(base,l.k,l.r)*s.priceIndex)+'/mês':'')+' · '+eur(s.sal)+' brutos/ano</p>';
+ if(l.k==="pj"&&l.r===0)return h+'<p>Curso de inspetores (IPJCC): '+Math.max(0,1-l.y)+' ano(s) até à nomeação.</p>';
+ if(isMag(l.k)&&l.r<2)return h+'<p>'+(l.r===0?'Formação CEJ: '+Math.max(0,2-l.y)+' ano(s) restantes.':'Estágio: '+Math.max(0,1-l.y)+' ano(s) até à nomeação.')+'</p>';
+ if(l.school)return h+'<p>Curso em andamento · '+l.school.left+' ano(s) restantes.</p>';
+ const opts=securityOptions();
+ for(const o of opts){const n=SECURITY[l.k][o.to][0];h+='<div class="item"><div><b>'+n+'</b><p class="sub">'+o.elapsed+'/'+o.years+' anos'+(o.course?' · '+o.course:'')+(o.train?' · '+o.train+' formação(ões) nesta categoria':'')+(o.ageLimit<66?' · menos de '+o.ageLimit+' anos':'')+'</p></div>'+B(o.duration?'Concorrer ao curso':'Concorrer à promoção','securityApply('+o.to+')',!securityEligible(o))+'</div>'}
+ if(opts.length)h+='<p class="sub">Candidaturas: desempenho ≥ '+(isJustice(l.k)?75:55)+', saúde ≥ 60 e formação exigida. Uma tentativa por ano.</p>';
+ if(!opts.length)h+='<p class="sub">Atingiste o topo deste percurso.</p>';
+ return h;
+}
+function securityCourseAllowed(k){
+ if(!SECURITY[k])return true;
+ if(isJustice(k))return s.age>=18;
+ if(s.age<18||s.h<=70)return false;
+ if(k==="psp")return s.age<35;
+ if(k==="gnr")return s.age<27;
+ if(k==="pspo")return s.age<21||(securityJob()&&s.lad.k==="psp"&&s.lad.service>=2&&s.age<=35);
+ return s.age<=21||(securityJob()&&s.lad.k==="gnr"&&s.age<26);
+}
 function careerKeyForJob(job){return Object.keys(CAREER_LADDERS).find(k=>CAREER_LADDERS[k].some(x=>x[0]===job))||null;}
 function careerStateForJob(job){const k=careerKeyForJob(job);if(!k)return null;return {k,r:CAREER_LADDERS[k].findIndex(x=>x[0]===job),y:0};}
 
@@ -261,7 +468,7 @@ function gymHtml(){
 
 const EMP=["EDP","Galp","Sonae","Jerónimo Martins","NOS","CTT","Altice","Brisa","Vodafone","Mota-Engil","Pestana"];
 function changeCo(){
-  if(s.dead||s.pending||!civilianJob()||used.cc||(s.lad&&s.lad.k=="mil"))return;
+  if(s.dead||s.pending||securityJob()||!civilianJob()||used.cc||(s.lad&&s.lad.k=="mil"))return;
   used.cc=1;s.tab="vida";
   const e=[...EMP].sort(()=>Math.random()-.5).slice(0,3).map(n=>[n,Math.round(s.sal*rnd(92,128)/10000)*100]);
   s.pending=companyOffer(e);
@@ -298,8 +505,28 @@ function careerStats(){return s.careerStats||(s.careerStats={performance:60,trai
 function civilianJob(){return !!s.job&&!(s.lad&&['mil','pol'].includes(s.lad.k));}
 function careerAction(k){if(s.dead||s.pending||s.age<18||!civilianJob()||used['career'+k])return;const c=careerStats();const cost=Math.round(500*s.priceIndex);if(k==='train'&&s.m<cost)return;used['career'+k]=1;if(k==='train'){s.m-=cost;c.training++;c.performance=cl(c.performance+12);s.i=cl(s.i+2);log('Concluis formação profissional.','good')}else if(k==='effort'){c.performance=cl(c.performance+15);c.stress=cl(c.stress+15);s.h=cl(s.h-2);log('Melhoras o desempenho.','good')}else if(k==='rest'){c.stress=cl(c.stress-25);s.f=cl(s.f+4);log('Recuperas do stress.','good')}render()}
 function careerPanel(){if(!civilianJob()||s.age<18)return '';const c=careerStats(),ok=!s.dead&&!s.pending;return '<h2>Avaliação profissional</h2><p>Desempenho: '+c.performance+'/100 · Stress: '+c.stress+'/100 · Formações: '+c.training+'</p><div class="row">'+B('Formação ('+eur(500*s.priceIndex)+')',"careerAction('train')",!ok||used.careertrain||s.m<Math.round(500*s.priceIndex))+B('Melhorar desempenho',"careerAction('effort')",!ok||used.careereffort)+B('Descansar',"careerAction('rest')",!ok||used.careerrest)+'</div>'}
+const REMOVED_CAREER_JOBS=new Set(["Atleta de clube local","Atleta profissional","Atleta de elite","Técnico de emergência júnior","Técnico de emergência","Coordenador de emergência"]);
+const REMOVED_COURSES=new Set(["desp","inem"]);
+const REMOVED_ENTRY={desp:["Atleta de clube local",14000],inem:["Técnico de emergência júnior",17000]};
+function removedCareerJob(){return REMOVED_CAREER_JOBS.has(s.job)||(REMOVED_COURSES.has(s.lad?.k)&&!!s.job)}
+function migrateRemovedCareers(){
+ const hadJob=removedCareerJob(),hadCourse=REMOVED_COURSES.has(s.course),hadStudy=REMOVED_COURSES.has(s.study?.k);
+ if(hadCourse)s.course="none";
+ if(hadStudy)s.study=null;
+ if(hadJob){
+  s.job=null;s.sal=0;s.unemp=0;s.lad=null;
+  if(!s.dead)log("A tua carreira foi removida desta versão. Podes procurar um novo emprego ou estudar; conservas o património e os descontos anteriores.","ev2");
+ }
+ if(REMOVED_COURSES.has(s.lad?.k))s.lad=null;
+ if((hadCourse||hadStudy)&&!hadJob&&!s.dead)log("A formação anterior foi removida desta versão. Podes escolher outra formação.","ev2");
+}
 function entryJobs(course=s.course){
+  // Preserva a sequência aleatória de um evento de ofertas guardado antes da remoção.
+  // A oferta antiga é filtrada antes de ser apresentada ao jogador.
+  if(REMOVED_COURSES.has(course)&&s.pending?.kind==="rand"&&s.pending.index===0)return [REMOVED_ENTRY[course]];
+
   // Uma candidatura inicial só pode mostrar o primeiro nível de cada carreira.
+  if(course==="pj"&&(s.age>30||s.h<=70)&&s.pending?.kind!=="rand")return [];
   if(CAREER_LADDERS[course])return [CAREER_LADDERS[course][0]];
   if(course==="pil")return [PILOT_LADDER[0]];
   return [];
@@ -311,7 +538,7 @@ function opps(){
 }
 
 function apply(i){
-  if(s.dead||s.pending||s.age<16||s.age>=66||s.study||(used.a||0)>=3)return;
+  if(s.dead||s.pending||securityJob()||s.age<16||s.age>=66||s.study||(used.a||0)>=3)return;
   const j=(s.age<18?JOBS.pt:opps())[i];if(!j)return;
   used.a=(used.a||0)+1;
   if(Math.random()<Math.min(.9,.45+(s.i-(j[2]||40))/150)){s.job=j[0];s.sal=Math.round(j[1]*s.priceIndex);s.lastSal=s.sal;s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=4;log("Foste aceite como "+j[0].toLowerCase()+" ("+eur(s.sal)+" brutos por ano).","good")}
@@ -320,6 +547,7 @@ function apply(i){
 }
 
 function ladder(k){
+  if(SECURITY[k])return;
   const im=s.lad&&s.lad.k==="mil",isPilot=s.lad&&s.lad.k==="pil",isCareer=!!CAREER_LADDERS[k];
   const reqY=im?(s.lad.r<3?3:5):isPilot?(s.lad.r<2?3:4):isCareer?(s.lad.r===0?2:3):0;
   if(s.dead||s.pending||used["l"+k]||(k==="mil"&&(s.h<=70||(!im&&s.course!=="mil"&&s.age>24)||(im&&(s.lad.y||0)<reqY)))||(k==="pil"&&(!isPilot||(s.lad.y||0)<reqY))||(isCareer&&(!s.lad||s.lad.k!==k||(s.lad.y||0)<reqY)))return;
@@ -376,8 +604,9 @@ function extra(mode){
     const reqY=im?(s.lad.r<3?3:5):0;
     if(s.age>=21)h+="<h2>Carreira política</h2><p class=\"sub\">Cargo atual: "+(s.lad&&s.lad.k=="pol"&&s.job?POL[s.lad.r][0]:"nenhum")+". Campanha: 4 000 €.</p>"+(s.job&&s.lad&&s.lad.k=="pol"?"<p>Faltam "+((s.lad.r==5?5:4)-s.lad.y)+" ano(s) de mandato.</p>":POL[pr]?"<div class=\"row\">"+B("Concorrer a "+POL[pr][0],"ladder('pol')",!ok||used.lpol||s.m<4000||s.i<40)+"</div>":"");
     if(s.age<62)h+="<h2>Carreira militar (Exército)</h2><p class=\"sub\">"+(s.course=="mil"?"Via de oficiais, após conclusão da Academia Militar (ingresso civil até aos 21 anos). ":"Via de praças e sargentos (alistamento até aos 24 anos). ")+"Posto atual: "+(im?ML[s.lad.r][0]:"nenhum")+". Exige saúde acima de 70. Subir de posto exige "+(im&&s.lad.r<3?"3 anos":"5 anos")+" no posto atual"+(im?" (tens "+(s.lad.y||0)+")":"")+".</p>"+(ML[mr]&&s.h>70&&(im||(s.course==="mil"||s.age<=24))?"<div class=\"row\">"+B((im?"Concorrer a promoção: ":"Alistar-me como ")+ML[mr][0],"ladder('mil')",!ok||used.lmil||(im&&(s.lad.y||0)<reqY))+"</div>":"");
-    const ck=s.lad&&CAREER_LADDERS[s.lad.k]?s.lad.k:careerKeyForJob(s.job);
-    if(ck){
+    const ck=s.job?(s.lad&&CAREER_LADDERS[s.lad.k]?s.lad.k:careerKeyForJob(s.job)):null;
+    if(securityJob())h+=securityPanel();
+    else if(ck){
       const L=CAREER_LADDERS[ck];
       if(!s.lad||s.lad.k!==ck)s.lad=careerStateForJob(s.job);
       const r=s.lad.r,next=L[r+1],need=r===0?2:3;
@@ -399,8 +628,8 @@ function studyHtml(){
   const ok=!s.dead&&!s.pending;
   const supKeys=Object.keys(COURSES).filter(k=>COURSES[k].sup);
   const outKeys=Object.keys(COURSES).filter(k=>!COURSES[k].sup);
-  return'<h2>Cursos Superiores</h2>'+grid(supKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos, "+(C.cost?eur(C.cost):"gratuito")+(C.req?", inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||(k=="mil"&&s.h<=70)))}))
-  +'<h2>Outros Cursos e Formação Profissional</h2>'+grid(outKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos, "+(C.cost?eur(C.cost):"gratuito")+(C.req?", inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k))}));
+  return'<h2>Cursos Superiores</h2>'+grid(supKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos, "+(C.cost?eur(C.cost):"gratuito")+(C.req?", inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||!securityCourseAllowed(k)||(k=="mil"&&s.h<=70)))}))
+  +'<h2>Outros Cursos e Formação Profissional</h2>'+grid(outKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos, "+(C.cost?eur(C.cost):"gratuito")+(C.req?", inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||!securityCourseAllowed(k)))}));
 }
 
 function negHtml(){
@@ -413,13 +642,15 @@ function negHtml(){
   return h;
 }
 
-function offers(n,l){const pool=l||[...entryJobs(),...JOBS.none];return[...pool].sort(()=>Math.random()-.5).slice(0,n).map(j=>[j[0],Math.round(j[1]*s.priceIndex*rnd(90,111)/10000)*100])}
-function offerEv(l){return{saveEvent:{kind:"offer",args:l},t:"Ofertas de emprego:",ch:[...l.map(j=>[j[0]+" ("+eur(j[1])+" por ano)",s=>{s.job=j[0];s.sal=j[1];s.lastSal=j[1];s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=3;return"Começas a trabalhar como "+j[0].toLowerCase()+"."}]),["Recusar todas",s=>"Continuas à procura."]]}}
-function courseEv(){return{saveEvent:{kind:"course"},t:"Que curso queres tirar?",ch:[...Object.keys(COURSES).filter(k=>k!=="mil"||s.age<=21).map(k=>[COURSES[k].n+(COURSES[k].req?" (exige inteligência "+COURSES[k].req+")":""),()=>enrol(k)]),["Agora não",()=>"Decides não estudar por agora."]]}}
+function offers(n,l){const pool=l||[...entryJobs(),...JOBS.none];return[...pool].sort(()=>Math.random()-.5).slice(0,n).map(j=>[j[0],(function(){const factor=rnd(90,111);return SECURITY[careerKeyForJob(j[0])]?Math.round(j[1]*s.priceIndex):Math.round(j[1]*s.priceIndex*factor/10000)*100})()])}
+function offerEv(l){l=l.filter(j=>!REMOVED_CAREER_JOBS.has(j[0])).map(j=>{j=[LEGACY_JUSTICE[j[0]]||j[0],j[1]];const k=careerKeyForJob(j[0]);return SECURITY[k]?[j[0],Math.round(CAREER_LADDERS[k].find(x=>x[0]===j[0])[1]*s.priceIndex)]:j});return{saveEvent:{kind:"offer",args:l},t:"Ofertas de emprego:",ch:[...l.map(j=>[j[0]+" ("+eur(j[1])+" por ano)",s=>{s.job=j[0];s.sal=j[1];s.lastSal=j[1];s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=3;return"Começas a trabalhar como "+j[0].toLowerCase()+"."}]),["Recusar todas",s=>"Continuas à procura."]]}}
+function courseEv(){return{saveEvent:{kind:"course"},t:"Que curso queres tirar?",ch:[...Object.keys(COURSES).filter(k=>(k!=="mil"||s.age<=21)&&securityCourseAllowed(k)).map(k=>[COURSES[k].n+(COURSES[k].req?" (exige inteligência "+COURSES[k].req+")":""),()=>enrol(k)]),["Agora não",()=>"Decides não estudar por agora."]]}}
 
 function start(k){const C=COURSES[k];s.study={k,left:C.yrs};s.m-=C.cost;s.job=null;s.sal=0;s.lad=null}
 function enrol(k){
   const C=COURSES[k];
+  if(!C)return "Esta formação deixou de estar disponível.";
+  if(!securityCourseAllowed(k))return "Não cumpres os requisitos de idade ou saúde para esta formação.";
   if(k==="mil"&&s.age>21)return "Já ultrapassaste a idade máxima de ingresso civil na Academia Militar (21 anos).";
   if(s.i<C.req){s.f-=4;k=pick(["ele","coz","inf"]);start(k);return"Não tiveste nota para "+C.n+". Inscreves-te antes em "+COURSES[k].n+"."}
   start(k);return"Inscreves-te em "+C.n+(C.cost?" e pagas "+eur(C.cost)+".":".");
@@ -439,7 +670,8 @@ function economy(){
   if(s.rent)s.rent.y=Math.round(s.rent.y*f);
   for(const p of s.props)p.util=Math.round((p.util||2000)*f);
   for(const c of s.cars)c.price=Math.round(c.price*f);
-  if(s.job&&!(s.lad&&s.lad.k==='mil'))s.sal=Math.round(s.sal*(1+s.inflation*.65+ECON[s.cycle][1]*.3));
+  if(securityJob())s.sal=securityPay();
+  else if(s.job&&!(s.lad&&s.lad.k==='mil'))s.sal=Math.round(s.sal*(1+s.inflation*.65+ECON[s.cycle][1]*.3));
   if(s.pen)s.pen=Math.round(s.pen*f);
   log(ECON[s.cycle][0]+': inflação '+(s.inflation*100).toFixed(1)+'%.');
 }
@@ -548,7 +780,7 @@ function work(k){
   if(k=="s"){s.tab="vida";s.pending=courseEv()}
   if(k=="q"){s.job=null;s.sal=0;s.unemp=0;s.lad=null;s.f-=2;log("Despedes-te do emprego.","bad")}
   if(k=="o"){used.o=1;const e=Math.round(s.sal*.12*.8);s.m+=e;s.h-=3;s.f-=2;log("Fazes horas extra e recebes mais "+eur(e)+" (já com impostos).","good")}
-  if(k=="r"){used.r=1;if(Math.random()<Math.min(.9,.2+s.i/300+careerStats().performance/300)){s.sal=Math.round(s.sal*1.1/100)*100;s.lastSal=s.sal;s.f+=4;log("O teu chefe aceita o aumento. Novo salário: "+eur(s.sal)+".","good")}else{s.f-=3;log("O pedido de aumento é recusado.","bad")}}
+  if(k=="r"){if(securityJob())return;used.r=1;if(Math.random()<Math.min(.9,.2+s.i/300+careerStats().performance/300)){s.sal=Math.round(s.sal*1.1/100)*100;s.lastSal=s.sal;s.f+=4;log("O teu chefe aceita o aumento. Novo salário: "+eur(s.sal)+".","good")}else{s.f-=3;log("O pedido de aumento é recusado.","bad")}}
   norm();render();
 }
 
@@ -586,7 +818,7 @@ car(){
   let h='<h2>Carreira</h2>'+menuTabs('car',items);
   if(active==='emp'){
     h+='<p>'+ (s.study?'A estudar '+COURSES[s.study.k].n+' (faltam '+s.study.left+' anos).':s.course!=='none'?'Formação: '+COURSES[s.course].n+'.':'Sem curso.')+'</p><p>'+(j?'<b>'+s.job+'</b>, '+eur(s.sal)+' brutos por ano.'+(s.pen?' + Pensão de reforma: '+eur(s.pen)+'/ano':''):s.pen?'Estás reformado (Pensão: '+eur(s.pen)+'/ano).':s.unemp?'Desempregado (subsídio: '+eur(s.unemp)+'/ano).':'Desempregado, sem subsídio.')+'</p><div class="row">'
-    +(j?(isMil?'':B('Pedir aumento',"work('r')",used.r||!ok)+B('Fazer horas extra',"work('o')",used.o||!ok)+B('Mudar de empresa','changeCo()',used.cc||!ok))+B('Despedir-me',"work('q')",!ok):'')+'</div>';
+    +(j?(isMil||securityJob()?'':B('Pedir aumento',"work('r')",used.r||!ok)+B('Fazer horas extra',"work('o')",used.o||!ok)+B('Mudar de empresa','changeCo()',used.cc||!ok))+B('Despedir-me',"work('q')",!ok):'')+'</div>';
     if(s.age>=16&&s.age<66&&!s.study&&!(s.job&&s.lad))h+='<h2>Oportunidades de trabalho</h2><p class="sub">Máx. 3 candidaturas/ano.</p>'+(s.age<18?JOBS.pt:opps()).map((job,i)=>`<div class="item"><div><b>${job[0]}</b><div class="sub">${eur(Math.round(job[1]*s.priceIndex))} brutos por ano</div></div><div class="row">${B('Candidatar-me',`apply(${i})`,!ok||(used.a||0)>=3||s.job==job[0])}</div></div>`).join('');
   }
   if(active==='emp')h+=careerPanel();
@@ -649,6 +881,7 @@ const TABS=[["vida","Vida"],["car","💼 Carreira"],["rel","❤️ Relações"],
 function tab(t){s.tab=t;render()}
 
 function render(){
+  normalizeSecurity();
   if(s.dead)s.tab="vida";
   renderTop();
   $('tabs').innerHTML=TABS.map(t=>`<button class="${t[0]==s.tab?"on":""}" onclick="tab('${t[0]}')">${t[0]==='vida'?ageFace(s.age)+' Vida':t[1]}</button>`).join("");
@@ -673,7 +906,7 @@ s=>s.job&&!s.lad&&Math.random()<.08&&{t:"O teu chefe propõe-te uma promoção."
   if(s.lad&&s.lad.k=="mil"){return"Nas Forças Armadas não há aumentos por assumir mais responsabilidade.";}
   s.sal=Math.round(s.sal*1.2);s.lastSal=s.sal;s.f-=3;s.h-=2;return"Ganhas mais, mas dormes menos. Salário: "+eur(s.sal)+".";
 }],["Recusar",s=>{s.f+=2;return"Preferes a tua tranquilidade."}]]},
-s=>civilianJob()&&Math.random()<(.015+(s.cycle===0?.045:0)+(careerStats().performance<35?.08:0))&&{t:"A empresa faz despedimentos e ficas de fora.",ch:[["Continuar",s=>{
+s=>civilianJob()&&(!securityJob()||s.pending?.kind==="rand")&&Math.random()<(.015+(s.cycle===0?.045:0)+(careerStats().performance<35?.08:0))&&{t:"A empresa faz despedimentos e ficas de fora.",ch:[["Continuar",s=>{
   s.job=null;s.sal=0;s.unemp=0;s.lad=null;s.f-=10;
   if((s.workedYears||0)>=1){
     const unempSub=Math.min(14400,Math.round((s.lastSal||15000)*0.65));
@@ -729,6 +962,7 @@ function year(){
   const totalLivingCost = s.age>=18 && ht!="pais" ? (baseHomeCost + partnerGrocery + kidsCost) : (s.age>=18 && ht=="pais" ? kidsCost : 0);
   
   s.m+=inc-totalLivingCost+yearly();
+  if(securityJob())securityYear();
   if(s.age>=18&&s.m<0){const interest=Math.round(-s.m*.12);s.m-=interest;log("Saldo negativo: juros de "+eur(interest)+"; novos créditos pessoais bloqueados.","bad")}
   s.h+=rnd(-2,3)-(s.age>40?(s.age-40)*.12:0);
   if(s.m<-20000)s.f-=5;
@@ -761,6 +995,8 @@ function ageFace(age){
 }
 
 function renderTop(){
+ $('justicePayTable').innerHTML=JUSTICE_KEYS.map(k=>'<p><b>'+COURSES[k].n+'</b></p>'+SECURITY[k].map(([n,b],r)=>'<p>'+n+' · '+b[0].toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €/mês base · '+eur(securityAnnual(b[0],k,r))+'/ano'+(b.length>1?' (até '+eur(securityAnnual(b[b.length-1],k,r))+'/ano)':'')+'</p>').join('')).join('');
+  $('securityPayTable').innerHTML=Object.entries(SECURITY).filter(([k])=>!isJustice(k)).map(([k,rows])=>'<p><b>'+COURSES[k].n+'</b></p>'+rows.map(([n,b],r)=>'<p>'+n+' · '+b[0].toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €/mês · '+eur(securityAnnual(b[0],k,r))+'/ano</p>').join('')).join('');
   $('rulesHouses').innerHTML='<div class="sub">'+HOUSES.map(x=>'<p><b>'+x[0]+'</b> · Compra '+eur(x[1])+' · Encargos/manutenção '+eur(Math.round(x[1]*.01))+'/ano · Água/luz '+eur(x[2])+'/ano quando habitada</p>').join('')+'</div>';
   $('rulesVehicles').innerHTML='<div class="sub">'+VEH.map(x=>'<p><b>'+x[0]+'</b> · Compra '+eur(x[1])+' · Utilização '+eur(Math.round(x[1]*x[3]))+'/ano · Depreciação estimada 12%/ano</p>').join('')+'</div>';
   $('top').innerHTML=`<div class="header-row"><h1><input class="nm" value="${s.name.replace(/"/g,"&quot;")}" maxlength="30" aria-label="Nome" onchange="updateName(this.value)"></h1><button class="btn-icon" onclick="$('rulesModal').style.display='flex'" title="Regras do jogo">❓</button></div><div class="sub">${s.dead?"Vida terminada":"Vida em curso"}</div><div class="age">${s.age} <span class="sub" style="font-size:16px;font-weight:400">anos</span></div>`
@@ -780,10 +1016,10 @@ function renderLife(){
 
 const SAVE_KEY="simulador-portugal-save-v1";
 function captureEvent(kind,index,fn){const random=Math.random,tape=[];let ev;try{Math.random=()=>{const v=random();tape.push(v);return v};ev=fn()}finally{Math.random=random}if(ev)ev.saveEvent={kind,index,tape};return ev}
-function restoreEvent(d){if(!d)return null;if(d.kind==="offer")return offerEv(d.args);if(d.kind==="course")return courseEv();if(d.kind==="company")return companyOffer(d.args);const random=Math.random;let i=0;try{Math.random=()=>{if(i>=d.tape.length)throw Error("Evento incompatível");return d.tape[i++]};const ev=d.kind==="term"?termEv():d.kind==="fix"?FIX[d.index](s):d.kind==="rand"?RAND[d.index](s):null;if(!ev)throw Error("Evento incompatível");ev.saveEvent=d;return ev}finally{Math.random=random}}
+function restoreEvent(d){if(!d)return null;if(removedCareerJob()&&(d.kind==="company"||(d.kind==="rand"&&(d.index===4||d.index===5))))return null;if(d.kind==="offer")return offerEv(d.args);if(d.kind==="course")return courseEv();if(d.kind==="company")return companyOffer(d.args);const random=Math.random;let i=0;try{Math.random=()=>{if(i>=d.tape.length)throw Error("Evento incompatível");return d.tape[i++]};const ev=d.kind==="term"?termEv():d.kind==="fix"?FIX[d.index](s):d.kind==="rand"?RAND[d.index](s):null;if(!ev)throw Error("Evento incompatível");if(d.kind==="rand"&&d.index===0&&REMOVED_COURSES.has(s.course))return ev;ev.saveEvent=d;return ev}finally{Math.random=random}}
 function snapshot(){return {version:1,state:{...s,pending:s.pending?s.pending.saveEvent:null},used,catalog:ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]))}}
 function saveGame(){try{if(s.pending&&!s.pending.saveEvent)throw Error("Evento não guardado");localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));$('saveStatus').textContent="Progresso guardado"}catch(e){$('saveStatus').textContent="Não foi possível guardar"}}
-function restoreGame(data){if(!data||data.version!==1||!data.state||!Number.isInteger(data.state.age)||!Array.isArray(data.state.log)||!Array.isArray(data.state.children)||!Array.isArray(data.catalog)||data.catalog.length!==ECON_CATALOG.length)throw Error("Ficheiro incompatível");const old=s,oldUsed=used,oldCatalog=ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]));try{data.catalog.forEach((rows,i)=>{if(rows.length!==ECON_CATALOG[i][0].length)throw Error("Catálogo incompatível");rows.forEach((x,j)=>{if(!Array.isArray(x)||!Number.isFinite(x[1]))throw Error("Preço inválido");ECON_CATALOG[i][0][j].splice(0,Infinity,...x)})});s=data.state;used=data.used||{};s.pending=restoreEvent(s.pending);render()}catch(e){s=old;used=oldUsed;oldCatalog.forEach((rows,i)=>rows.forEach((x,j)=>ECON_CATALOG[i][0][j].splice(0,Infinity,...x)));throw e}}
+function restoreGame(data){if(!data||data.version!==1||!data.state||!Number.isInteger(data.state.age)||!Array.isArray(data.state.log)||!Array.isArray(data.state.children)||!Array.isArray(data.catalog)||data.catalog.length!==ECON_CATALOG.length)throw Error("Ficheiro incompatível");const old=s,oldUsed=used,oldCatalog=ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]));try{data.catalog.forEach((rows,i)=>{if(rows.length!==ECON_CATALOG[i][0].length)throw Error("Catálogo incompatível");rows.forEach((x,j)=>{if(!Array.isArray(x)||!Number.isFinite(x[1]))throw Error("Preço inválido");ECON_CATALOG[i][0][j].splice(0,Infinity,...x)})});s=data.state;used=data.used||{};s.pending=restoreEvent(s.pending);migrateRemovedCareers();render()}catch(e){s=old;used=oldUsed;oldCatalog.forEach((rows,i)=>rows.forEach((x,j)=>ECON_CATALOG[i][0][j].splice(0,Infinity,...x)));throw e}}
 function exportGame(){const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="simulador-progresso.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('importGameFile').addEventListener('change',async e=>{try{const file=e.target.files[0];if(file&&confirm("Substituir o progresso atual pelo ficheiro importado?"))restoreGame(JSON.parse(await file.text()))}catch(err){alert("Não foi possível importar o jogo.");if(s)render()}finally{e.target.value=""}});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').hidden=false});$('installApp').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('installApp').hidden=true}};window.addEventListener('appinstalled',()=>{$('installApp').hidden=true});
