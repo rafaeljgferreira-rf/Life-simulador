@@ -35,7 +35,7 @@ button:disabled{opacity:.45;cursor:default}
 .main{width:100%;background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:600;padding:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .acts button{flex:1 1 30%;font-size:14px}
-.ev p{margin:0 0 12px;font-weight:600}
+.pending-link{width:100%;text-align:left;background:var(--card);border-color:var(--acc);color:var(--acc);font-weight:600}.event-hint{font-size:.875rem;color:var(--mut);margin-top:10px!important}.ev p{margin:0 0 12px;font-weight:600}
 .ev button{display:block;width:100%;text-align:left;margin-top:8px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 li{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:15px}
@@ -99,6 +99,7 @@ li{grid-template-columns:36px minmax(0,1fr)}
 <main>
   <div class="card" id="top"></div>
   <nav id="tabs"></nav><div class="row" id="appTools"><button id="installApp" hidden>Instalar app</button><span id="saveStatus" class="sub" role="status"></span></div>
+  <div id="pendingNotice" hidden></div>
   <div id="pane"></div>
 </main>
 
@@ -108,10 +109,11 @@ li{grid-template-columns:36px minmax(0,1fr)}
       <h2>❓ Ajuda e regras</h2>
       <button class="btn-icon" onclick="$('rulesModal').style.display='none'">✕</button>
     </div>
-    <p class="sub">Consulta um tema para veres as regras e os custos.</p>
-<details class="help-topic"><summary>🎮 Como jogar</summary><p><b>Como jogar:</b> Avança um ano de cada vez. Estuda, trabalha, gere as despesas e toma decisões nos eventos. A saúde e a felicidade influenciam a tua vida.</p><p><b>Saúde, Felicidade e Inteligência:</b> Mantém os teus atributos elevados praticando exercício, cuidando de ti e estudando.</p><p>Avançar um ano atualiza rendimentos, despesas, investimentos e acontecimentos. Usa os separadores para tomar decisões antes de avançar.</p></details>
-<details class="help-topic"><summary>💾 Guardar e recuperar progresso</summary><p>O progresso é guardado automaticamente neste dispositivo. Exporta uma cópia antes de atualizar a aplicação ou mudar de telemóvel.</p><p><b>Exportar:</b> descarrega um ficheiro JSON com o progresso.</p><p><b>Importar:</b> seleciona uma cópia JSON anteriormente exportada. A importação substitui o progresso atual após confirmação.</p><div class="row"><button onclick="exportGame()">Exportar jogo</button><button onclick="document.getElementById('importGameFile').click()">Importar jogo</button><input id="importGameFile" type="file" accept=".json,application/json" hidden></div></details>
-<details class="help-topic"><summary>💼 Carreira e formação</summary><p><b>V9:</b> Formação profissional (500 € ajustados à inflação), esforço e descanso estão disponíveis uma vez por ano. Desempenho melhora a probabilidade de aumento e promoção; stress elevado prejudica saúde e felicidade. Recessão e desempenho baixo aumentam o risco de despedimento nas carreiras civis empresariais. Novos percursos: PSP, GNR, PJ, bombeiros, ensino e magistratura. Cursos, requisitos, postos e salários são simplificações do jogo, não concursos oficiais. Os novos percursos começam no primeiro cargo após formação. PSP e GNR seguem as regras específicas no tema abaixo.</p><p><b>Desemprego e Subsídio:</b> Deixar de trabalhar após os 18 anos não dá rendimento automático. Só recebes subsídio de desemprego se tiveres trabalhado pelo menos 1 ano (65% do último salário, sujeito a limite). O subsídio não é uma pensão de reforma.</p><p><b>Carreira Militar:</b> Militares não recebem aumentos salariais por assumirem responsabilidades adicionais. A progressão de patente exige 3 a 5 anos de serviço no posto atual.</p><p><b>Trabalho e impostos:</b> Os salários indicados são brutos anuais. O jogo usa uma taxa simplificada de 20% sobre rendimentos tributáveis, que não reproduz os escalões reais de IRS.</p><p>Podes fazer até 3 candidaturas por ano. Os cursos mostram duração, preço e inteligência exigida. A Academia Militar admite civis até aos 21 anos; a via de praças e sargentos até aos 24. A carreira militar exige saúde superior a 70. As promoções civis exigem experiência e avaliação positiva; consulta o próximo cargo no menu Progressão. Na política, cada campanha custa 4 000 € e existe uma candidatura por ano.</p></details>
+    <p class="sub">Escolhe um tema.</p>
+<details class="help-topic"><summary>🎮 Como jogar</summary><p>Avança um ano de cada vez. Estuda, trabalha e gere o dinheiro.</p><p>Usa os menus para melhorar saúde, felicidade e inteligência. Podes usar outros menus durante um evento; responde antes de avançar o ano.</p></details>
+<details class="help-topic"><summary>💾 Guardar e recuperar progresso</summary><p>Gravação automática neste dispositivo. Exporta antes de atualizar ou mudar de telemóvel.</p><p><b>Exportar:</b> guarda uma cópia JSON.</p><p><b>Importar:</b> recupera uma cópia JSON. Substitui o jogo após confirmação.</p><div class="row"><button onclick="exportGame()">Exportar jogo</button><button onclick="document.getElementById('importGameFile').click()">Importar jogo</button><input id="importGameFile" type="file" accept=".json,application/json" hidden></div></details>
+<details class="help-topic"><summary>💼 Carreira e formação</summary><p><b>Emprego:</b> até 3 candidaturas/ano. Começa no primeiro cargo da carreira. Salários brutos anuais; imposto simplificado de 20%.</p><p><b>Progressão:</b> experiência e desempenho. Formação (500 € ajustados à inflação), esforço e descanso: uma vez por ano. Stress elevado prejudica saúde e felicidade. Desempenho baixo e recessão aumentam o risco de despedimento civil.</p><p><b>Desemprego:</b> exige 1 ano de trabalho para receber subsídio (65% do último salário, até 14 400 €/ano).</p><p><b>Exército:</b> Academia Militar até 21 anos; alistamento até 24. Saúde superior a 70; promoções após 3–5 anos no posto. Sem aumentos negociados.</p><p><b>Política:</b> campanha 4 000 €; uma candidatura/ano.</p><p>Os requisitos são simplificados para o jogo. Consulta os temas PSP, GNR e Justiça para detalhes.</p></details>
+<details class="help-topic"><summary>🎓 Propinas</summary><p>Referência: ensino público, estudantes nacionais/UE, 2026/27. Licenciaturas, mestrados integrados e mestrado em Ensino: 697 €/ano. Engenharia: 3 anos a 697 € + 2 a 1 500 €. Direito e vias de magistratura: 4 anos a 697 € + 1 a 1 250 € (percurso simplificado). Os mestrados autónomos variam por instituição.</p><p>Propina inicial na inscrição; seguintes ao avançar de ano. Valores fixos no jogo. Sem alojamento, material ou outras taxas. Cursos já pagos em partidas anteriores não são cobrados novamente. Academia Militar e formações policiais mantêm-se gratuitas no jogo; piloto mantém o custo total anterior.</p><p>Fontes: <a href="https://www.ulisboa.pt/info/propinas-e-emolumentos" target="_blank" rel="noopener">ULisboa 2026/27</a> · <a href="https://sigarra.up.pt/feup/pt/web_base.gera_pagina?p_pagina=propinas_valores+de+propinas+-+mestrados" target="_blank" rel="noopener">FEUP — mestrados</a> · <a href="https://www.up.pt/fdup/pt/ensino/mestrados/cursos/fdup/588/" target="_blank" rel="noopener">FDUP — Direito</a> · <a href="https://sigarra.up.pt/flup/pt/web_base.gera_pagina?p_pagina=propinas_en" target="_blank" rel="noopener">FLUP — Ensino</a>.</p></details>
 <details class="help-topic"><summary>👮 PSP e GNR — carreiras e salários</summary>
 <p><b>PSP:</b> Agente → agente principal (6 anos) → agente coordenador (14 anos como principal). Com 5 anos de serviço podes concorrer ao Curso de Formação de Chefes (1 ano), sem ter de ser agente coordenador. Chefe → chefe principal → chefe coordenador (8 anos em cada categoria). Oficiais: ingresso pelo ISCPSI, do subcomissário ao superintendente-chefe.</p>
 <p><b>GNR:</b> Guarda → guarda principal (8 anos) → cabo (8) → cabo-chefe (7) → cabo-mor (5). Com 3 anos de serviço e menos de 40 anos, podes concorrer ao Curso de Formação de Sargentos (2 anos; furriel é graduação durante a formação). Segundo-sargento → primeiro-sargento (4) → sargento-ajudante (7) → sargento-chefe (5) → sargento-mor (4). Oficiais: formação pela Academia Militar, de alferes a tenente-general; os últimos postos dependem de nomeação.</p>
@@ -123,12 +125,12 @@ li{grid-template-columns:36px minmax(0,1fr)}
 <p><b>Salários:</b> bases oficiais de 2026 em 14 pagamentos anuais. PJ: suplemento de missão de 1 071,48 €/mês para inspetores e coordenadores. Magistrados nomeados: assume-se que não existe habitação oficial e inclui-se compensação de 875 €/mês (não aplicada à formação/estágio por simplificação). Escalões por antiguidade dos magistrados; restantes posições da PJ após 4 anos de avaliação favorável no jogo. O concurso para Relação/MP exige mérito e vagas; 15 anos de serviço e 5 anos na Relação para o Supremo são limites de jogabilidade, não mínimos legais fixos. Requisitos de saúde, formação e concursos são simplificados. Mantém-se a reforma do jogo aos 66 anos.</p>
 <div id="justicePayTable"></div>
 <p><b>Fontes:</b> <a href="https://www.dgaep.gov.pt/upload/catalogo/SRAP_2026_0211.pdf" target="_blank" rel="noopener">DGAEP — SRAP 2026 (pp. 9, 24 e 35)</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2019-205105236" target="_blank" rel="noopener">Estatuto PJ</a>; <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-c-2023-835994079" target="_blank" rel="noopener">Suplemento PJ</a>; <a href="https://cej.justica.gov.pt/Ingresso/Ingresso-nas-magistraturas" target="_blank" rel="noopener">CEJ</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/1985-34488375" target="_blank" rel="noopener">Estatuto judicial</a>; <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2019-127728219" target="_blank" rel="noopener">Estatuto MP</a>.</p></details>
-<details class="help-topic"><summary>🏦 Economia, banco e reforma</summary><p><b>Economia:</b> A partir dos 18 anos, inflação e ciclos económicos alteram preços, rendas, salários civis e resultados de mercado e negócios. O banco oferece crédito pessoal a cinco anos; saldo negativo paga juros de 12% ao ano. Modelo simplificado para o jogo.</p><p><b>Reforma & Acumulação:</b> Ao reformar-te (66 anos ou 62 nas Forças Armadas), recebes uma pensão baseada na média dos salários reais e nos anos de descontos (2% por ano, máximo 80%). Se voltares a trabalhar depois de reformado, o novo salário acumula com a pensão!</p><p>O crédito pessoal tem taxa fixa, prazo de cinco anos e limite de esforço de 35% do salário e pensão brutos, contando os encargos de créditos existentes. Não é concedido com saldo negativo.</p></details>
-<details class="help-topic"><summary>📈 Investimentos e empresas</summary><p><b>Investimentos e negócios:</b> Os resultados mudam anualmente e podes perder dinheiro. A partir dos 20 anos podes abrir várias empresas. Cada uma tem capital inicial, faturação, custos operacionais, risco e valor de venda. Os lucros são estimativas, não garantias. Cada empresa tem funcionários, filiais, reputação, caixa e dívida próprios. Contratar aumenta capacidade e custos; publicidade melhora vendas durante um ano. Gerentes reduzem risco e sobrecarga. Podes distribuir 0%, 50% ou 100% do resultado disponível após imposto simplificado de 20% e serviço da dívida. O restante fica na caixa da empresa e pode financiar expansão. O crédito empresarial tem taxa fixa e amortização anual; o proprietário responde pela dívida residual. Ações de gestão limitadas a uma vez por ano por empresa e tipo de ação.</p><p>Podes abrir várias empresas do mesmo tipo. Faturação não é lucro. O capital inicial é pago com dinheiro pessoal. Consulta a previsão e os resultados do último ano antes de expandir. A publicidade dura um ano. A caixa empresarial e o saldo pessoal são distintos.</p></details>
-<details class="help-topic"><summary>❤️ Relações e família</summary><p><b>Relações & Coabitação:</b> Podes viver com o parceiro e partilhar o orçamento familiar. Os filhos aumentam as despesas.</p><p><b>Despesas da Casa & Filhos:</b> Água e luz variam com o tamanho do imóvel. O supermercado aumenta se o parceiro mora contigo e pelo número de filhos (custo médio anual ajustado à realidade de Portugal: 4.800€/ano por filho).</p><p>A procura de relação está disponível a partir dos 16 anos. Viver juntos e casar exige 18 anos. Os casamentos custam 4 000 € ou 15 000 €. O investimento na educação dos filhos está disponível dos 6 aos 24 anos, uma vez por ano. A compensação por divórcio é calculada sobre metade do património na comunhão geral, metade do aumento patrimonial na comunhão de adquiridos e zero na separação de bens. A pensão de alimentos é de 1 200 € por filho menor por ano, ajustada à inflação.</p><p>O parceiro contribui com 40% do salário bruto para o agregado e poupa 10% separadamente. A separação aplica uma compensação em dinheiro conforme o regime escolhido; a pensão de alimentos é simplificada. O testamento atribui um terço ao filho escolhido. Com vários herdeiros, os bens são convertidos em dinheiro; com herdeiro único, os ativos e dívidas são transmitidos. Estas regras são modelos de jogo, não legislação portuguesa.</p></details>
-<details class="help-topic"><summary>🏥 Saúde e bem-estar</summary><p>Os cuidados podem ser usados uma vez por ano e são gratuitos antes dos 18 anos. O ginásio tem planos mensais que renovam anualmente; toca no plano ativo para cancelar. Sem habitação, perdes 3 pontos de saúde por ano.</p></details>
-<details class="help-topic"><summary>🏠 Habitação</summary><p><b>Casas:</b> Comprar exige pagamento integral ou 20% de entrada com crédito. O jogo cobra aproximadamente 1% do valor do imóvel por ano em encargos e manutenção; água e eletricidade são cobradas quando lá moras. O crédito tem juros e amortizações anuais.</p><p>O crédito à habitação usa uma taxa variável de 2,5% mais inflação positiva e amortização em 25 anos. Podes morar, arrendar a terceiros, deixar vazio ou vender cada imóvel. A renda de referência recebida é 5% do valor do imóvel por ano.</p><h3>Preços e custos das casas</h3><div id="rulesHouses"></div></details>
-<details class="help-topic"><summary>🚗 Veículos</summary><p><b>Carros e motas:</b> Podes comprar a pronto ou com 10% de entrada e crédito a cinco anos. Cada veículo tem um custo anual de utilização e perde cerca de 12% do valor por ano.</p><p>O crédito automóvel tem TAN de 5% a 9%. Os elétricos têm custos de utilização inferiores e as motas aumentam o risco de acidente.</p><h3>Preços e custos dos veículos</h3><div id="rulesVehicles"></div></details>
+<details class="help-topic"><summary>🏦 Economia, banco e reforma</summary><p><b>Economia:</b> a partir dos 18 anos, inflação e ciclos alteram preços, rendas, salários civis e investimentos.</p><p><b>Crédito pessoal:</b> taxa fixa, 5 anos; prestações até 35% do rendimento bruto (salário + pensão). Saldo negativo: juros de 12%/ano e sem novos créditos pessoais.</p><p><b>Reforma:</b> aos 66 anos (62 nas Forças Armadas). Pensão de 2% da média salarial real por ano de descontos, até 80%. Pode acumular com salário.</p></details>
+<details class="help-topic"><summary>📈 Investimentos e empresas</summary><p><b>Investir:</b> rendimentos variáveis; podes perder dinheiro.</p><p><b>Empresas:</b> a partir dos 20 anos. Podes ter várias, incluindo do mesmo tipo. Capital inicial pago com dinheiro pessoal. Faturação não é lucro.</p><p><b>Gestão:</b> contratar aumenta capacidade e custos; publicidade melhora vendas por um ano; gerentes reduzem risco e sobrecarga. Cada ação tem limite anual por empresa.</p><p><b>Lucros:</b> imposto de 20% e serviço da dívida; distribui 0%, 50% ou 100% do resultado disponível. O restante fica na caixa da empresa e financia expansão. Crédito a taxa fixa, amortizado anualmente; o dono responde pela dívida residual.</p></details>
+<details class="help-topic"><summary>❤️ Relações e família</summary><p><b>Relações:</b> a partir dos 16 anos. Casar ou viver juntos: 18 anos. Casamentos: 4 000 € ou 15 000 €.</p><p><b>Orçamento:</b> parceiro contribui com 40% do salário bruto e poupa 10%. Filhos aumentam despesas (até 4 800 €/ano por menor no orçamento familiar, ajustado à inflação).</p><p><b>Filhos:</b> educação dos 6 aos 24 anos, uma vez por ano. Pensão de alimentos: 1 200 €/ano por menor, ajustada à inflação.</p><p><b>Divórcio:</b> comunhão geral — metade do património; adquiridos — metade do aumento patrimonial; separação — zero.</p><p><b>Herança:</b> testamento atribui ⅓ ao filho escolhido. Com vários herdeiros, os bens são convertidos em dinheiro; herdeiro único recebe ativos e dívidas. Modelo simplificado.</p></details>
+<details class="help-topic"><summary>🏥 Saúde e bem-estar</summary><p>Cuidados: uma vez por ano, gratuitos antes dos 18. Ginásio: mensalidade com cobrança anual; toca no plano ativo para cancelar. Sem habitação: −3 de saúde/ano.</p></details>
+<details class="help-topic"><summary>🏠 Habitação</summary><p>Compra a pronto ou com 20% de entrada. Crédito: 25 anos, taxa variável de 2,5% + inflação positiva. Encargos: 1% do valor/ano; água e luz se habitares.</p><p>Podes morar, arrendar (5% do valor/ano), deixar vazio ou vender.</p><h3>Preços e custos</h3><div id="rulesHouses"></div></details>
+<details class="help-topic"><summary>🚗 Veículos</summary><p>Compra a pronto ou com 10% de entrada. Crédito: 5 anos, TAN de 5–9%. Custos anuais por veículo e desvalorização de 12%/ano. Elétricos têm custos menores; motas aumentam risco de acidente.</p><h3>Preços e custos</h3><div id="rulesVehicles"></div></details>
 <p class="sub">Valores e regras simplificados para o jogo, não legislação ou preços reais.</p>
     <button class="main" style="margin-top:12px" onclick="$('rulesModal').style.display='none'">Fechar</button>
   </div>
@@ -301,6 +303,15 @@ Object.assign(COURSES,{
  pspo:{n:"Oficiais PSP — ISCPSI",req:65,yrs:5,cost:0,sup:true,ico:"👮"},
  gnro:{n:"Oficiais GNR — Academia Militar",req:65,yrs:5,cost:0,sup:true,ico:"🎖️"}
 });
+// Propinas de referência no ensino público (2026/27), estudante nacional/UE.
+const TUITION={med:[697,697,697,697,697,697],eng:[697,697,697,1500,1500],dir:[697,697,697,697,1250],ges:[697,697,697],enf:[697,697,697,697],des:[697,697,697],pol:[697,697,697],pj:[697,697,697],edu:[697,697,697,697,697],mag:[697,697,697,697,1250],mp:[697,697,697,697,1250]};
+for(const [k,fees] of Object.entries(TUITION))COURSES[k].cost=fees.reduce((a,b)=>a+b,0);
+function coursePrice(k){
+ const C=COURSES[k],fees=TUITION[k];
+ if(!fees)return C.cost?eur(C.cost)+" total":"Gratuito";
+ const rates=[...new Set(fees)];
+ return rates.map(r=>eur(r)+"/ano"+(rates.length>1?" ("+fees.filter(v=>v===r).length+" anos)":"")).join(" + ")+" · Total "+eur(C.cost);
+}
 function securityJob(){return !!s.job&&!!SECURITY[s.lad?.k]}
 function securityBase(){const l=s.lad,scale=SECURITY[l.k][l.r][1];return Math.max(l.floor||0,scale[Math.min(l.step||0,scale.length-1)])}
 function securityPay(){return Math.round(securityAnnual(securityBase(),s.lad.k,s.lad.r)*s.priceIndex)}
@@ -357,7 +368,7 @@ function securityOptions(){
  }
  return opt;
 }
-function securityEligible(o){return !s.dead&&!s.pending&&s.age<66&&s.age<o.ageLimit&&!s.study&&!s.lad.school&&!used.securityPromotion&&o.elapsed>=o.years&&careerStats().performance>=(isJustice(s.lad.k)?75:55)&&s.h>=60&&careerStats().training-(s.lad.trainingAt||0)>=o.train}
+function securityEligible(o){return !s.dead&&!careerEvent()&&s.age<66&&s.age<o.ageLimit&&!s.study&&!s.lad.school&&!used.securityPromotion&&o.elapsed>=o.years&&careerStats().performance>=(isJustice(s.lad.k)?75:55)&&s.h>=60&&careerStats().training-(s.lad.trainingAt||0)>=o.train}
 function securityPromote(to){
  const l=s.lad,k=l.k,oldBase=securityBase(),scale=SECURITY[k][to][1];
  const step=scale.findIndex(v=>v>oldBase),idx=step<0?scale.length-1:step;
@@ -373,7 +384,7 @@ function securityApply(to){
  if(Math.random()<(general?.15:judicialTop?.30+(careerStats().performance-75)/100:Math.min(.9,.5+careerStats().performance/250))){
   if(o.duration){s.lad.school={to,left:o.duration};log("Admitido ao "+o.course+".","good")}
   else securityPromote(to);
- }else log("Não obtiveste vaga ou aprovação este ano.","bad");
+ }else log("Candidatura recusada.","bad");
  norm();render()
 }
 function securityYear(){
@@ -384,11 +395,11 @@ function securityYear(){
    if(l.r===0&&l.y>=2){securityPromote(1);return}
    if(l.r===1&&l.y>=1){securityPromote(2);return}
    const step=l.r===2?magStep(l.service):l.r===4&&l.y>=5?1:0;
-   if(step>(l.step||0)){l.step=step;log("Avanças um escalão remuneratório.","good")}
+   if(step>(l.step||0)){l.step=step;log("Subiste de escalão salarial.","good")}
    s.sal=securityPay();return;
  }
  if(l.k==="pj"&&l.r===1&&l.y>=1&&(l.step||0)===0){l.step=1;l.stepYears=0;log("Concluis o período experimental de inspetor e passas à 2.ª posição.","good")}
- if(l.stepYears>=4&&careerStats().performance>=55&&(l.step||0)<scale.length-1){l.step++;l.stepYears=0;log("Avanças uma posição remuneratória.","good")}
+ if(l.stepYears>=4&&careerStats().performance>=55&&(l.step||0)<scale.length-1){l.step++;l.stepYears=0;log("Subiste de escalão salarial.","good")}
  if(l.school&&--l.school.left<=0)securityPromote(l.school.to);
  s.sal=securityPay();
 }
@@ -438,7 +449,7 @@ function businessEstimate(b){return Math.round(b.revenue-b.cost)};
 function coInit(b){const k=COMP.findIndex(x=>x[0]===b.n);b.staff??=[3,2,6,12][k]||2;b.baseStaff??=b.staff;b.branches??=1;b.manager??=false;b.rep??=60;b.cash??=0;b.debt??=0;b.rate??=0;b.div??=100;b.ads??=0;b.actions??={};return b}
 function coValue(b){coInit(b);return Math.round(b.v*.85+b.cash-b.debt)}
 function coPay(b,n){if(b.cash+s.m<n)return false;const c=Math.min(b.cash,n);b.cash-=c;s.m-=n-c;return true}
-function coAction(i,k){const b=businesses()[i];if(!b||s.dead||s.pending)return;coInit(b);const f=s.priceIndex, wage=Math.round(21000*f);if(k.startsWith('div')){b.div=Number(k.slice(3));render();return}if(b.actions[k]===s.age)return;
+function coAction(i,k){const b=businesses()[i];if(!b||s.dead)return;coInit(b);const f=s.priceIndex, wage=Math.round(21000*f);if(k.startsWith('div')){b.div=Number(k.slice(3));render();return}if(b.actions[k]===s.age)return;
 if(k==='hire'){if(!coPay(b,2000*f))return;b.staff++;b.cost+=wage;b.revenue+=wage*1.65}
 else if(k==='ads'){if(!coPay(b,5000*f))return;b.ads=0.12;b.rep=Math.min(100,b.rep+5)}
 else if(k==='manager'){if(b.manager){b.manager=false;b.cost-=b.managerCost||0;b.managerCost=0}else{b.manager=true;b.managerCost=32000*f;b.cost+=b.managerCost}}
@@ -463,7 +474,7 @@ function missionEv(){
 const GYM=[["Básico",25,1],["Premium",45,2.5],["Elite com personal trainer",90,4]];
 function gym(i){if(s.dead)return;s.gym=(s.gym===i)?null:i;render()}
 function gymHtml(){
-  return'<h2>Ginásio</h2><p class="sub">'+(s.gym==null?"Sem subscrição.":"Plano ativo: "+GYM[s.gym][0]+". Clica novamente no plano para cancelar.")+(s.age<18?" Gratuito até aos 18.":"")+'</p>'+grid(GYM.map((g,i)=>tile(['🏋️','💪','🥇'][i],g[0],s.age<18?"Gratuito":g[1]+" €/mês",B(s.gym===i?"Ativo · clicar para cancelar":"Escolher",`gym(${i})`,false))));
+  return'<h2>Ginásio</h2><p class="sub">'+(s.gym==null?"Sem plano.":"Ativo: "+GYM[s.gym][0]+". Toca para cancelar.")+(s.age<18?" Gratuito até aos 18.":"")+'</p>'+grid(GYM.map((g,i)=>tile(['🏋️','💪','🥇'][i],g[0],s.age<18?"Gratuito":g[1]+" €/mês",B(s.gym===i?"Ativo · Cancelar":"Escolher",`gym(${i})`,false))));
 }
 
 const EMP=["EDP","Galp","Sonae","Jerónimo Martins","NOS","CTT","Altice","Brisa","Vodafone","Mota-Engil","Pestana"];
@@ -474,7 +485,7 @@ function changeCo(){
   s.pending=companyOffer(e);
   render();
 }
-function companyOffer(e){return {t:"Propostas de outras empresas para "+s.job.toLowerCase()+":",ch:[...e.map(x=>[x[0]+" ("+eur(x[1])+" brutos por ano)",s=>{s.sal=x[1];s.f+=2;return"Passas a trabalhar em "+x[0]+" e ganhas "+eur(x[1])+" brutos por ano."}]),["Ficar onde estou",s=>"Decides ficar na tua empresa."]],saveEvent:{kind:"company",args:e}};
+function companyOffer(e){return {t:"Propostas de outras empresas para "+s.job.toLowerCase()+":",ch:[...e.map(x=>[x[0]+" ("+eur(x[1])+" brutos/ano)",s=>{s.sal=x[1];s.f+=2;return"Passas a trabalhar em "+x[0]+" e ganhas "+eur(x[1])+" brutos/ano."}]),["Ficar onde estou",s=>"Decides ficar na tua empresa."]],saveEvent:{kind:"company",args:e}};
 }
 
 function termEv(){
@@ -491,20 +502,20 @@ function care(i){
 }
 
 function haveKid(){const g=Math.random()<.5?'M':'F';s.children.push({n:pick(g==='M'?N1_M:N1_F),g,a:0,education:0});s.kidAges.push(0);s.kids=s.kidAges.length}
-function familyRegime(k){if(s.dead||s.pending||s.married||!['comunhao','separacao','geral'].includes(k))return;s.regime=k;render()}
+function familyRegime(k){if(s.dead||s.married||!['comunhao','separacao','geral'].includes(k))return;s.regime=k;render()}
 function marry(){s.marriageBase=wealth();s.married=true;s.cohabiting=true}
 function separate(){if(!s.partner)return;const share=s.married?Math.max(0,s.regime==='geral'?wealth()/2:s.regime==='comunhao'?(wealth()-s.marriageBase)/2:0):0;s.m-=share;if(s.kidAges.some(a=>a<18))s.exFamilies.push({until:s.children.filter(c=>c.a<18&&!c.support).map(c=>{c.support=true;return s.age+18-c.a})});log('Separação: compensação patrimonial '+eur(share)+'.');s.partner=null;s.married=false;s.cohabiting=false;s.partnerFund=0}
 function supportCost(){return s.exFamilies.reduce((n,x)=>n+x.until.filter(a=>a>s.age).length*1200*s.priceIndex,0)}
-function educate(i){const c=s.children[i],cost=Math.round(1000*s.priceIndex);if(!c||c.a<6||c.a>=25||s.dead||s.pending||used['edu'+i]||s.m<cost)return;s.m-=cost;c.education++;used['edu'+i]=1;log('Investes na educação de '+c.n+'.','good');render()}
-function testament(i){if(s.dead||s.pending||s.age<18||!s.children[i])return;s.will=i;render()}
-function familyHtml(){let h='<h2>Família e património</h2><p>Geração '+s.generation+' · Património pessoal '+eur(wealth())+' · Poupança do parceiro '+eur(s.partnerFund)+'</p>';if(s.partner)h+='<p>Rendimento anual bruto do parceiro: '+eur(s.partner.sal)+' · Contribuição anual para o agregado: '+eur(s.cohabiting?Math.round(s.partner.sal*.4):0)+'</p>';h+='<p>Pensão de alimentos anual: '+eur(supportCost())+'</p><p>Regime: '+({comunhao:'Comunhão de adquiridos',separacao:'Separação de bens',geral:'Comunhão geral'})[s.regime]+'</p>';if(!s.married)h+=B('Adquiridos',"familyRegime('comunhao')")+B('Separação',"familyRegime('separacao')")+B('Comunhão geral',"familyRegime('geral')");h+='<h2>Testamento</h2><p>Beneficiário da quota disponível (⅓):</p>'+s.children.map((c,i)=>B(c.n+(s.will===i?' ✓':''),'testament('+i+')',s.age<18)).join('');return h}
+function educate(i){const c=s.children[i],cost=Math.round(1000*s.priceIndex);if(!c||c.a<6||c.a>=25||s.dead||used['edu'+i]||s.m<cost)return;s.m-=cost;c.education++;used['edu'+i]=1;log('Investes na educação de '+c.n+'.','good');render()}
+function testament(i){if(s.dead||s.age<18||!s.children[i])return;s.will=i;render()}
+function familyHtml(){let h='<h2>Património familiar</h2><p>Geração '+s.generation+' · Património pessoal '+eur(wealth())+' · Poupança do parceiro '+eur(s.partnerFund)+'</p>';if(s.partner)h+='<p>Parceiro: '+eur(s.partner.sal)+' · Contribuição: '+eur(s.cohabiting?Math.round(s.partner.sal*.4):0)+'</p>';h+='<p>Pensão de alimentos/ano: '+eur(supportCost())+'</p><p>Regime: '+({comunhao:'Comunhão de adquiridos',separacao:'Separação de bens',geral:'Comunhão geral'})[s.regime]+'</p>';if(!s.married)h+=B('Adquiridos',"familyRegime('comunhao')")+B('Separação',"familyRegime('separacao')")+B('Comunhão geral',"familyRegime('geral')");h+='<h2>Testamento</h2><p>Beneficiário de ⅓:</p>'+s.children.map((c,i)=>B(c.n+(s.will===i?' ✓':''),'testament('+i+')',s.age<18)).join('');return h}
 function inherit(i){if(!s.dead||!s.children[i])return;const old=s,c=old.children[i],estate=Math.max(0,wealth()),count=old.children.length+(old.married&&old.partner?1:0),fraction=old.will===null?1/count:2/(3*count)+(old.will===i?1/3:0),amount=Math.round(estate*fraction);const assets={props:old.props,cars:old.cars,companies:old.companies,inv:old.inv,loans:old.loans};const sole=count===1&&wealth()>=0;const prices=[HOUSES,VEH,HR].map(rows=>rows.map(x=>[x[1],x[2]]));newLife();[HOUSES,VEH,HR].forEach((rows,j)=>rows.forEach((x,k)=>{x[1]=prices[j][k][0];if(j===0)x[2]=prices[j][k][1]}));s.name=c.n+' '+old.name.split(' ').pop();s.gender=c.g;s.age=c.a;s.generation=old.generation+1;s.priceIndex=old.priceIndex;s.inflation=old.inflation;s.cycle=old.cycle;s.i=cl(50+c.education*3);s.m=amount;s.pais=s.age<18;if(sole){Object.assign(s,assets);s.m=old.m;for(const p of s.props)if(p.st==='moro'&&s.age<18)p.st='livre'}if(s.age>=18){s.job=JOBS.none[0][0];s.sal=Math.round(JOBS.none[0][1]*s.priceIndex);s.lastSal=s.sal}if(s.age>=66){s.job=null;s.sal=0;s.pen=Math.round(7000*s.priceIndex)}s.log=[];log('Geração '+s.generation+': recebes uma herança de '+eur(amount)+'.','good');render()}
 
 
 function careerStats(){return s.careerStats||(s.careerStats={performance:60,training:0,stress:20});}
 function civilianJob(){return !!s.job&&!(s.lad&&['mil','pol'].includes(s.lad.k));}
-function careerAction(k){if(s.dead||s.pending||s.age<18||!civilianJob()||used['career'+k])return;const c=careerStats();const cost=Math.round(500*s.priceIndex);if(k==='train'&&s.m<cost)return;used['career'+k]=1;if(k==='train'){s.m-=cost;c.training++;c.performance=cl(c.performance+12);s.i=cl(s.i+2);log('Concluis formação profissional.','good')}else if(k==='effort'){c.performance=cl(c.performance+15);c.stress=cl(c.stress+15);s.h=cl(s.h-2);log('Melhoras o desempenho.','good')}else if(k==='rest'){c.stress=cl(c.stress-25);s.f=cl(s.f+4);log('Recuperas do stress.','good')}render()}
-function careerPanel(){if(!civilianJob()||s.age<18)return '';const c=careerStats(),ok=!s.dead&&!s.pending;return '<h2>Avaliação profissional</h2><p>Desempenho: '+c.performance+'/100 · Stress: '+c.stress+'/100 · Formações: '+c.training+'</p><div class="row">'+B('Formação ('+eur(500*s.priceIndex)+')',"careerAction('train')",!ok||used.careertrain||s.m<Math.round(500*s.priceIndex))+B('Melhorar desempenho',"careerAction('effort')",!ok||used.careereffort)+B('Descansar',"careerAction('rest')",!ok||used.careerrest)+'</div>'}
+function careerAction(k){if(s.dead||s.age<18||!civilianJob()||used['career'+k])return;const c=careerStats();const cost=Math.round(500*s.priceIndex);if(k==='train'&&s.m<cost)return;used['career'+k]=1;if(k==='train'){s.m-=cost;c.training++;c.performance=cl(c.performance+12);s.i=cl(s.i+2);log('Formação concluída.','good')}else if(k==='effort'){c.performance=cl(c.performance+15);c.stress=cl(c.stress+15);s.h=cl(s.h-2);log('Desempenho melhorado.','good')}else if(k==='rest'){c.stress=cl(c.stress-25);s.f=cl(s.f+4);log('Stress reduzido.','good')}render()}
+function careerPanel(){if(!civilianJob()||s.age<18)return '';const c=careerStats(),ok=!s.dead;return '<h2>Avaliação profissional</h2><p>Desempenho: '+c.performance+'/100 · Stress: '+c.stress+'/100 · Formações: '+c.training+'</p><div class="row">'+B('Formação ('+eur(500*s.priceIndex)+')',"careerAction('train')",!ok||used.careertrain||s.m<Math.round(500*s.priceIndex))+B('Melhorar desempenho',"careerAction('effort')",!ok||used.careereffort)+B('Descansar',"careerAction('rest')",!ok||used.careerrest)+'</div>'}
 const REMOVED_CAREER_JOBS=new Set(["Atleta de clube local","Atleta profissional","Atleta de elite","Técnico de emergência júnior","Técnico de emergência","Coordenador de emergência"]);
 const REMOVED_COURSES=new Set(["desp","inem"]);
 const REMOVED_ENTRY={desp:["Atleta de clube local",14000],inem:["Técnico de emergência júnior",17000]};
@@ -515,10 +526,10 @@ function migrateRemovedCareers(){
  if(hadStudy)s.study=null;
  if(hadJob){
   s.job=null;s.sal=0;s.unemp=0;s.lad=null;
-  if(!s.dead)log("A tua carreira foi removida desta versão. Podes procurar um novo emprego ou estudar; conservas o património e os descontos anteriores.","ev2");
+  if(!s.dead)log("Carreira removida. Património e descontos mantidos. Procura emprego ou estuda.","ev2");
  }
  if(REMOVED_COURSES.has(s.lad?.k))s.lad=null;
- if((hadCourse||hadStudy)&&!hadJob&&!s.dead)log("A formação anterior foi removida desta versão. Podes escolher outra formação.","ev2");
+ if((hadCourse||hadStudy)&&!hadJob&&!s.dead)log("Formação removida. Escolhe outro curso.","ev2");
 }
 function entryJobs(course=s.course){
   // Preserva a sequência aleatória de um evento de ofertas guardado antes da remoção.
@@ -538,10 +549,10 @@ function opps(){
 }
 
 function apply(i){
-  if(s.dead||s.pending||securityJob()||s.age<16||s.age>=66||s.study||(used.a||0)>=3)return;
+  if(s.dead||careerEvent()||securityJob()||s.age<16||s.age>=66||s.study||(used.a||0)>=3)return;
   const j=(s.age<18?JOBS.pt:opps())[i];if(!j)return;
   used.a=(used.a||0)+1;
-  if(Math.random()<Math.min(.9,.45+(s.i-(j[2]||40))/150)){s.job=j[0];s.sal=Math.round(j[1]*s.priceIndex);s.lastSal=s.sal;s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=4;log("Foste aceite como "+j[0].toLowerCase()+" ("+eur(s.sal)+" brutos por ano).","good")}
+  if(Math.random()<Math.min(.9,.45+(s.i-(j[2]||40))/150)){s.job=j[0];s.sal=Math.round(j[1]*s.priceIndex);s.lastSal=s.sal;s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=4;log("Foste aceite como "+j[0].toLowerCase()+" ("+eur(s.sal)+" brutos/ano).","good")}
   else{s.f-=2;log("A tua candidatura a "+j[0].toLowerCase()+" não foi aceite.","bad")}
   norm();render();
 }
@@ -550,23 +561,23 @@ function ladder(k){
   if(SECURITY[k])return;
   const im=s.lad&&s.lad.k==="mil",isPilot=s.lad&&s.lad.k==="pil",isCareer=!!CAREER_LADDERS[k];
   const reqY=im?(s.lad.r<3?3:5):isPilot?(s.lad.r<2?3:4):isCareer?(s.lad.r===0?2:3):0;
-  if(s.dead||s.pending||used["l"+k]||(k==="mil"&&(s.h<=70||(!im&&s.course!=="mil"&&s.age>24)||(im&&(s.lad.y||0)<reqY)))||(k==="pil"&&(!isPilot||(s.lad.y||0)<reqY))||(isCareer&&(!s.lad||s.lad.k!==k||(s.lad.y||0)<reqY)))return;
+  if(s.dead||careerEvent()||used["l"+k]||(k==="mil"&&(s.h<=70||(!im&&s.course!=="mil"&&s.age>24)||(im&&(s.lad.y||0)<reqY)))||(k==="pil"&&(!isPilot||(s.lad.y||0)<reqY))||(isCareer&&(!s.lad||s.lad.k!==k||(s.lad.y||0)<reqY)))return;
   const L=k==="pol"?POL:k==="pil"?PILOT_LADDER:isCareer?CAREER_LADDERS[k]:milL();
   const r=s.lad&&s.lad.k===k?s.lad.r+1:0,x=L[r];if(!x)return;
   used["l"+k]=1;if(k==="pol")s.m-=4000;
   const p=Math.max(.1,Math.min(.9,k==="pol"?.6-.07*r+(s.i+s.f-100)/500+(s.course==="pol"?.1:0):k==="pil"?.62-.07*r+(s.i+s.h-100)/550+(s.course==="pil"?.12:0):isCareer?.72+(careerStats().performance-60)/250-.07*r+(s.i+s.f-100)/650+(s.course===k?.1:0):.55-.04*r+(s.h+s.i-100)/500+(s.course==="mil"?.1:0)));
-  if(Math.random()<p){s.lad={k,r,y:0};s.job=x[0];s.sal=k==="mil"?x[1]:Math.round(x[1]*s.priceIndex);s.lastSal=s.sal;s.unemp=0;s.f+=10;log((k==="pol"?"Ganhas as eleições e és ":"Passas a ")+x[0]+" ("+eur(s.sal)+" brutos por ano).","good")}
-  else{s.f-=5;log(k==="pol"?"Perdes as eleições.":k==="pil"?"A companhia adia a tua promoção.":"Não consegues a promoção.","bad")}
+  if(Math.random()<p){s.lad={k,r,y:0};s.job=x[0];s.sal=k==="mil"?x[1]:Math.round(x[1]*s.priceIndex);s.lastSal=s.sal;s.unemp=0;s.f+=10;log((k==="pol"?"Ganhas as eleições e és ":"Passas a ")+x[0]+" ("+eur(s.sal)+" brutos/ano).","good")}
+  else{s.f-=5;log(k==="pol"?"Perdes as eleições.":k==="pil"?"Promoção adiada.":"Promoção recusada.","bad")}
   norm();render();
 }
 
 function applyPilot(){
-  if(s.dead||s.pending||s.job||s.course!=="pil"||s.age<21||s.age>=66)return;
-  const x=PILOT_LADDER[0];s.job=x[0];s.sal=x[1];s.lastSal=x[1];s.unemp=0;s.lad={k:"pil",r:0,y:0};s.f+=4;log("Começas a carreira como "+x[0]+" ("+eur(x[1])+" brutos por ano).","good");render();
+  if(s.dead||careerEvent()||s.job||s.course!=="pil"||s.age<21||s.age>=66)return;
+  const x=PILOT_LADDER[0];s.job=x[0];s.sal=x[1];s.lastSal=x[1];s.unemp=0;s.lad={k:"pil",r:0,y:0};s.f+=4;log("Começas a carreira como "+x[0]+" ("+eur(x[1])+" brutos/ano).","good");render();
 }
 
-function startCo(i){const x=COMP[i];if(s.dead||s.age<20||s.m<x[1]||s.pending)return;s.m-=x[1];businesses().push({n:x[0],v:x[1],revenue:x[2],cost:x[3],risk:x[4],growth:x[5],years:0});log("Abres um negócio de "+x[0]+" com capital de "+eur(x[1])+".","good");render()}
-function closeCo(i){const a=businesses(),b=a[i];if(s.dead||s.pending||!b)return;const v=coValue(b);if(s.m+v<0)return;s.m+=v;a.splice(i,1);log("Vendes "+b.n+" por valor líquido de "+eur(v)+".",v>=0?"good":"bad");render()}
+function startCo(i){const x=COMP[i];if(s.dead||s.age<20||s.m<x[1])return;s.m-=x[1];businesses().push({n:x[0],v:x[1],revenue:x[2],cost:x[3],risk:x[4],growth:x[5],years:0});log("Abres um negócio de "+x[0]+" com capital de "+eur(x[1])+".","good");render()}
+function closeCo(i){const a=businesses(),b=a[i];if(s.dead||!b)return;const v=coValue(b);if(s.m+v<0)return;s.m+=v;a.splice(i,1);log("Vendes "+b.n+" por valor líquido de "+eur(v)+".",v>=0?"good":"bad");render()}
 
 function getPartnerGender(){
   if(s.orientation==="het") return s.gender==="M"?"F":"M";
@@ -582,10 +593,10 @@ function friend(i){
 }
 
 function love(a){
-  if(s.dead)return;
+  if(s.dead||familyEvent(a))return;
   if(a=="find"){used.lf=1;if(Math.random()<.35+s.f/250){const pg=getPartnerGender();const sal=rnd(12000,28000);s.partner={n:(pg==='M'?pick(N1_M):pick(N1_F)),a:Math.max(16,s.age+rnd(-3,4)),sal};s.q=50;s.f+=8;log("Começas a namorar com "+s.partner.n+" ("+s.partner.a+" anos).","good")}else{s.f-=3;log("Não encontras ninguém especial este ano.","bad")}}
   if(a=="date"){used.d=1;s.q=Math.min(100,s.q+10);s.f+=3;s.m-=120;log("Passas uma noite especial com "+s.partner.n+".","good")}
-  if(a=="move"){s.cohabiting=true;s.f+=8;log(s.partner.n+" passa a morar contigo e contribui com 40% do seu salário bruto ("+eur(Math.round(s.partner.sal*0.4))+"/ano) para as despesas!","good")}
+  if(a=="move"){s.cohabiting=true;s.f+=8;log(s.partner.n+" passa a morar contigo · contribuição "+eur(Math.round(s.partner.sal*0.4))+"/ano.","good")}
   if(a=="w1"||a=="w2"){const c=a=="w1"?4000:15000;if(Math.random()<.3+s.q/130){marry();s.m-=c;s.q=Math.min(100,s.q+10);s.f+=15;log("Casas com "+s.partner.n+" ("+eur(c)+").","good")}else{s.q-=15;s.f-=8;log(s.partner.n+" ainda não está pronto(a) para casar.","bad")}}
   if(a=="end"){log("Terminas com "+s.partner.n+".","bad");separate();s.f-=10}
   if(a=="kid"){used.k=1;if(Math.random()<(s.age<=35?.8:s.age<=42?.4:.1)){haveKid();s.f+=10;s.h-=1;s.q=Math.min(100,s.q+5);log("Nasce o teu filho número "+s.kids+".","good")}else log("Não conseguem ter um filho este ano.","bad")}
@@ -595,65 +606,65 @@ function love(a){
 function setOrientation(o){s.orientation=o;render()}
 
 function extra(mode){
-  const ok=!s.dead&&!s.pending;let h="";
+  const ok=!s.dead&&!careerEvent();let h="";
   if(!mode&&s.age>=16&&s.age<66&&!s.study&&!(s.job&&s.lad)){
-    h+="<h2>Oportunidades de trabalho</h2><p class=\"sub\">Máx. 3 candidaturas/ano.</p>"+(s.age<18?JOBS.pt:opps()).map((j,i)=>`<div class="item"><div><b>${j[0]}</b><div class="sub">${eur(Math.round(j[1]*s.priceIndex))} brutos por ano</div></div><div class="row">${B("Candidatar-me",`apply(${i})`,!ok||(used.a||0)>=3||s.job==j[0])}</div></div>`).join("");
+    h+="<h2>Empregos disponíveis</h2><p class=\"sub\">Máx. 3 candidaturas/ano.</p>"+(s.age<18?JOBS.pt:opps()).map((j,i)=>`<div class="item"><div><b>${j[0]}</b><div class="sub">${eur(Math.round(j[1]*s.priceIndex))} brutos/ano</div></div><div class="row">${B("Candidatar-me",`apply(${i})`,!ok||(used.a||0)>=3||s.job==j[0])}</div></div>`).join("");
   }
   if((!mode||mode==="progressao")&&s.age>=18&&!s.study){
     const pr=s.lad&&s.lad.k=="pol"?s.lad.r+1:0,im=s.lad&&s.lad.k=="mil",ML=milL(),mr=im?s.lad.r+1:0;
     const reqY=im?(s.lad.r<3?3:5):0;
     if(s.age>=21)h+="<h2>Carreira política</h2><p class=\"sub\">Cargo atual: "+(s.lad&&s.lad.k=="pol"&&s.job?POL[s.lad.r][0]:"nenhum")+". Campanha: 4 000 €.</p>"+(s.job&&s.lad&&s.lad.k=="pol"?"<p>Faltam "+((s.lad.r==5?5:4)-s.lad.y)+" ano(s) de mandato.</p>":POL[pr]?"<div class=\"row\">"+B("Concorrer a "+POL[pr][0],"ladder('pol')",!ok||used.lpol||s.m<4000||s.i<40)+"</div>":"");
-    if(s.age<62)h+="<h2>Carreira militar (Exército)</h2><p class=\"sub\">"+(s.course=="mil"?"Via de oficiais, após conclusão da Academia Militar (ingresso civil até aos 21 anos). ":"Via de praças e sargentos (alistamento até aos 24 anos). ")+"Posto atual: "+(im?ML[s.lad.r][0]:"nenhum")+". Exige saúde acima de 70. Subir de posto exige "+(im&&s.lad.r<3?"3 anos":"5 anos")+" no posto atual"+(im?" (tens "+(s.lad.y||0)+")":"")+".</p>"+(ML[mr]&&s.h>70&&(im||(s.course==="mil"||s.age<=24))?"<div class=\"row\">"+B((im?"Concorrer a promoção: ":"Alistar-me como ")+ML[mr][0],"ladder('mil')",!ok||used.lmil||(im&&(s.lad.y||0)<reqY))+"</div>":"");
+    if(s.age<62)h+="<h2>Carreira militar (Exército)</h2><p class=\"sub\">"+(s.course=="mil"?"Oficiais · ":"Praças e sargentos · ")+"Posto: "+(im?ML[s.lad.r][0]:"nenhum")+" · Saúde > 70 · Promoção: "+(im&&s.lad.r<3?"3 anos":"5 anos")+" no posto"+(im?" (tens "+(s.lad.y||0)+")":"")+".</p>"+(ML[mr]&&s.h>70&&(im||(s.course==="mil"||s.age<=24))?"<div class=\"row\">"+B((im?"Promover a: ":"Alistar-me como ")+ML[mr][0],"ladder('mil')",!ok||used.lmil||(im&&(s.lad.y||0)<reqY))+"</div>":"");
     const ck=s.job?(s.lad&&CAREER_LADDERS[s.lad.k]?s.lad.k:careerKeyForJob(s.job)):null;
     if(securityJob())h+=securityPanel();
     else if(ck){
       const L=CAREER_LADDERS[ck];
       if(!s.lad||s.lad.k!==ck)s.lad=careerStateForJob(s.job);
       const r=s.lad.r,next=L[r+1],need=r===0?2:3;
-      h+="<h2>Progressão profissional</h2><p class=\"sub\">Percurso: "+COURSES[ck].n+". Função atual: "+L[r][0]+". Experiência nesta função: "+(s.lad.y||0)+" ano(s).</p>";
-      if(next)h+="<p class=\"sub\">Próximo nível: "+next[0]+" · mínimo de "+need+" anos na função atual.</p><div class=\"row\">"+B("Concorrer a promoção: "+next[0],"ladder('"+ck+"')",!ok||used['l'+ck]||(s.lad.y||0)<need)+"</div>";
-      else h+="<p class=\"sub\">Atingiste o topo deste percurso profissional.</p>";
+      h+="<h2>Progressão profissional</h2><p class=\"sub\">Percurso: "+COURSES[ck].n+". Cargo: "+L[r][0]+". Experiência: "+(s.lad.y||0)+" ano(s).</p>";
+      if(next)h+="<p class=\"sub\">Próximo nível: "+next[0]+" · mínimo "+need+" anos na função atual.</p><div class=\"row\">"+B("Promover a: "+next[0],"ladder('"+ck+"')",!ok||used['l'+ck]||(s.lad.y||0)<need)+"</div>";
+      else h+="<p class=\"sub\">Topo da carreira.</p>";
     }
     if(s.course==="pil"||(s.lad&&s.lad.k==="pil")){
       const ip=s.lad&&s.lad.k==="pil",pr=ip?s.lad.r:-1,next=ip?PILOT_LADDER[pr+1]:null,need=ip?(pr<2?3:4):0;
-      h+="<h2>Carreira de piloto</h2><p class=\"sub\">"+(ip?"Categoria atual: "+PILOT_LADDER[pr][0]+". Experiência nesta etapa: "+(s.lad.y||0)+" ano(s).":"Curso de piloto concluído. Procura a oportunidade de copiloto regional na lista de empregos.")+"</p>";
-      if(ip&&next)h+="<p class=\"sub\">Próxima progressão: "+next[0]+" · exige "+need+" anos na etapa atual.</p><div class=\"row\">"+B("Concorrer a promoção: "+next[0],"ladder('pil')",!ok||used.lpil||(s.lad.y||0)<need)+"</div>";
-      else if(ip)h+="<p class=\"sub\">Atingiste o topo da carreira de piloto.</p>";
+      h+="<h2>Carreira de piloto</h2><p class=\"sub\">"+(ip?"Cargo: "+PILOT_LADDER[pr][0]+". Experiência: "+(s.lad.y||0)+" ano(s).":"Curso concluído. Consulta Emprego.")+"</p>";
+      if(ip&&next)h+="<p class=\"sub\">Próximo nível: "+next[0]+" · exige "+need+" anos na etapa atual.</p><div class=\"row\">"+B("Promover a: "+next[0],"ladder('pil')",!ok||used.lpil||(s.lad.y||0)<need)+"</div>";
+      else if(ip)h+="<p class=\"sub\">Topo da carreira.</p>";
     }
   }
   return h;
 }
 
 function studyHtml(){
-  const ok=!s.dead&&!s.pending;
+  const ok=!s.dead&&!careerEvent();
   const supKeys=Object.keys(COURSES).filter(k=>COURSES[k].sup);
   const outKeys=Object.keys(COURSES).filter(k=>!COURSES[k].sup);
-  return'<h2>Cursos Superiores</h2>'+grid(supKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos, "+(C.cost?eur(C.cost):"gratuito")+(C.req?", inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||!securityCourseAllowed(k)||(k=="mil"&&s.h<=70)))}))
-  +'<h2>Outros Cursos e Formação Profissional</h2>'+grid(outKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos, "+(C.cost?eur(C.cost):"gratuito")+(C.req?", inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||!securityCourseAllowed(k)))}));
+  return'<h2>Ensino superior</h2>'+grid(supKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos · "+coursePrice(k)+(C.req?" · Inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||!securityCourseAllowed(k)||(k=="mil"&&s.h<=70)))}))
+  +'<h2>Formação profissional</h2>'+grid(outKeys.map(k=>{const C=COURSES[k];return tile(C.ico,C.n,C.yrs+" anos · "+coursePrice(k)+(C.req?" · Inteligência "+C.req:""),B("Inscrever-me",`study('${k}')`,!ok||s.course==k||!securityCourseAllowed(k)))}));
 }
 
 function negHtml(){
   if(s.age<20)return "";
   const owned=businesses();
   let h="<h2>Os teus negócios</h2>";
-  h+=owned.length?grid(owned.map((b,i)=>{coInit(b);const off=s.dead||!!s.pending, f=s.priceIndex, btn=(label,k,disabled=false)=>B(label,`coAction(${i},'${k}')`,off||disabled||b.actions[k]===s.age), funds=b.cash+s.m;return tile("🏢",b.n,"Valor líquido de venda: "+eur(coValue(b))+" · "+b.years+" ano(s)<br>Funcionários: "+b.staff+" · Filiais: "+b.branches+" · Gerente: "+(b.manager?"Sim":"Não")+"<br>Reputação: "+b.rep+"% · Caixa: "+eur(b.cash)+" · Dívida: "+eur(b.debt)+"<br>Faturação prevista: "+eur(b.revenue)+" · Custos: "+eur(b.cost)+"<br>Resultado previsto: "+eur(businessEstimate(b))+"<br>Último ano: "+(b.last?"Faturação "+eur(b.last.sales)+" · Custos "+eur(b.last.expenses)+" · Resultado líquido "+eur(b.last.net):"Sem histórico")+"<br>Distribuição de lucros: "+b.div+"%",btn("Contratar · "+eur(2000*f),'hire',funds<2000*f)+btn("Publicidade · "+eur(5000*f),'ads',funds<5000*f)+btn(b.manager?"Dispensar gerente":"Contratar gerente · "+eur(32000*f)+"/ano",'manager')+btn("Abrir filial · "+eur(Math.round(b.v*.55)),'expand',funds<Math.round(b.v*.55))+btn("Crédito empresarial · "+eur(Math.round(b.v*.25)),'loan',!!b.debt||businessEstimate(b)<Math.round(b.v*.25)*.3)+btn("Levantar caixa",'withdraw',b.cash<=0)+[0,50,100].map(d=>B("Distribuir "+d+"%",`coAction(${i},'div${d}')`,off||b.div===d)).join('')+B("Vender empresa",`closeCo(${i})`,off||s.m+coValue(b)<0))})):"<p class='sub'>Ainda não tens empresas.</p>";
-  h+="<h2>Abrir outro negócio</h2>";
-  h+=grid(COMP.map((x,i)=>tile(["☕","🛒","💻","🏗️"][i],x[0],"Capital inicial "+eur(x[1])+" · Faturação de referência "+eur(x[2])+"/ano · Custos operacionais "+eur(x[3])+"/ano · Resultado esperado antes de impostos "+eur(x[2]-x[3])+"/ano · Risco "+(x[4]>=.35?"elevado":x[4]>=.28?"moderado":"moderado/baixo"),B("Abrir",`startCo(${i})`,s.m<x[1]||s.dead||!!s.pending))));
+  h+=owned.length?grid(owned.map((b,i)=>{coInit(b);const off=s.dead, f=s.priceIndex, btn=(label,k,disabled=false)=>B(label,`coAction(${i},'${k}')`,off||disabled||b.actions[k]===s.age), funds=b.cash+s.m;return tile("🏢",b.n,"Valor de venda: "+eur(coValue(b))+" · "+b.years+" ano(s)<br>Funcionários: "+b.staff+" · Filiais: "+b.branches+" · Gerente: "+(b.manager?"Sim":"Não")+"<br>Reputação: "+b.rep+"% · Caixa: "+eur(b.cash)+" · Dívida: "+eur(b.debt)+"<br>Faturação prevista: "+eur(b.revenue)+" · Custos: "+eur(b.cost)+"<br>Lucro previsto: "+eur(businessEstimate(b))+"<br>Último ano: "+(b.last?"Faturação "+eur(b.last.sales)+" · Custos "+eur(b.last.expenses)+" · Lucro líquido "+eur(b.last.net):"Sem histórico")+"<br>Distribuição: "+b.div+"%",btn("Contratar · "+eur(2000*f),'hire',funds<2000*f)+btn("Publicidade · "+eur(5000*f),'ads',funds<5000*f)+btn(b.manager?"Dispensar gerente":"Contratar gerente · "+eur(32000*f)+"/ano",'manager')+btn("Abrir filial · "+eur(Math.round(b.v*.55)),'expand',funds<Math.round(b.v*.55))+btn("Crédito empresarial · "+eur(Math.round(b.v*.25)),'loan',!!b.debt||businessEstimate(b)<Math.round(b.v*.25)*.3)+btn("Levantar caixa",'withdraw',b.cash<=0)+[0,50,100].map(d=>B("Distribuir "+d+"%",`coAction(${i},'div${d}')`,off||b.div===d)).join('')+B("Vender empresa",`closeCo(${i})`,off||s.m+coValue(b)<0))})):"<p class='sub'>Sem empresas.</p>";
+  h+="<h2>Abrir negócio</h2>";
+  h+=grid(COMP.map((x,i)=>tile(["☕","🛒","💻","🏗️"][i],x[0],"Capital inicial "+eur(x[1])+" · Faturação "+eur(x[2])+"/ano · Custos "+eur(x[3])+"/ano · Lucro estimado (antes de imposto) "+eur(x[2]-x[3])+"/ano · Risco "+(x[4]>=.35?"elevado":x[4]>=.28?"moderado":"moderado/baixo"),B("Abrir",`startCo(${i})`,s.m<x[1]||s.dead))));
   return h;
 }
 
 function offers(n,l){const pool=l||[...entryJobs(),...JOBS.none];return[...pool].sort(()=>Math.random()-.5).slice(0,n).map(j=>[j[0],(function(){const factor=rnd(90,111);return SECURITY[careerKeyForJob(j[0])]?Math.round(j[1]*s.priceIndex):Math.round(j[1]*s.priceIndex*factor/10000)*100})()])}
-function offerEv(l){l=l.filter(j=>!REMOVED_CAREER_JOBS.has(j[0])).map(j=>{j=[LEGACY_JUSTICE[j[0]]||j[0],j[1]];const k=careerKeyForJob(j[0]);return SECURITY[k]?[j[0],Math.round(CAREER_LADDERS[k].find(x=>x[0]===j[0])[1]*s.priceIndex)]:j});return{saveEvent:{kind:"offer",args:l},t:"Ofertas de emprego:",ch:[...l.map(j=>[j[0]+" ("+eur(j[1])+" por ano)",s=>{s.job=j[0];s.sal=j[1];s.lastSal=j[1];s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=3;return"Começas a trabalhar como "+j[0].toLowerCase()+"."}]),["Recusar todas",s=>"Continuas à procura."]]}}
-function courseEv(){return{saveEvent:{kind:"course"},t:"Que curso queres tirar?",ch:[...Object.keys(COURSES).filter(k=>(k!=="mil"||s.age<=21)&&securityCourseAllowed(k)).map(k=>[COURSES[k].n+(COURSES[k].req?" (exige inteligência "+COURSES[k].req+")":""),()=>enrol(k)]),["Agora não",()=>"Decides não estudar por agora."]]}}
+function offerEv(l){l=l.filter(j=>!REMOVED_CAREER_JOBS.has(j[0])).map(j=>{j=[LEGACY_JUSTICE[j[0]]||j[0],j[1]];const k=careerKeyForJob(j[0]);return SECURITY[k]?[j[0],Math.round(CAREER_LADDERS[k].find(x=>x[0]===j[0])[1]*s.priceIndex)]:j});return{saveEvent:{kind:"offer",args:l},t:"Ofertas de emprego",ch:[...l.map(j=>[j[0]+" ("+eur(j[1])+" por ano)",s=>{s.job=j[0];s.sal=j[1];s.lastSal=j[1];s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=3;return"Começas a trabalhar como "+j[0].toLowerCase()+"."}]),["Recusar todas",s=>"Continuas à procura."]]}}
+function courseEv(){return{saveEvent:{kind:"course"},t:"Escolhe um curso",ch:[...Object.keys(COURSES).filter(k=>(k!=="mil"||s.age<=21)&&securityCourseAllowed(k)).map(k=>[COURSES[k].n+" · "+coursePrice(k)+(COURSES[k].req?" · Int. "+COURSES[k].req:""),()=>enrol(k)]),["Agora não",()=>"Adias os estudos."]]}}
 
-function start(k){const C=COURSES[k];s.study={k,left:C.yrs};s.m-=C.cost;s.job=null;s.sal=0;s.lad=null}
+function start(k){const C=COURSES[k],fees=TUITION[k],charge=fees?fees[0]:C.cost;s.study={k,left:C.yrs,...(fees?{annualTuition:true}:{})};s.m-=charge;s.job=null;s.sal=0;s.lad=null;return charge}
 function enrol(k){
   const C=COURSES[k];
   if(!C)return "Esta formação deixou de estar disponível.";
   if(!securityCourseAllowed(k))return "Não cumpres os requisitos de idade ou saúde para esta formação.";
   if(k==="mil"&&s.age>21)return "Já ultrapassaste a idade máxima de ingresso civil na Academia Militar (21 anos).";
   if(s.i<C.req){s.f-=4;k=pick(["ele","coz","inf"]);start(k);return"Não tiveste nota para "+C.n+". Inscreves-te antes em "+COURSES[k].n+"."}
-  start(k);return"Inscreves-te em "+C.n+(C.cost?" e pagas "+eur(C.cost)+".":".");
+  const charge=start(k);return"Inscreves-te em "+C.n+(charge?" · "+(TUITION[k]?"propina: ":"custo: ")+eur(charge)+".":".");
 }
 
 function wealth(){return s.m-s.loans.reduce((a,l)=>a+l.balance,0)+Object.values(s.inv).reduce((a,b)=>a+b,0)+s.props.reduce((a,p)=>a+p.v-p.debt,0)+s.cars.reduce((a,c)=>a+c.v-(c.debt||0),0)+businesses().reduce((a,b)=>{coInit(b);return a+b.v+b.cash-b.debt},0)}
@@ -678,14 +689,18 @@ function economy(){
 function pension(){return Math.round((s.contributions||0)/Math.max(1,s.workedYears)*Math.min(.8,s.workedYears*.02)*s.priceIndex)}
 function loanRate(){return .065+Math.max(0,s.inflation)*.6}
 function debtService(){return s.loans.reduce((a,l)=>a+l.payment,0)+s.props.reduce((a,p)=>a+(p.debt?Math.min(p.debt,p.d0/25)+p.debt*(.025+Math.max(0,s.inflation)):0),0)+s.cars.reduce((a,c)=>a+(c.debt?Math.min(c.debt,c.d0/5)+c.debt*c.rt:0),0)}
-function personalLoan(amount){const rate=loanRate(),payment=amount*rate/(1-Math.pow(1+rate,-5));if(s.dead||s.pending||s.age<18||s.m<0||debtService()+payment>(s.sal+s.pen)*.35)return; s.loans.push({balance:amount,rate,payment});s.m+=amount;log('Crédito pessoal contratado: '+eur(amount)+'.');render()}
-function bankHtml(){return '<h2>Economia e banco</h2><p>'+ECON[s.cycle][0]+' · Inflação: '+(s.inflation*100).toFixed(1)+'% · Índice de preços: '+(s.priceIndex*100).toFixed(0)+'</p><p>Reforma estimada: '+eur(pension())+'/ano · '+s.workedYears+' anos de descontos.</p><p>Encargos anuais com crédito: '+eur(debtService())+'.</p><p>Crédito pessoal a 5 anos, taxa fixa '+(loanRate()*100).toFixed(1)+'%. Esforço máximo: 35%.</p><div class="row">'+[2000,5000,10000,20000].map(a=>B(eur(a),`personalLoan(${a})`,s.age<18||s.dead||s.pending||s.m<0||debtService()+a*loanRate()/(1-Math.pow(1+loanRate(),-5))>(s.sal+s.pen)*.35)).join('')+'</div>'+s.loans.map(l=>'<p>Dívida: '+eur(l.balance)+' · Prestação anual: '+eur(l.payment)+'</p>').join('')}
+function personalLoan(amount){const rate=loanRate(),payment=amount*rate/(1-Math.pow(1+rate,-5));if(s.dead||s.age<18||s.m<0||debtService()+payment>(s.sal+s.pen)*.35)return; s.loans.push({balance:amount,rate,payment});s.m+=amount;log('Crédito pessoal contratado: '+eur(amount)+'.');render()}
+function bankHtml(){return '<h2>Economia e banco</h2><p>'+ECON[s.cycle][0]+' · Inflação: '+(s.inflation*100).toFixed(1)+'% · Índice de preços: '+(s.priceIndex*100).toFixed(0)+'</p><p>Pensão estimada: '+eur(pension())+'/ano · '+s.workedYears+' anos de descontos</p><p>Prestações/ano: '+eur(debtService())+'.</p><p>Crédito a 5 anos · taxa fixa '+(loanRate()*100).toFixed(1)+'% · Esforço máx. 35%</p><div class="row">'+[2000,5000,10000,20000].map(a=>B(eur(a),`personalLoan(${a})`,s.age<18||s.dead||s.m<0||debtService()+a*loanRate()/(1-Math.pow(1+loanRate(),-5))>(s.sal+s.pen)*.35)).join('')+'</div>'+s.loans.map(l=>'<p>Dívida: '+eur(l.balance)+' · Prestação anual: '+eur(l.payment)+'</p>').join('')}
 function yearly(){
   let net=0,d=0,rent=0;
   if(civilianJob()&&s.age>=18){const c=careerStats();c.performance=cl(c.performance+rnd(-8,5)+(s.f-50)/20-c.stress/30);c.performance=Math.round(c.performance);c.stress=cl(c.stress+rnd(-5,9));if(c.stress>75){s.h=cl(s.h-3);s.f=cl(s.f-4)}}
   if(s.job){s.workedYears=(s.workedYears||0)+1;s.lastSal=s.sal;s.contributions+=s.sal/s.priceIndex}
   if(s.lad&&s.job)s.lad.y=(s.lad.y||0)+1;
-  if(s.study){s.i+=2;if(--s.study.left<=0){s.course=s.study.k;log("Terminas o curso: "+COURSES[s.course].n+".","good");s.study=null}}
+  if(s.study){
+    s.i+=2;
+    if(--s.study.left<=0){s.course=s.study.k;log("Terminas o curso: "+COURSES[s.course].n+".","good");s.study=null}
+    else if(s.study.annualTuition&&TUITION[s.study.k]){const fees=TUITION[s.study.k],fee=fees[fees.length-s.study.left];if(Number.isFinite(fee)){net-=fee;log("Propina: "+eur(fee)+".")}}
+  }
   for(const b of BANKS){const v=s.inv[b.id]||0;if(v>0){const n=Math.round(v*(1+b.r+(b.g==="mer"?ECON[s.cycle][1]:0)+(Math.random()*2-1)*b.v));d+=n-v;s.inv[b.id]=n}}
   if(d)log("Os teus investimentos "+(d>=0?"rendem ":"perdem ")+eur(Math.abs(d))+" este ano.",d>=0?"good":"bad");
   for(const p of s.props){
@@ -729,7 +744,7 @@ function yearly(){
     b.v=Math.max(0,Math.round(b.v*(1+b.growth*.5)+result*.22));
     b.revenue=Math.max(1000,Math.round(b.revenue*(1+b.growth+s.inflation+(Math.random()*2-1)*.055)));
     const costFactor=1+s.inflation+(Math.random()*2-1)*.025;b.cost=Math.max(1000,Math.round(b.cost*costFactor));if(b.manager)b.managerCost*=costFactor;
-    if(b.v+b.cash<=b.debt){net+=b.cash-b.debt;log("A empresa "+b.n+" encerra por insolvência; liquidas a dívida restante.","bad");businesses().splice(i,1)}
+    if(b.v+b.cash<=b.debt){net+=b.cash-b.debt;log("Insolvência: "+b.n+" · dívida liquidada.","bad");businesses().splice(i,1)}
   }
   const tx=Math.round(.2*((s.job?s.sal:0)+s.pen+s.unemp+rent));
   if(tx){net-=tx;log("Pagas "+eur(tx)+" de impostos (20% dos rendimentos).")}
@@ -760,7 +775,7 @@ function dep(id,a){
 
 function prop(i,a){
   const p=s.props[i];if(!p||s.dead)return;
-  if(a=="v"){s.m+=p.v-p.debt;log("Vendes "+p.n+" por "+eur(p.v)+(p.debt?" e pagas o crédito.":"."),"good");s.props.splice(i,1)}
+  if(a=="v"){if(propertyEvent(i))return;s.m+=p.v-p.debt;log("Vendes "+p.n+" por "+eur(p.v)+(p.debt?" e pagas o crédito.":"."),"good");s.props.splice(i,1)}
   else{if(a=="moro"){s.props.forEach(q=>{if(q.st=="moro")q.st="vazia"});s.pais=false;s.rent=null}p.st=a}
   render();
 }
@@ -768,14 +783,14 @@ function prop(i,a){
 function buy(i,c){
   const x=HOUSES[i];if(s.dead)return;
   s.m-=c?x[1]*.2:x[1];s.props.push({n:x[0],v:x[1],debt:c?x[1]*.8:0,d0:c?x[1]*.8:0,st:"vazia",util:x[2]});
-  log("Compras "+x[0]+(c?" com crédito à habitação (juros taxa variável: 2,5% + inflação positiva).":" a pronto."),"good");render();
+  log("Compras "+x[0]+(c?" a crédito.":" a pronto."),"good");render();
 }
 
 function buyV(i){const x=VEH[i];if(s.dead)return;s.m-=x[1];s.cars.push({n:x[0],t:x[2],price:x[1],v:x[1],k:x[3]});log("Compras: "+x[0]+".","good");render()}
-function sellV(i){const c=s.cars[i];if(!c||s.dead)return;s.m+=c.v-(c.debt||0);s.cars.splice(i,1);log("Vendes "+c.n+" por "+eur(c.v)+".","good");render()}
+function sellV(i){const c=s.cars[i];if(!c||s.dead||vehicleEvent(i))return;s.m+=c.v-(c.debt||0);s.cars.splice(i,1);log("Vendes "+c.n+" por "+eur(c.v)+".","good");render()}
 
 function work(k){
-  if(s.dead||s.pending)return;
+  if(s.dead||(s.pending&&(k==="p"||k==="s"))||(careerEvent()&&(k==="q"||k==="r")))return;
   if(k=="p"){used.p=1;s.tab="vida";s.pending=offerEv(offers(3,s.age<18?JOBS.pt:null))}
   if(k=="s"){s.tab="vida";s.pending=courseEv()}
   if(k=="q"){s.job=null;s.sal=0;s.unemp=0;s.lad=null;s.f-=2;log("Despedes-te do emprego.","bad")}
@@ -785,7 +800,7 @@ function work(k){
 }
 
 const B=(l,f,d)=>`<button ${d?"disabled":""} onclick="${f}">${l}</button>`;
-const LOCK='<h2>Bloqueado</h2><p class="sub">Disponível a partir dos 18 anos.</p>';
+const LOCK='<h2>Indisponível</h2><p class="sub">A partir dos 18 anos.</p>';
 
 function menuSub(type,key){s.menuSubs=s.menuSubs||{};s.menuSubs[type]=key;render()}
 function menuTabs(type,items){s.menuSubs=s.menuSubs||{};const active=s.menuSubs[type]||items[0][0];return '<div class="menu-tabs">'+items.map(x=>`<button class="${active===x[0]?'on':''}" onclick="menuSub('${type}','${x[0]}')">${x[1]}</button>`).join('')+'</div>'}
@@ -794,60 +809,60 @@ const PANES={
 banco:bankHtml,
 saude(){
   const items=[['gym','🏋️ Ginásio'],['bem','🩺 Bem-estar']];s.menuSubs=s.menuSubs||{};const active=s.menuSubs.saude||'gym';
-  let h='<h2>Saúde</h2><p>Estado de saúde: <b>'+s.h+'/100</b>.'+(s.age<18?' Os cuidados de saúde são gratuitos até aos 18 anos.':'')+'</p>'+menuTabs('saude',items);
+  let h='<h2>Saúde</h2><p>Saúde: <b>'+s.h+'/100</b>.'+(s.age<18?' Cuidados gratuitos até aos 18.':'')+'</p>'+menuTabs('saude',items);
   if(active==='gym')h+=gymHtml();
-  else h+=''+grid(CARE.map((c,i)=>tile(['🩺','🦷','🧠','🦵','🧖','🥗'][i],c[0],s.age<18?'Gratuito':c[1]+' €',B(used['c'+i]?'Feito este ano':'Marcar',`care(${i})`,used['c'+i]||s.dead||(s.age>=18&&s.m<c[1])))));
+  else h+=''+grid(CARE.map((c,i)=>tile(['🩺','🦷','🧠','🦵','🧖','🥗'][i],c[0],s.age<18?'Gratuito':c[1]+' €',B(used['c'+i]?'Concluído':'Marcar',`care(${i})`,used['c'+i]||s.dead||(s.age>=18&&s.m<c[1])))));
   return h;
 },
 rel(){
   const items=[['ori','🏳️‍🌈 Orientação'],['amigos','🧑‍🤝‍🧑 Amigos'],['namoro','❤️ Relações'],['filhos','👶 Filhos'],['familia','🏡 Família']];s.menuSubs=s.menuSubs||{};const active=s.menuSubs.rel||'ori';
   let h='<h2>Relações</h2>'+menuTabs('rel',items);
   if(active==='ori')h+=grid([['het','Heterossexual','💑'],['hom','Homossexual','🏳️‍🌈'],['bi','Bissexual','💜']].map(x=>tile(x[2],x[1],s.orientation===x[0]?'Selecionada':'',B(s.orientation===x[0]?'Selecionado':'Escolher',`setOrientation('${x[0]}')`,s.orientation===x[0]))));
-  if(active==='amigos')h+=(s.friends.length?grid(s.friends.map((f,i)=>tile('🧑‍🤝‍🧑',f.n,''+f.a+' anos · Amizade '+f.c+'/100',B('Sair juntos'+(s.age<18?'':' (60 €)'),`friend(${i})`,used['f'+i]||(s.age>=18&&s.m<60))))):'<p class="sub">Ainda não tens amigos próximos.</p>')+grid([tile('➕','Novo amigo','Conhece alguém',B('Fazer um amigo','friend(-1)',used.nf||s.age<5))]);
+  if(active==='amigos')h+=(s.friends.length?grid(s.friends.map((f,i)=>tile('🧑‍🤝‍🧑',f.n,''+f.a+' anos · Amizade '+f.c+'/100',B('Sair juntos'+(s.age<18?'':' (60 €)'),`friend(${i})`,used['f'+i]||(s.age>=18&&s.m<60))))):'<p class="sub">Sem amigos próximos.</p>')+grid([tile('➕','Novo amigo','Conhece alguém',B('Fazer um amigo','friend(-1)',used.nf||s.age<5))]);
   if(active==='namoro'){
-    if(!s.partner)h+='<p class="sub">Estás solteiro(a).</p>'+grid([tile('💘','Procurar relação','Conhecer alguém',B('Procurar',"love('find')",used.lf||s.age<16))]);
-    else h+=grid([tile('❤️',s.partner.n,(s.married?'Casados':s.cohabiting?'A morar juntos':'A namorar')+' · Qualidade '+s.q+'/100',B('Sair a dois (120 €)',"love('date')",used.d||s.m<120)),tile('🏠','Morar juntos','Partilhar casa',B(s.cohabiting?'Já vivem juntos':'Convidar',"love('move')",s.age<18||s.cohabiting)),...(s.married?[]:[tile('💍','Casamento simples','4 000 €',B('Casar',"love('w1')",s.age<18||s.m<4000)),tile('💒','Grande casamento','15 000 €',B('Grande casamento',"love('w2')",s.age<18||s.m<15000))]),tile('💔','Terminar relação','Separação e eventual divisão de bens',B('Terminar',"love('end')"))]);
+    if(!s.partner)h+='<p class="sub">Solteiro(a)</p>'+grid([tile('💘','Procurar relação','',B('Procurar',"love('find')",used.lf||s.age<16||familyEvent('find')))]);
+    else h+=grid([tile('❤️',s.partner.n,(s.married?'Casados':s.cohabiting?'A morar juntos':'A namorar')+' · Qualidade '+s.q+'/100',B('Sair a dois (120 €)',"love('date')",used.d||s.m<120)),tile('🏠','Morar juntos','',B(s.cohabiting?'Já vivem juntos':'Convidar',"love('move')",s.age<18||s.cohabiting)),...(s.married?[]:[tile('💍','Casamento simples','4 000 €',B('Casar',"love('w1')",s.age<18||s.m<4000||familyEvent("w1"))),tile('💒','Grande casamento','15 000 €',B('Grande casamento',"love('w2')",s.age<18||s.m<15000||familyEvent("w2")))]),tile('💔','Terminar relação','Divisão de bens conforme o regime',B('Terminar',"love('end')",familyEvent("end")))]);
   }
   if(active==='familia')h+=familyHtml();
-  if(active==='filhos')h+=s.children.map((c,i)=>tile('👶',c.n,c.a+' anos · Educação '+c.education,B('Investir na educação ('+eur(1000*s.priceIndex)+')','educate('+i+')',c.a<6||c.a>=25||used['edu'+i]||s.m<1000*s.priceIndex))).join('')+'<p>'+(s.kids?s.kidAges.map(a=>a+' anos').join(', ')+'.':'Sem filhos.')+'</p>'+grid([tile('👶','Ter um filho','Aumentar a família',B('Tentar ter um filho',"love('kid')",!s.partner||used.k||s.age<18||s.age>48))]);
+  if(active==='filhos')h+=s.children.map((c,i)=>tile('👶',c.n,c.a+' anos · Educação '+c.education,B('Educação ('+eur(1000*s.priceIndex)+')','educate('+i+')',c.a<6||c.a>=25||used['edu'+i]||s.m<1000*s.priceIndex))).join('')+'<p>'+(s.kids?s.kidAges.map(a=>a+' anos').join(', ')+'.':'Sem filhos.')+'</p>'+grid([tile('👶','Ter um filho','',B('Tentar ter um filho',"love('kid')",!s.partner||used.k||s.age<18||s.age>48||familyEvent("kid")))]);
   return h;
 },
 car(){
-  const j=!!s.job,ok=!s.dead&&!s.pending,isMil=s.lad&&s.lad.k==='mil';
+  const j=!!s.job,ok=!s.dead&&!careerEvent(),isMil=s.lad&&s.lad.k==='mil';
   const items=[['emp','💼 Emprego'],['form','🎓 Formação'],['prog','📈 Progressão']];s.menuSubs=s.menuSubs||{};const active=s.menuSubs.car||'emp';
   let h='<h2>Carreira</h2>'+menuTabs('car',items);
   if(active==='emp'){
-    h+='<p>'+ (s.study?'A estudar '+COURSES[s.study.k].n+' (faltam '+s.study.left+' anos).':s.course!=='none'?'Formação: '+COURSES[s.course].n+'.':'Sem curso.')+'</p><p>'+(j?'<b>'+s.job+'</b>, '+eur(s.sal)+' brutos por ano.'+(s.pen?' + Pensão de reforma: '+eur(s.pen)+'/ano':''):s.pen?'Estás reformado (Pensão: '+eur(s.pen)+'/ano).':s.unemp?'Desempregado (subsídio: '+eur(s.unemp)+'/ano).':'Desempregado, sem subsídio.')+'</p><div class="row">'
-    +(j?(isMil||securityJob()?'':B('Pedir aumento',"work('r')",used.r||!ok)+B('Fazer horas extra',"work('o')",used.o||!ok)+B('Mudar de empresa','changeCo()',used.cc||!ok))+B('Despedir-me',"work('q')",!ok):'')+'</div>';
-    if(s.age>=16&&s.age<66&&!s.study&&!(s.job&&s.lad))h+='<h2>Oportunidades de trabalho</h2><p class="sub">Máx. 3 candidaturas/ano.</p>'+(s.age<18?JOBS.pt:opps()).map((job,i)=>`<div class="item"><div><b>${job[0]}</b><div class="sub">${eur(Math.round(job[1]*s.priceIndex))} brutos por ano</div></div><div class="row">${B('Candidatar-me',`apply(${i})`,!ok||(used.a||0)>=3||s.job==job[0])}</div></div>`).join('');
+    h+='<p>'+ (s.study?'A estudar '+COURSES[s.study.k].n+' (faltam '+s.study.left+' anos).':s.course!=='none'?'Formação: '+COURSES[s.course].n+'.':'Sem curso.')+'</p><p>'+(j?'<b>'+s.job+'</b>, '+eur(s.sal)+' brutos/ano.'+(s.pen?' + Pensão de reforma: '+eur(s.pen)+'/ano':''):s.pen?'Estás reformado (Pensão: '+eur(s.pen)+'/ano).':s.unemp?'Desempregado (subsídio: '+eur(s.unemp)+'/ano).':'Desempregado, sem subsídio.')+'</p><div class="row">'
+    +(j?(isMil||securityJob()?'':B('Pedir aumento',"work('r')",used.r||!ok)+B('Horas extra',"work('o')",used.o||s.dead)+B('Mudar de empresa','changeCo()',used.cc||s.dead||!!s.pending))+B('Despedir-me',"work('q')",!ok):'')+'</div>';
+    if(s.age>=16&&s.age<66&&!s.study&&!(s.job&&s.lad))h+='<h2>Empregos disponíveis</h2><p class="sub">Máx. 3 candidaturas/ano.</p>'+(s.age<18?JOBS.pt:opps()).map((job,i)=>`<div class="item"><div><b>${job[0]}</b><div class="sub">${eur(Math.round(job[1]*s.priceIndex))} brutos/ano</div></div><div class="row">${B('Candidatar-me',`apply(${i})`,!ok||(used.a||0)>=3||s.job==job[0])}</div></div>`).join('');
   }
   if(active==='emp')h+=careerPanel();
   if(active==='form'&&!s.study)h+=studyHtml();
-  else if(active==='form'&&s.study)h+='<p class="sub">Estás a estudar '+COURSES[s.study.k].n+'. Faltam '+s.study.left+' anos.</p>';
+  else if(active==='form'&&s.study)h+='<p class="sub">Estás a estudar '+COURSES[s.study.k].n+'. Faltam '+s.study.left+' anos.</p>'+(s.study.annualTuition&&TUITION[s.study.k]&&s.study.left>1?'<p>Próxima propina: '+eur(TUITION[s.study.k][TUITION[s.study.k].length-s.study.left+1])+'</p>':'<p class="sub">Sem propinas pendentes.</p>');
   if(active==='prog')h+=extra('progressao');
   return h;
 },
 inv(){
-  let h=`<h2>Investir</h2><div class="inv-tabs">${[["dep","🏦 Depósitos"],["bond","📜 Obrigações"],["mer","📈 Mercados"],["neg","🏢 Negócios"]].map(t=>`<button class="${s.sub===t[0]?"on":""}" onclick="sub('${t[0]}')">${t[1]}</button>`).join("")}</div><p class="sub">Dinheiro disponível: ${eur(s.m)}</p>`;
-  if(s.sub=="neg")return h+(negHtml()||'<p class="sub">Podes abrir um negócio a partir dos 20 anos.</p>');
+  let h=`<h2>Investir</h2><div class="inv-tabs">${[["dep","🏦 Depósitos"],["bond","📜 Obrigações"],["mer","📈 Mercados"],["neg","🏢 Negócios"]].map(t=>`<button class="${s.sub===t[0]?"on":""}" onclick="sub('${t[0]}')">${t[1]}</button>`).join("")}</div><p class="sub">Disponível: ${eur(s.m)}</p>`;
+  if(s.sub=="neg")return h+(negHtml()||'<p class="sub">A partir dos 20 anos.</p>');
   h+=grid(BANKS.filter(b=>b.g==s.sub).map(b=>{
     const v=s.inv[b.id]||0;
     const buttons=[1000,5000,20000,50000,100000,500000].map(a=>B("+"+a.toLocaleString("pt-PT"),`dep('${b.id}',${a})`,s.m<a)).join("")+B("Levantar tudo",`dep('${b.id}',0)`,!v);
-    return tile(b.ico,b.n,b.d+" Retorno médio "+(b.r*100).toFixed(1).replace(".",",")+"% ao ano. Saldo: "+eur(v)+" (lucro "+eur(Math.max(0,v-(s.cb[b.id]||0)))+")",'<div class="row">'+buttons+'</div>');
+    return tile(b.ico,b.n,b.d+" Retorno "+(b.r*100).toFixed(1).replace(".",",")+"%/ano · Saldo: "+eur(v)+" (lucro "+eur(Math.max(0,v-(s.cb[b.id]||0)))+")",'<div class="row">'+buttons+'</div>');
   }));
   return h;
 },
 casas(){
   if(s.age<18)return LOCK;
   const ht=homeType();
-  let h=`<h2>Onde moras</h2><p>${ht=="pais"?"Em casa dos pais, sem custos.":ht=="alug"?"Numa casa arrendada: "+s.rent.n+" ("+eur(s.rent.y)+" por ano).":ht=="prop"?"Em casa própria.":"Sem habitação · Saúde −3/ano."}</p><div class="row">`+(s.pais?B("Sair da casa dos pais","home('sair')"):B("Voltar para casa dos pais","home('pais')"))+(s.rent?B("Deixar de arrendar","home('norent')"):"")+"</div>";
-  h+="<h2>Os teus imóveis</h2>"+(s.props.length?s.props.map((p,i)=>`<div class="item"><div><b>${p.n}</b><div class="sub">Valor ${eur(p.v)}${p.debt?", crédito em dívida "+eur(p.debt):""}. ${p.st=="moro"?"Moras aqui.":p.st=="arrendada"?"Arrendada a outra pessoa.":"Vazia."}</div></div><div class="row">${B("Morar aqui",`prop(${i},'moro')`,p.st=="moro")}${B("Arrendar a outros (+"+eur(p.v*.05)+"/ano)",`prop(${i},'arrendada')`,p.st=="arrendada")}${B("Deixar vazia",`prop(${i},'vazia')`,p.st=="vazia")}${p.debt?B("Liquidar crédito ("+eur(p.debt)+")",`payoff(${i})`,s.m<p.debt):""}${B("Vender",`prop(${i},'v')`)}</div></div>`).join(""):'<p class="sub">Ainda não tens imóveis.</p>');
-  h+='<h2>Arrendar para morar</h2>'+grid(HR.map((x,i)=>tile(hico(x[0]),x[0],eur(x[1]/12)+" por mês",B("Arrendar",`home('r${i}')`,!!s.rent&&s.rent.n==x[0]))));
-  return h+'<h2>Comprar</h2><p class="sub">Dinheiro: '+eur(s.m)+'. Entrada: 20%.</p>'+grid(HOUSES.map((x,i)=>tile(hico(x[0]),x[0],eur(x[1])+" · Manutenção e encargos "+eur(Math.round(x[1]*.01))+"/ano · Água/luz "+eur(x[2])+"/ano (se habitares)",B("A pronto",`buy(${i},0)`,s.m<x[1])+B("Crédito",`buy(${i},1)`,s.m<x[1]*.2))));
+  let h=`<h2>Onde moras</h2><p>${ht=="pais"?"Casa dos pais · Grátis":ht=="alug"?"Casa arrendada: "+s.rent.n+" ("+eur(s.rent.y)+"/ano).":ht=="prop"?"Casa própria":"Sem habitação · Saúde −3/ano."}</p><div class="row">`+(s.pais?B("Sair da casa dos pais","home('sair')"):B("Voltar para casa dos pais","home('pais')"))+(s.rent?B("Deixar de arrendar","home('norent')"):"")+"</div>";
+  h+="<h2>Imóveis</h2>"+(s.props.length?s.props.map((p,i)=>`<div class="item"><div><b>${p.n}</b><div class="sub">Valor ${eur(p.v)}${p.debt?", Dívida "+eur(p.debt):""}. ${p.st=="moro"?"Moras aqui.":p.st=="arrendada"?"Arrendada.":"Vazia."}</div></div><div class="row">${B("Morar aqui",`prop(${i},'moro')`,p.st=="moro")}${B("Arrendar (+"+eur(p.v*.05)+"/ano)",`prop(${i},'arrendada')`,p.st=="arrendada")}${B("Deixar vazia",`prop(${i},'vazia')`,p.st=="vazia")}${p.debt?B("Liquidar crédito ("+eur(p.debt)+")",`payoff(${i})`,s.m<p.debt):""}${B("Vender",`prop(${i},'v')`,propertyEvent(i))}</div></div>`).join(""):'<p class="sub">Sem imóveis.</p>');
+  h+='<h2>Arrendar casa</h2>'+grid(HR.map((x,i)=>tile(hico(x[0]),x[0],eur(x[1]/12)+" por mês",B("Arrendar",`home('r${i}')`,!!s.rent&&s.rent.n==x[0]))));
+  return h+'<h2>Comprar</h2><p class="sub">Dinheiro: '+eur(s.m)+'. Entrada: 20%.</p>'+grid(HOUSES.map((x,i)=>tile(hico(x[0]),x[0],eur(x[1])+" · Encargos "+eur(Math.round(x[1]*.01))+"/ano · Água/luz "+eur(x[2])+"/ano (se habitada)",B("A pronto",`buy(${i},0)`,s.m<x[1])+B("Crédito",`buy(${i},1)`,s.m<x[1]*.2))));
 },
 veic(){
   if(s.age<18)return LOCK;
-  return"<h2>A tua garagem</h2>"+(s.cars.length?s.cars.map((c,i)=>`<div class="item"><div><b>${c.n}</b><div class="sub">Valor ${eur(c.v)}${c.debt?", crédito em dívida "+eur(c.debt)+" ("+Math.round(c.rt*100)+"% de juros)":""}. Custo anual ${eur(c.price*c.k)}.</div></div><div class="row">${c.debt?B("Liquidar crédito ("+eur(c.debt)+")",`payoffV(${i})`,s.m<c.debt):""}${B("Vender",`sellV(${i})`)}</div></div>`).join(""):'<p class="sub">Ainda não tens veículos.</p>')+'<h2>Comprar</h2><p class="sub">Dinheiro: '+eur(s.m)+'. Entrada: 10% · TAN: 5–9% · 5 anos.</p>'+grid(VEH.map((x,i)=>tile(x[2]=="m"?"🏍️":x[3]<.05?"⚡":"🚗",x[0],eur(x[1])+", custo anual "+eur(x[1]*x[3]),B("A pronto",`buyV(${i})`,s.m<x[1])+B("Crédito",`buyL(${i})`,s.m<x[1]*.1))));
+  return"<h2>Garagem</h2>"+(s.cars.length?s.cars.map((c,i)=>`<div class="item"><div><b>${c.n}</b><div class="sub">Valor ${eur(c.v)}${c.debt?", Dívida "+eur(c.debt)+" ("+Math.round(c.rt*100)+"% de juros)":""}. Custo/ano ${eur(c.price*c.k)}.</div></div><div class="row">${c.debt?B("Liquidar crédito ("+eur(c.debt)+")",`payoffV(${i})`,s.m<c.debt):""}${B("Vender",`sellV(${i})`,vehicleEvent(i))}</div></div>`).join(""):'<p class="sub">Sem veículos.</p>')+'<h2>Comprar</h2><p class="sub">Dinheiro: '+eur(s.m)+'. Entrada: 10% · TAN: 5–9% · 5 anos.</p>'+grid(VEH.map((x,i)=>tile(x[2]=="m"?"🏍️":x[3]<.05?"⚡":"🚗",x[0],eur(x[1])+", custo/ano "+eur(x[1]*x[3]),B("A pronto",`buyV(${i})`,s.m<x[1])+B("Crédito",`buyL(${i})`,s.m<x[1]*.1))));
 }};
 
 const tile=(i,n,sub,b)=>`<div class="tile"><div class="ico">${i}</div><b>${n}</b><div class="sub">${sub}</div>${String(b).trim().startsWith('<div class="row"')?b:`<div class="row">${b}</div>`}</div>`;
@@ -873,11 +888,17 @@ function buyL(i){const x=VEH[i];if(s.dead||s.m<x[1]*.1)return;const rt=rnd(5,10)
 
 function payoffV(i){const c=s.cars[i];if(!c||s.dead||s.m<c.debt)return;s.m-=c.debt;log("Liquidas o crédito de "+c.n+" ("+eur(c.debt)+").","good");c.debt=0;render()}
 
-function study(k){if(s.dead||s.pending||s.study)return;log(enrol(k),"good");norm();render()}
+function study(k){if(s.dead||careerEvent()||s.study)return;log(enrol(k),"good");norm();render()}
 
 const ECON_CATALOG=[HOUSES,VEH,HR].map(rows=>[rows,rows.map(x=>[...x])]);
 const TABS=[["vida","Vida"],["car","💼 Carreira"],["rel","❤️ Relações"],["saude","🏥 Saúde"],["inv","📈 Investir"],["banco","🏦 Banco"],["casas","🏠 Casas"],["veic","🚗 Carros"]];
 
+function eventType(){return s.pending?.saveEvent||s.pending||{}}
+function randomEvent(...indexes){const d=eventType();return d.kind==="rand"&&indexes.includes(d.index)}
+function careerEvent(){const d=eventType();return ["offer","course","company","term"].includes(d.kind)||(d.kind==="fix"&&d.index===3)||randomEvent(0,1,2,3,4,5)}
+function familyEvent(a){return (randomEvent(10)&&a==="find")||(randomEvent(11,13)&&["w1","w2","end","kid"].includes(a))||(randomEvent(12)&&["end","kid"].includes(a))}
+function vehicleEvent(i){return i===0&&randomEvent(7)}
+function propertyEvent(i){return randomEvent(6)&&!!s.props[i]}
 function tab(t){s.tab=t;render()}
 
 function render(){
@@ -885,48 +906,50 @@ function render(){
   if(s.dead)s.tab="vida";
   renderTop();
   $('tabs').innerHTML=TABS.map(t=>`<button class="${t[0]==s.tab?"on":""}" onclick="tab('${t[0]}')">${t[0]==='vida'?ageFace(s.age)+' Vida':t[1]}</button>`).join("");
+  $('pendingNotice').hidden=!s.pending||s.tab==="vida";
+  $('pendingNotice').innerHTML=s.pending&&s.tab!=="vida"?`<button class="pending-link" onclick="tab('vida')">⚠️ Evento pendente · Responder</button><p class="sub event-hint">Resolve o evento para desbloquear ações relacionadas.</p>`:'';
   if(s.tab=="vida"){$('pane').innerHTML='<div class="card" id="act"></div><div class="card"><ul id="log"></ul></div>';renderLife()}
   else $('pane').innerHTML='<div class="card">'+PANES[s.tab]()+'</div>';
   saveGame();
 }
 
 const FIX=[
-s=>s.age==6&&{t:"Primeiro dia de escola. Como vais encarar os estudos?",ch:[["Esforçar-me ao máximo",s=>{s.i+=8;return"Tornas-te um aluno aplicado."}],["Brincar mais do que estudar",s=>{s.f+=8;s.i-=2;return"Fazes muitos amigos, mas as notas ficam pelo recreio."}]]},
-s=>s.age==12&&{t:"Um colega começa a gozar contigo na escola.",ch:[["Falar com um professor",s=>{s.f+=3;return"A situação resolve-se."}],["Responder à letra",s=>{s.f-=5;s.h-=3;return"Acabas na secretaria e com um olho negro."}],["Ignorar",s=>{s.f-=8;return"Aguentas em silêncio, mas custa."}]]},
-s=>s.age==16&&{t:"Numa festa oferecem-te um cigarro.",ch:[["Recusar",s=>{s.h+=2;return"Dizes que não e ninguém liga."}],["Aceitar",s=>{s.h-=8;s.f+=4;return"Fumas e tosses durante uma semana."}]]},
-s=>s.age==18&&{t:"Acabaste o secundário. E agora?",ch:[["Estudar (universidade ou curso profissional)",s=>{s.pending=courseEv();return null}],["Começar a trabalhar já",s=>{s.pending=offerEv(offers(3));return null}],["Viajar um ano",s=>{s.job=null;s.sal=0;s.unemp=0;s.f+=15;s.i+=3;s.m-=3000;return"Mochila às costas, descobres o mundo."}]]}
+s=>s.age==6&&{t:"Primeiro dia de escola.",ch:[["Estudar muito",s=>{s.i+=8;return"Melhoras as notas."}],["Brincar mais",s=>{s.f+=8;s.i-=2;return"Mais amigos, piores notas."}]]},
+s=>s.age==12&&{t:"Um colega goza contigo.",ch:[["Falar com um professor",s=>{s.f+=3;return"A situação resolve-se."}],["Responder",s=>{s.f-=5;s.h-=3;return"Ficas magoado."}],["Ignorar",s=>{s.f-=8;return"Ficas triste."}]]},
+s=>s.age==16&&{t:"Oferecem-te um cigarro.",ch:[["Recusar",s=>{s.h+=2;return"Recusas o cigarro."}],["Aceitar",s=>{s.h-=8;s.f+=4;return"A tua saúde piora."}]]},
+s=>s.age==18&&{t:"Terminaste o secundário.",ch:[["Estudar",s=>{s.pending=courseEv();return null}],["Trabalhar",s=>{s.pending=offerEv(offers(3));return null}],["Viajar (3 000 €)",s=>{s.job=null;s.sal=0;s.unemp=0;s.f+=15;s.i+=3;s.m-=3000;return"Viajas pelo mundo."}]]}
 ];
 
 const RAND=[
 s=>s.age>=18&&s.age<65&&!s.job&&!s.study&&Math.random()<.5&&offerEv(offers(3)),
 s=>s.age>=16&&s.age<18&&!s.job&&Math.random()<.5&&offerEv(offers(3,JOBS.pt)),
 s=>s.lad&&s.job&&s.lad.k=="mil"&&Math.random()<.16&&missionEv(),
-s=>s.lad&&s.job&&s.lad.k=="pol"&&Math.random()<.04&&{t:"Rebenta um escândalo na imprensa.",ch:[["Demitir-me",s=>{s.job=null;s.sal=0;s.lad=null;s.f-=12;return"Demites-te do cargo."}],["Negar tudo",s=>{if(Math.random()<.5){s.f-=4;return"A polémica passa."}s.job=null;s.sal=0;s.lad=null;s.f-=15;return"Perdes o cargo."}]]},
-s=>s.job&&!s.lad&&Math.random()<.08&&{t:"O teu chefe propõe-te uma promoção.",ch:[["Aceitar mais responsabilidade",s=>{
+s=>s.lad&&s.job&&s.lad.k=="pol"&&Math.random()<.04&&{t:"Escândalo político.",ch:[["Demitir-me",s=>{s.job=null;s.sal=0;s.lad=null;s.f-=12;return"Demites-te do cargo."}],["Negar tudo",s=>{if(Math.random()<.5){s.f-=4;return"A polémica passa."}s.job=null;s.sal=0;s.lad=null;s.f-=15;return"Perdes o cargo."}]]},
+s=>s.job&&!s.lad&&Math.random()<.08&&{t:"Proposta de promoção.",ch:[["Aceitar",s=>{
   if(s.lad&&s.lad.k=="mil"){return"Nas Forças Armadas não há aumentos por assumir mais responsabilidade.";}
-  s.sal=Math.round(s.sal*1.2);s.lastSal=s.sal;s.f-=3;s.h-=2;return"Ganhas mais, mas dormes menos. Salário: "+eur(s.sal)+".";
-}],["Recusar",s=>{s.f+=2;return"Preferes a tua tranquilidade."}]]},
-s=>civilianJob()&&(!securityJob()||s.pending?.kind==="rand")&&Math.random()<(.015+(s.cycle===0?.045:0)+(careerStats().performance<35?.08:0))&&{t:"A empresa faz despedimentos e ficas de fora.",ch:[["Continuar",s=>{
+  s.sal=Math.round(s.sal*1.2);s.lastSal=s.sal;s.f-=3;s.h-=2;return"Novo salário: "+eur(s.sal)+".";
+}],["Recusar",s=>{s.f+=2;return"Recusas a promoção."}]]},
+s=>civilianJob()&&(!securityJob()||s.pending?.kind==="rand")&&Math.random()<(.015+(s.cycle===0?.045:0)+(careerStats().performance<35?.08:0))&&{t:"Foste despedido.",ch:[["Continuar",s=>{
   s.job=null;s.sal=0;s.unemp=0;s.lad=null;s.f-=10;
   if((s.workedYears||0)>=1){
     const unempSub=Math.min(14400,Math.round((s.lastSal||15000)*0.65));
     s.unemp=unempSub;
-    return"Ficas desempregado, mas recebes subsídio de desemprego ("+eur(unempSub)+"/ano).";
+    return"Subsídio de desemprego: "+eur(unempSub)+"/ano.";
   }
-  return"Ficas desempregado e sem direito a subsídio (exige 1 ano de trabalho).";
+  return"Desempregado sem subsídio.";
 }]]},
-s=>s.props.some(p=>p.st=="moro"||p.st=="arrendada")&&Math.random()<.05&&{t:"A tua casa precisa de reparações urgentes nos canos.",ch:[["Pagar a reparação (1 200 €)",s=>{s.m-=1200;s.f+=2;return"A avaria fica resolvida."}],["Tentar arranjar sozinho",s=>{if(Math.random()<.4){s.f+=4;return"Consegues arranjar e poupas dinheiro!"}s.m-=2000;s.h-=4;return"A inundação piora e pagas 2 000 € ao canalizador."}]]},
-s=>s.cars.length>0&&Math.random()<.06&&{t:"Um dos teus veículos teve um problema mecânico grave.",ch:[["Levar à oficina (850 €)",s=>{s.m-=850;return"O veículo fica arranjado."}],["Vender para a sucata",s=>{sellV(0);return"Teve de ir para a sucata."}]]},
-s=>Math.random()<.05+(100-s.h)/600&&{t:"Ficas doente.",ch:[["Ir ao médico"+(s.age<18?" (gratuito)":" (200 €)"),s=>{if(s.age>=18)s.m-=200;s.h-=2;return"O médico trata-te depressa."}],["Esperar que passe",s=>{s.h-=rnd(2,14);return"Demora a passar."}]]},
-s=>Math.random()<.03+s.cars.filter(c=>c.t=="m").length*.02&&{t:"Tens um acidente.",ch:[["Continuar",s=>{s.h-=rnd(8,28);s.f-=4;return"Fica-te uma recuperação longa."}]]},
-s=>s.age>=18&&s.age<=45&&!s.partner&&Math.random()<.12&&(()=>{const pg=getPartnerGender();const n=(pg==='M'?pick(N1_M):pick(N1_F));const a=Math.max(16,s.age+rnd(-3,4));const sal=rnd(12000,28000);return{t:"Conheces alguém especial: "+n+" ("+a+" anos).",ch:[["Convidar para sair",s=>{if(Math.random()<.4+s.f/250){s.partner={n,a,sal};s.q=50;s.f+=10;return"Começas a namorar com "+n+"."}s.f-=5;return n+" diz que não."}],["Deixar passar",s=>"Nunca saberás o que podia ter sido."]]}})(),
-s=>s.partner&&!s.married&&s.age>=22&&Math.random()<.1&&{t:s.partner.n+" quer casar contigo.",ch:[["Casar (4 000 €)",s=>{marry();s.m-=4000;s.f+=15;return"Casas com "+s.partner.n+"."}],["Continuar como estamos",s=>{s.f-=3;return"A conversa fica a pairar."}]]},
-s=>s.married&&s.age>=22&&s.age<=40&&s.kids<3&&Math.random()<.1&&{t:"Esperam um bebé.",ch:[["Ter o filho",s=>{haveKid();s.f+=10;s.h-=2;return"Nasce o teu filho número "+s.kids+"."}],["Ainda não",s=>"Adiam o assunto."]]},
+s=>s.props.some(p=>p.st=="moro"||p.st=="arrendada")&&Math.random()<.05&&{t:"Avaria na canalização.",ch:[["Pagar a reparação (1 200 €)",s=>{s.m-=1200;s.f+=2;return"Avaria resolvida."}],["Reparar sozinho",s=>{if(Math.random()<.4){s.f+=4;return"Reparação bem-sucedida!"}s.m-=2000;s.h-=4;return"Pagas 2 000 € pela reparação."}]]},
+s=>s.cars.length>0&&Math.random()<.06&&{t:"Avaria grave no veículo.",ch:[["Levar à oficina (850 €)",s=>{s.m-=850;return"Veículo reparado."}],["Vender para a sucata",s=>{sellV(0);return"Teve de ir para a sucata."}]]},
+s=>Math.random()<.05+(100-s.h)/600&&{t:"Ficas doente.",ch:[["Ir ao médico"+(s.age<18?" (gratuito)":" (200 €)"),s=>{if(s.age>=18)s.m-=200;s.h-=2;return"Recebes tratamento."}],["Esperar",s=>{s.h-=rnd(2,14);return"Demora a passar."}]]},
+s=>Math.random()<.03+s.cars.filter(c=>c.t=="m").length*.02&&{t:"Tens um acidente.",ch:[["Continuar",s=>{s.h-=rnd(8,28);s.f-=4;return"Recuperação demorada."}]]},
+s=>s.age>=18&&s.age<=45&&!s.partner&&Math.random()<.12&&(()=>{const pg=getPartnerGender();const n=(pg==='M'?pick(N1_M):pick(N1_F));const a=Math.max(16,s.age+rnd(-3,4));const sal=rnd(12000,28000);return{t:"Conheces "+n+" ("+a+" anos).",ch:[["Convidar para sair",s=>{if(Math.random()<.4+s.f/250){s.partner={n,a,sal};s.q=50;s.f+=10;return"Começas a namorar com "+n+"."}s.f-=5;return n+" diz que não."}],["Ignorar",s=>"Não avançaste."]]}})(),
+s=>s.partner&&!s.married&&s.age>=22&&Math.random()<.1&&{t:s.partner.n+" quer casar contigo.",ch:[["Casar (4 000 €)",s=>{marry();s.m-=4000;s.f+=15;return"Casas com "+s.partner.n+"."}],["Não casar",s=>{s.f-=3;return"Adiam o casamento."}]]},
+s=>s.married&&s.age>=22&&s.age<=40&&s.kids<3&&Math.random()<.1&&{t:"Esperam um bebé.",ch:[["Ter o filho",s=>{haveKid();s.f+=10;s.h-=2;return"Nasce o teu filho número "+s.kids+"."}],["Ainda não",s=>"Adiam a decisão."]]},
 s=>s.partner&&Math.random()<.03&&{t:"A relação com "+s.partner.n+" chega ao fim.",ch:[["Continuar",s=>{const n=s.partner.n;separate();s.f-=15;return"Separas-te de "+n+"."}]]},
-s=>s.age>=20&&Math.random()<.05&&{t:"Um amigo pede-te 1 000 € emprestados.",ch:[["Emprestar",s=>{s.f+=3;if(Math.random()<.5){s.m-=1000;return"Nunca mais viste o dinheiro."}return"Devolve-te tudo, com um jantar."}],["Recusar",s=>{s.f-=2;return"Ficam as coisas esquisitas."}]]},
-s=>s.age>40&&Math.random()<.02&&{t:"Recebes uma herança de um familiar.",ch:[["Continuar",s=>{const v=rnd(5000,40000);s.m+=v;return"Herdas "+eur(v)+"."}]]},
-s=>s.age>=40&&s.age<=50&&Math.random()<.05&&{t:"Crise dos quarenta. O que fazes?",ch:[["Comprar uma mota (6 000 €)",s=>{s.m-=6000;s.f+=12;s.h-=3;return"Sentes-te vivo outra vez."}],["Ir à terapia (1 000 €)",s=>{s.m-=1000;s.f+=8;return"Ajuda mesmo."}],["Ignorar",s=>{s.f-=4;return"Passa, mas deixa marcas."}]]},
-s=>s.age>=8&&Math.random()<.06&&{t:"Apetece-te começar um passatempo novo.",ch:[["Aprender guitarra",s=>{s.i+=3;s.f+=5;s.m-=200;return"Os vizinhos aguentam."}],["Começar a correr",s=>{s.h+=6;s.f+=3;return"Ganhas fôlego."}]]}
+s=>s.age>=20&&Math.random()<.05&&{t:"Um amigo pede 1 000 €.",ch:[["Emprestar",s=>{s.f+=3;if(Math.random()<.5){s.m-=1000;return"Nunca mais viste o dinheiro."}return"Devolve o dinheiro."}],["Recusar",s=>{s.f-=2;return"A amizade arrefece."}]]},
+s=>s.age>40&&Math.random()<.02&&{t:"Recebes uma herança.",ch:[["Continuar",s=>{const v=rnd(5000,40000);s.m+=v;return"Herdas "+eur(v)+"."}]]},
+s=>s.age>=40&&s.age<=50&&Math.random()<.05&&{t:"Crise dos quarenta.",ch:[["Comprar uma mota (6 000 €)",s=>{s.m-=6000;s.f+=12;s.h-=3;return"Sentes-te melhor."}],["Ir à terapia (1 000 €)",s=>{s.m-=1000;s.f+=8;return"Sentes-te melhor."}],["Ignorar",s=>{s.f-=4;return"Ficas menos feliz."}]]},
+s=>s.age>=8&&Math.random()<.06&&{t:"Começar a correr?",ch:[["Correr",s=>{s.h+=6;s.f+=3;return"Melhoras a forma."}],["Ignorar",()=>null]]}
 ];
 
 const QUIET=["Um ano tranquilo.","Nada de especial acontece.","O tempo passa depressa.","Um ano sem sobressaltos."];
@@ -938,14 +961,14 @@ function year(){
   s.age++;used={};economy();
   if(s.age==62&&s.lad&&s.lad.k=="mil"&&s.job){
     s.pen=pension();
-    log("Reformas-te das Forças Armadas aos 62 anos, com uma pensão contributiva ("+eur(s.pen)+"/ano).","ev2");
+    log("Reforma militar aos 62 · pensão: "+eur(s.pen)+"/ano.","ev2");
     s.job=null;s.sal=0;s.lad=null;
   }
   if(s.age==66){
     const pensionBase=pension();
     s.pen=Math.max(s.pen,pensionBase);
     if(s.job){
-      log("Reformas-te e passas a receber "+eur(s.pen)+" por ano (calculada pelos descontos).","ev2");
+      log("Reforma: "+eur(s.pen)+"/ano.","ev2");
       s.job=null;s.sal=0;
     }
   }
@@ -963,7 +986,7 @@ function year(){
   
   s.m+=inc-totalLivingCost+yearly();
   if(securityJob())securityYear();
-  if(s.age>=18&&s.m<0){const interest=Math.round(-s.m*.12);s.m-=interest;log("Saldo negativo: juros de "+eur(interest)+"; novos créditos pessoais bloqueados.","bad")}
+  if(s.age>=18&&s.m<0){const interest=Math.round(-s.m*.12);s.m-=interest;log("Juros do saldo negativo: "+eur(interest)+".","bad")}
   s.h+=rnd(-2,3)-(s.age>40?(s.age-40)*.12:0);
   if(s.m<-20000)s.f-=5;
   s.h=cl(s.h);
@@ -978,11 +1001,11 @@ function year(){
 
 function norm(){s.h=cl(s.h);s.f=cl(s.f);s.i=cl(s.i)}
 function choose(i){
-  const c=s.pending;s.pending=null;const r=c.ch[i][1](s);norm();
+  const c=s.pending;if(!c?.ch[i])return;s.pending=null;const r=c.ch[i][1](s);norm();
   if(r)log(r,/Morre|Fica-te|Nunca mais|Estás sem|Separas|não|aguentas/i.test(r)?'bad':'good');render();
 }
 function act(k){
-  if(used[k]||s.dead||s.pending)return;used[k]=1;
+  if(used[k]||s.dead)return;used[k]=1;
   if(k=='study'){s.i+=4;s.f-=1;log("Dedicas tempo a estudar.","good")}
   if(k=='friends'){s.f+=5;if(s.age>=18)s.m-=150;log("Sais mais com os amigos"+(s.age<18?".":" (150 €)."),"good")}
   norm();render();
@@ -1006,8 +1029,8 @@ function renderTop(){
 
 function renderLife(){
   let a;
-  if(s.dead)a=`<p class="sub">Viveste ${s.age} anos, deixaste um património de ${eur(wealth())} e ${s.kids} filho(s).</p>${s.children.map((c,i)=>`<button class="main" onclick="inherit(${i})">Continuar como ${c.n} (${c.a} anos)</button>`).join("")}<button class="main" onclick="newLife()">Começar uma nova vida</button>`;
-  else if(s.pending)a=`<div class="ev"><p>${s.pending.t}</p>${s.pending.ch.map((c,i)=>`<button onclick="choose(${i})">${c[0]}</button>`).join("")}</div>`;
+  if(s.dead)a=`<p class="sub">Viveste ${s.age} anos, deixaste um património de ${eur(wealth())} e ${s.kids} filho(s).</p>${s.children.map((c,i)=>`<button class="main" onclick="inherit(${i})">Continuar como ${c.n} (${c.a} anos)</button>`).join("")}<button class="main" onclick="newLife()">Nova vida</button>`;
+  else if(s.pending)a=`<div class="ev"><p>${s.pending.t}</p>${s.pending.ch.map((c,i)=>`<button onclick="choose(${i})">${c[0]}</button>`).join("")}<p class="event-hint">Usa os outros menus. Responde antes de avançar.</p></div>`;
   else a=`<button class="main" onclick="year()">Avançar um ano</button>`+(s.age>=6?`<div class="acts"><button ${used.study?"disabled":""} onclick="act('study')">Estudar</button><button ${used.friends?"disabled":""} onclick="act('friends')">Amigos</button></div>`:"");
   $('act').innerHTML=a;
   $('log').innerHTML=s.log.slice(0,120).map(l=>`<li class="${l.c}"><b>${l.a}</b><span>${l.t}</span></li>`).join("");
@@ -1015,16 +1038,17 @@ function renderLife(){
 
 
 const SAVE_KEY="simulador-portugal-save-v1";
-function captureEvent(kind,index,fn){const random=Math.random,tape=[];let ev;try{Math.random=()=>{const v=random();tape.push(v);return v};ev=fn()}finally{Math.random=random}if(ev)ev.saveEvent={kind,index,tape};return ev}
-function restoreEvent(d){if(!d)return null;if(removedCareerJob()&&(d.kind==="company"||(d.kind==="rand"&&(d.index===4||d.index===5))))return null;if(d.kind==="offer")return offerEv(d.args);if(d.kind==="course")return courseEv();if(d.kind==="company")return companyOffer(d.args);const random=Math.random;let i=0;try{Math.random=()=>{if(i>=d.tape.length)throw Error("Evento incompatível");return d.tape[i++]};const ev=d.kind==="term"?termEv():d.kind==="fix"?FIX[d.index](s):d.kind==="rand"?RAND[d.index](s):null;if(!ev)throw Error("Evento incompatível");if(d.kind==="rand"&&d.index===0&&REMOVED_COURSES.has(s.course))return ev;ev.saveEvent=d;return ev}finally{Math.random=random}}
+function eventContext(){const {pending,log,...state}=s;return JSON.parse(JSON.stringify(state))}
+function captureEvent(kind,index,fn){const random=Math.random,tape=[];let ev;try{Math.random=()=>{const v=random();tape.push(v);return v};ev=fn()}finally{Math.random=random}if(ev)ev.saveEvent={kind,index,tape,context:eventContext()};return ev}
+function restoreEvent(d){if(!d)return null;if(removedCareerJob()&&(d.kind==="company"||(d.kind==="rand"&&(d.index===4||d.index===5))))return null;if(d.kind==="offer")return offerEv(d.args);if(d.kind==="course")return courseEv();if(d.kind==="company")return companyOffer(d.args);const random=Math.random,live=s,context=d.context||eventContext();let i=0;try{if(d.context)s={...JSON.parse(JSON.stringify(context)),pending:d,log:[]};Math.random=()=>{if(i>=d.tape.length)throw Error("Evento incompatível");return d.tape[i++]};const ev=d.kind==="term"?termEv():d.kind==="fix"?FIX[d.index](s):d.kind==="rand"?RAND[d.index](s):null;if(!ev)throw Error("Evento incompatível");if(d.kind==="rand"&&d.index===0&&REMOVED_COURSES.has(s.course))return ev;ev.saveEvent={...d,context};return ev}finally{s=live;Math.random=random}}
 function snapshot(){return {version:1,state:{...s,pending:s.pending?s.pending.saveEvent:null},used,catalog:ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]))}}
-function saveGame(){try{if(s.pending&&!s.pending.saveEvent)throw Error("Evento não guardado");localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));$('saveStatus').textContent="Progresso guardado"}catch(e){$('saveStatus').textContent="Não foi possível guardar"}}
+function saveGame(){try{if(s.pending&&!s.pending.saveEvent)throw Error("Evento não guardado");localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));$('saveStatus').textContent="Jogo guardado"}catch(e){$('saveStatus').textContent="Erro ao guardar"}}
 function restoreGame(data){if(!data||data.version!==1||!data.state||!Number.isInteger(data.state.age)||!Array.isArray(data.state.log)||!Array.isArray(data.state.children)||!Array.isArray(data.catalog)||data.catalog.length!==ECON_CATALOG.length)throw Error("Ficheiro incompatível");const old=s,oldUsed=used,oldCatalog=ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]));try{data.catalog.forEach((rows,i)=>{if(rows.length!==ECON_CATALOG[i][0].length)throw Error("Catálogo incompatível");rows.forEach((x,j)=>{if(!Array.isArray(x)||!Number.isFinite(x[1]))throw Error("Preço inválido");ECON_CATALOG[i][0][j].splice(0,Infinity,...x)})});s=data.state;used=data.used||{};s.pending=restoreEvent(s.pending);migrateRemovedCareers();render()}catch(e){s=old;used=oldUsed;oldCatalog.forEach((rows,i)=>rows.forEach((x,j)=>ECON_CATALOG[i][0][j].splice(0,Infinity,...x)));throw e}}
 function exportGame(){const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="simulador-progresso.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('importGameFile').addEventListener('change',async e=>{try{const file=e.target.files[0];if(file&&confirm("Substituir o progresso atual pelo ficheiro importado?"))restoreGame(JSON.parse(await file.text()))}catch(err){alert("Não foi possível importar o jogo.");if(s)render()}finally{e.target.value=""}});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').hidden=false});$('installApp').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('installApp').hidden=true}};window.addEventListener('appinstalled',()=>{$('installApp').hidden=true});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
-try{const saved=localStorage.getItem(SAVE_KEY);if(saved)restoreGame(JSON.parse(saved));else newLife()}catch(e){newLife();$('saveStatus').textContent="Não foi possível recuperar o progresso anterior"}
+try{const saved=localStorage.getItem(SAVE_KEY);if(saved)restoreGame(JSON.parse(saved));else newLife()}catch(e){newLife();$('saveStatus').textContent="Erro ao recuperar o jogo"}
 
 </script>
 </body>
