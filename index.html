@@ -143,6 +143,11 @@ button{font-size:.9rem;font-weight:550}.row button,.acts button{font-size:.85rem
 @media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .sub{font-size:.75rem}.tile button{font-size:.76rem}.metric strong{font-size:1rem}#tabs button{font-size:.63rem}}
 
 .grid.business-owned{grid-template-columns:minmax(0,1fr)}.business-owned .tile{justify-items:start;text-align:left;padding:12px}.business-owned .tile .ico{display:none}.business-owned .row{justify-content:flex-start}.business-owned .row button{flex:1 1 44%}.business-owned .tile .sub{line-height:1.55}.nav-pending{position:relative}.nav-pending::after{content:"";position:absolute;top:3px;right:calc(50% - 20px);width:8px;height:8px;border-radius:50%;background:#e8a23b}
+.filter-row input[type=number]{width:76px;min-height:38px;padding:6px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:var(--card);font-size:.85rem}
+#fab{position:fixed;right:max(12px,calc(50% - 343px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:39;min-height:44px;padding:0 14px;border-radius:22px;opacity:.94;background:var(--acc);color:var(--onacc);border:0;box-shadow:0 6px 18px #0003;font-weight:700}
+#toast{position:fixed;bottom:calc(138px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:12px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;font-size:.9rem;text-align:center}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -151,6 +156,7 @@ button{font-size:.9rem;font-weight:550}.row button,.acts button{font-size:.85rem
   <nav id="tabs" aria-label="Navegação principal"></nav><div class="row" id="appTools"><button id="installApp" hidden>Instalar app</button><span id="saveStatus" class="sub" role="status"></span></div>
   <div id="pendingNotice" hidden></div>
   <div id="pane"></div>
+  <button id="fab" hidden></button><div id="toast" role="status" aria-live="polite"></div>
   <div class="sub" style="font-size:.72rem;text-align:center">Simulador de Vida · V10</div>
 </main>
 
@@ -531,8 +537,12 @@ function gymHtml(){
 }
 
 const EMP=["EDP","Galp","Sonae","Jerónimo Martins","NOS","CTT","Altice","Brisa","Vodafone","Mota-Engil","Pestana"];
+const PUBLIC_KEYS=["mil","pol","psp","gnr","pspo","gnro","pj","mag","mp","bom","edu"];
+const PUBLIC_JOBS=new Set(["Funcionário judicial","Assessor parlamentar","Técnico de gabinete ministerial"]);
+function publicJob(){return !!s.job&&(PUBLIC_KEYS.includes(s.lad?.k)||PUBLIC_JOBS.has(s.job)||PUBLIC_KEYS.includes(careerKeyForJob(s.job)))}
+function jobBlock(j){if(j[0]==="Formando PJ — IPJCC"){if(s.age>30)return "Requisito da PJ: idade até 30 anos.";if(s.h<=70)return "Requisito da PJ: saúde acima de 70 (tens "+s.h+")."}return ""}
 function changeCo(){
-  if(s.dead||s.pending||securityJob()||!civilianJob()||used.cc||(s.lad&&s.lad.k=="mil"))return;
+  if(s.dead||s.pending||securityJob()||!civilianJob()||used.cc||publicJob()||(s.lad&&s.lad.k=="mil"))return;
   used.cc=1;s.tab="vida";
   const e=[...EMP].sort(()=>Math.random()-.5).slice(0,3).map(n=>[n,Math.round(s.sal*rnd(92,128)/10000)*100]);
   s.pending=companyOffer(e);
@@ -590,7 +600,6 @@ function entryJobs(course=s.course){
   if(REMOVED_COURSES.has(course)&&s.pending?.kind==="rand"&&s.pending.index===0)return [REMOVED_ENTRY[course]];
 
   // Uma candidatura inicial só pode mostrar o primeiro nível de cada carreira.
-  if(course==="pj"&&(s.age>30||s.h<=70)&&s.pending?.kind!=="rand")return [];
   if(CAREER_LADDERS[course])return [CAREER_LADDERS[course][0]];
   if(course==="pil")return [PILOT_LADDER[0]];
   return [];
@@ -604,6 +613,7 @@ function opps(){
 function apply(i){
   if(s.dead||careerEvent()||securityJob()||s.age<16||s.age>=66||s.study||(used.a||0)>=3)return;
   const j=(s.age<18?JOBS.pt:opps())[i];if(!j)return;
+  const blk=jobBlock(j);if(blk){log(blk,"bad");render();return}
   used.a=(used.a||0)+1;
   if(Math.random()<Math.min(.9,.45+(s.i-(j[2]||40))/150)){s.job=j[0];s.sal=Math.round(j[1]*s.priceIndex);s.lastSal=s.sal;s.careerStats={performance:60,training:careerStats().training,stress:20};s.unemp=0;s.lad=(s.course==="pil"&&j[0].includes("Copiloto"))?{k:"pil",r:0,y:0}:careerStateForJob(j[0]);s.f+=4;log("Foste aceite como "+j[0].toLowerCase()+" ("+eur(s.sal)+" brutos/ano).","good")}
   else{s.f-=2;log("A tua candidatura a "+j[0].toLowerCase()+" não foi aceite.","bad")}
@@ -647,7 +657,11 @@ function friend(i){
 
 function love(a){
   if(s.dead||familyEvent(a))return;
-  if(a=="find"){used.lf=1;if(Math.random()<.35+s.f/250){const pg=getPartnerGender();const sal=rnd(12000,28000);s.partner={n:(pg==='M'?pick(N1_M):pick(N1_F)),a:Math.max(16,s.age+rnd(-3,4)),sal};s.q=50;s.f+=8;log("Começas a namorar com "+s.partner.n+" ("+s.partner.a+" anos).","good")}else{s.f-=3;log("Não encontras ninguém especial este ano.","bad")}}
+  if(a.startsWith("pick:")){const i=+a.slice(5),c=(s.candidates||[])[i];if(!c||s.partner||familyEvent("find")){render();return}
+    const gap=Math.abs(c.a-s.age),p=Math.min(.9,.3+s.f/300+c.compat/250-(gap>10?.12:0));
+    if(Math.random()<p){s.partner={n:c.n,a:c.a,sal:c.sal,job:c.job,trait:c.trait};s.q=Math.round(35+c.compat/2);s.f+=8;s.candidates=[];log("Começas a namorar com "+c.n+" ("+c.a+" anos).","good")}
+    else{s.candidates.splice(i,1);s.f-=3;log(c.n+" recusa o convite.","bad")}}
+  if(a=="find"){used.lf=1;s.candidates=makeCandidates();s.candidatesYear=s.age;log("Conheces "+s.candidates.length+" pessoas. Escolhe com quem queres sair.","good")}
   if(a=="date"){used.d=1;s.q=Math.min(100,s.q+10);s.f+=3;s.m-=120;log("Passas uma noite especial com "+s.partner.n+".","good")}
   if(a=="move"){s.cohabiting=true;s.f+=8;log(s.partner.n+" passa a morar contigo · contribuição "+eur(Math.round(s.partner.sal*0.4))+"/ano.","good")}
   if(a=="w1"||a=="w2"){const c=a=="w1"?4000:15000;if(Math.random()<.3+s.q/130){marry();s.m-=c;s.q=Math.min(100,s.q+10);s.f+=15;log("Casas com "+s.partner.n+" ("+eur(c)+").","good")}else{s.q-=15;s.f-=8;log(s.partner.n+" ainda não está pronto(a) para casar.","bad")}}
@@ -656,6 +670,18 @@ function love(a){
   norm();render();
 }
 
+const TRAITS=["Sociável","Calmo(a)","Ambicioso(a)","Criativo(a)","Aventureiro(a)","Caseiro(a)"];
+function prefRange(){const p=s.pref||{},fl=s.age>=18?18:16;let a=p.min||Math.max(fl,s.age-5),b=p.max||s.age+5;if(s.age<18){a=Math.max(16,s.age-2);b=Math.min(19,s.age+3)}if(a>b)[a,b]=[b,a];return [a,b]}
+function setPref(k,v){s.pref=s.pref||{};s.pref[k]=Math.max(s.age>=18?18:16,Math.min(90,+v||0));render()}
+function makeCandidates(){const [lo,hi]=prefRange(),out=[];for(let i=0;i<4;i++){const g=getPartnerGender();out.push({n:g==='M'?pick(N1_M):pick(N1_F),a:rnd(lo,hi+1),sal:rnd(12000,34000),job:pick(JOBS.none)[0],trait:pick(TRAITS),compat:rnd(35,96)})}return out}
+let lastToast=null,toastTimer;
+function toast(x){const el=$('toast');el.textContent=x;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+function updateFab(){
+  const f=$('fab'),onLife=s.tab==='vida',last=s.log[0];
+  f.hidden=s.dead||onLife||!!s.pending;f.textContent='+ 1 ano';f.setAttribute('aria-label','Avançar um ano');f.onclick=()=>year();
+  if(lastToast!==null&&last&&last!==lastToast&&!onLife)toast(last.t);
+  lastToast=last||null;
+}
 function setOrientation(o){s.orientation=o;render()}
 
 function extra(mode){
@@ -848,7 +874,7 @@ function work(k){
   if(k=="s"){s.tab="vida";s.pending=courseEv()}
   if(k=="q"){s.job=null;s.sal=0;s.unemp=0;s.lad=null;s.f-=2;log("Despedes-te do emprego.","bad")}
   if(k=="o"){used.o=1;const e=Math.round(s.sal*.12*.8);s.m+=e;s.h-=3;s.f-=2;log("Fazes horas extra e recebes mais "+eur(e)+" (já com impostos).","good")}
-  if(k=="r"){if(securityJob())return;used.r=1;if(Math.random()<Math.min(.9,.2+s.i/300+careerStats().performance/300)){s.sal=Math.round(s.sal*1.1/100)*100;s.lastSal=s.sal;s.f+=4;log("O teu chefe aceita o aumento. Novo salário: "+eur(s.sal)+".","good")}else{s.f-=3;log("O pedido de aumento é recusado.","bad")}}
+  if(k=="r"){if(publicJob())return;used.r=1;if(Math.random()<Math.min(.9,.2+s.i/300+careerStats().performance/300)){s.sal=Math.round(s.sal*1.1/100)*100;s.lastSal=s.sal;s.f+=4;log("O teu chefe aceita o aumento. Novo salário: "+eur(s.sal)+".","good")}else{s.f-=3;log("O pedido de aumento é recusado.","bad")}}
   norm();render();
 }
 
@@ -908,11 +934,11 @@ function setTheme(mode){if(!["auto","light","dark"].includes(mode))return;s.them
 function applyTheme(){const root=document.documentElement;if(!root)return;if(s.theme==="dark"||s.theme==="light")root.dataset.theme=s.theme;else delete root.dataset.theme}
 
 function jobList(ok){
- const jobs=(s.age<18?JOBS.pt:opps()).map((job,i)=>({job,i,disabled:!ok||(used.a||0)>=3||s.job===job[0]}));
+ const jobs=(s.age<18?JOBS.pt:opps()).map((job,i)=>({job,i,disabled:!ok||(used.a||0)>=3||s.job===job[0]||!!jobBlock(job)}));
  const sort=viewKey("jobSort","default"),only=viewKey("jobAvailable",false),query=viewKey("jobQuery","").toLocaleLowerCase("pt-PT");
  const list=jobs.filter(x=>(!only||!x.disabled)&&x.job[0].toLocaleLowerCase("pt-PT").includes(query)).sort((a,b)=>sort==="high"?b.job[1]-a.job[1]:sort==="low"?a.job[1]-b.job[1]:a.i-b.i);
  const options=[["default","Normal"],["high","Maior salário"],["low","Menor salário"]].map(([v,l])=>`<option value="${v}" ${sort===v?"selected":""}>${l}</option>`).join("");
- return `<h2>Empregos disponíveis</h2><p class="sub">Candidaturas: ${used.a||0}/3</p><div class="filter-row"><label>Salário <select onchange="setView('jobSort',this.value)">${options}</select></label><label><input type="checkbox" ${only?"checked":""} onchange="setView('jobAvailable',this.checked)"> Só disponíveis</label><label>Pesquisar <input type="search" aria-label="Pesquisar empregos" value="${esc(viewKey("jobQuery",""))}" onchange="setView('jobQuery',this.value)"></label></div>`+(list.length?list.map(({job,i,disabled})=>`<div class="item"><b>${esc(job[0])}</b><div class="sub">${eur(Math.round(job[1]*s.priceIndex))} brutos/ano</div><div class="row">${B("Candidatar-me",`apply(${i})`,disabled)}</div></div>`).join(""):'<div class="empty">Sem resultados.</div>');
+ return `<h2>Empregos disponíveis</h2><p class="sub">Candidaturas: ${used.a||0}/3</p><div class="filter-row"><label>Salário <select onchange="setView('jobSort',this.value)">${options}</select></label><label><input type="checkbox" ${only?"checked":""} onchange="setView('jobAvailable',this.checked)"> Só disponíveis</label><label>Pesquisar <input type="search" aria-label="Pesquisar empregos" value="${esc(viewKey("jobQuery",""))}" onchange="setView('jobQuery',this.value)"></label></div>`+(list.length?list.map(({job,i,disabled})=>`<div class="item"><b>${esc(job[0])}</b><div class="sub">${eur(Math.round(job[1]*s.priceIndex))} brutos/ano</div>${jobBlock(job)?'<div class="sub" style="color:var(--negative)">'+esc(jobBlock(job))+'</div>':''}<div class="row">${B("Candidatar-me",`apply(${i})`,disabled)}</div></div>`).join(""):'<div class="empty">Sem resultados.</div>');
 }
 const PANES={
 banco:bankHtml,
@@ -931,7 +957,8 @@ rel(){
   if(active==='ori')h+=grid([['het','Heterossexual','💑'],['hom','Homossexual','🏳️‍🌈'],['bi','Bissexual','💜']].map(x=>tile(x[2],x[1],s.orientation===x[0]?'Selecionada':'',B(s.orientation===x[0]?'Selecionado':'Escolher',`setOrientation('${x[0]}')`,s.orientation===x[0]))));
   if(active==='amigos')h+=(s.friends.length?grid(s.friends.map((f,i)=>tile('🧑‍🤝‍🧑',f.n,''+f.a+' anos · Amizade '+f.c+'/100',B('Sair juntos'+(s.age<18?'':' (60 €)'),`friend(${i})`,used['f'+i]||(s.age>=18&&s.m<60))))):'<p class="sub">Sem amigos próximos.</p>')+grid([tile('➕','Novo amigo','Conhece alguém',B('Fazer um amigo','friend(-1)',used.nf||s.age<5))]);
   if(active==='namoro'){
-    if(!s.partner)h+='<p class="sub">Solteiro(a)</p>'+grid([tile('💘','Procurar relação','',B('Procurar',"love('find')",used.lf||s.age<16||familyEvent('find')))]);
+    if(!s.partner){const [lo,hi]=prefRange();h+=`<p class="sub">Solteiro(a). Define a idade que procuras.</p><div class="filter-row"><label>Idade mínima <input type="number" min="16" max="90" value="${lo}" onchange="setPref('min',this.value)"></label><label>Idade máxima <input type="number" min="16" max="90" value="${hi}" onchange="setPref('max',this.value)"></label></div>`+grid([tile('💘','Procurar relação','Conheces 4 pessoas e escolhes uma',B('Procurar',"love('find')",used.lf||s.age<16||familyEvent('find')))]);
+      if((s.candidates||[]).length&&s.candidatesYear===s.age)h+='<h2>Pessoas que conheceste</h2>'+grid(s.candidates.map((c,i)=>tile('🙂',c.n,c.a+' anos · '+c.job+'<br>'+c.trait+' · Compatibilidade '+c.compat+'%',B('Convidar para sair',`love('pick:${i}')`,familyEvent('find')||s.dead))))}
     else h+=grid([tile('❤️',s.partner.n,(s.married?'Casados':s.cohabiting?'A morar juntos':'A namorar')+' · Qualidade '+s.q+'/100',B('Sair a dois (120 €)',"love('date')",used.d||s.m<120)),tile('🏠','Morar juntos','',B(s.cohabiting?'Já vivem juntos':'Convidar',"love('move')",s.age<18||s.cohabiting)),...(s.married?[]:[tile('💍','Casamento simples','4 000 €',B('Casar',"love('w1')",s.age<18||s.m<4000||familyEvent("w1"))),tile('💒','Grande casamento','15 000 €',B('Grande casamento',"love('w2')",s.age<18||s.m<15000||familyEvent("w2")))]),tile('💔','Terminar relação','Divisão de bens conforme o regime',B('Terminar',"love('end')",familyEvent("end")))]);
   }
   if(active==='familia')h+=familyHtml();
@@ -944,7 +971,7 @@ car(){
   let h='<h2>Carreira</h2>'+menuTabs('car',items);
   if(active==='emp'){
     h+='<p>'+ (s.study?'A estudar '+COURSES[s.study.k].n+' (faltam '+s.study.left+' anos).':s.course!=='none'?'Formação: '+COURSES[s.course].n+'.':'Sem curso.')+'</p><p>'+(j?'<b>'+s.job+'</b>, '+eur(s.sal)+' brutos/ano.'+(s.pen?' + Pensão de reforma: '+eur(s.pen)+'/ano':''):s.pen?'Estás reformado (Pensão: '+eur(s.pen)+'/ano).':s.unemp?'Desempregado (subsídio: '+eur(s.unemp)+'/ano).':'Desempregado, sem subsídio.')+'</p><div class="row">'
-    +(j?(isMil||securityJob()?'':B('Pedir aumento',"work('r')",used.r||!ok)+B('Horas extra',"work('o')",used.o||s.dead)+B('Mudar de empresa','changeCo()',used.cc||s.dead||!!s.pending))+B('Despedir-me',"work('q')",!ok):'')+'</div>';
+    +(j?(isMil||securityJob()||s.lad?.k==='pol'?'':(publicJob()?'':B('Pedir aumento',"work('r')",used.r||!ok))+B('Horas extra',"work('o')",used.o||s.dead)+(publicJob()?'':B('Mudar de empresa','changeCo()',used.cc||s.dead||!!s.pending)))+B('Despedir-me',"work('q')",!ok):'')+'</div>'+(j&&publicJob()?'<p class="sub">Função pública: salário fixo por escalão, sem pedido de aumento nem mudança de empresa.</p>':'');
     if(s.age>=16&&s.age<66&&!s.study&&!(s.job&&s.lad))h+=jobList(ok);
   }
   if(active==='emp')h+=careerPanel();
@@ -1044,7 +1071,7 @@ function render(){
  if(s.tab==="vida"){$('pane').innerHTML='<div class="card" id="act"></div><div class="card" id="lifeContent"></div>';renderLife()}
  else $('pane').innerHTML='<div class="card">'+groupSub(g)+PANES[s.tab]()+'</div>';
  if(typeof document.querySelectorAll==="function")for(const nav of document.querySelectorAll(".group-tabs,.menu-tabs,.inv-tabs")){const active=nav.querySelector("button.on");if(active&&active.offsetLeft+active.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=active.offsetLeft+active.offsetWidth-nav.clientWidth}
- saveGame();
+ updateFab();saveGame();
 }
 
 const FIX=[
@@ -1059,7 +1086,7 @@ s=>s.age>=18&&s.age<65&&!s.job&&!s.study&&Math.random()<.5&&offerEv(offers(3)),
 s=>s.age>=16&&s.age<18&&!s.job&&Math.random()<.5&&offerEv(offers(3,JOBS.pt)),
 s=>s.lad&&s.job&&s.lad.k=="mil"&&Math.random()<.16&&missionEv(),
 s=>s.lad&&s.job&&s.lad.k=="pol"&&Math.random()<.04&&{t:"Escândalo político.",ch:[["Demitir-me",s=>{s.job=null;s.sal=0;s.lad=null;s.f-=12;return"Demites-te do cargo."}],["Negar tudo",s=>{if(Math.random()<.5){s.f-=4;return"A polémica passa."}s.job=null;s.sal=0;s.lad=null;s.f-=15;return"Perdes o cargo."}]]},
-s=>s.job&&!s.lad&&Math.random()<.08&&{t:"Proposta de promoção.",ch:[["Aceitar",s=>{
+s=>s.job&&!s.lad&&!publicJob()&&Math.random()<.08&&{t:"Proposta de promoção.",ch:[["Aceitar",s=>{
   if(s.lad&&s.lad.k=="mil"){return"Nas Forças Armadas não há aumentos por assumir mais responsabilidade.";}
   s.sal=Math.round(s.sal*1.2);s.lastSal=s.sal;s.f-=3;s.h-=2;return"Novo salário: "+eur(s.sal)+".";
 }],["Recusar",s=>{s.f+=2;return"Recusas a promoção."}]]},
