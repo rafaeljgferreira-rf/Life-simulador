@@ -198,7 +198,7 @@ const $=id=>document.getElementById(id),pick=a=>a[Math.random()*a.length|0],rnd=
 const N1_M=["João","Tiago","Rui","Diogo","Pedro","Miguel","Gonçalo","Nuno","André","Vasco","Bernardo","Francisco"],N1_F=["Ana","Inês","Marta","Beatriz","Sofia","Carolina","Maria","Leonor","Mariana","Francisca","Rita","Clara"],N2=["Silva","Costa","Ferreira","Pereira","Rodrigues","Almeida","Gomes","Martins"];
 const eur=n=>Math.round(n).toLocaleString('pt-PT')+" €";
 let s,used={};
-function log(t,c){s.log.unshift({a:s.age,t,c:c||''})}
+function log(t,c){s.log.unshift({a:s.age,t,c:c||''});if(s.log.length>300)s.log.length=300}
 
 function detectGenderByName(name){
   const firstName = name.trim().split(" ")[0];
@@ -881,7 +881,7 @@ function work(k){
 const B=(l,f,d)=>`<button ${d?"disabled":""} onclick="${f}">${l}</button>`;
 const LOCK='<h2>Indisponível</h2><p class="sub">A partir dos 18 anos.</p>';
 
-function menuSub(type,key){s.menuSubs=s.menuSubs||{};s.menuSubs[type]=key;render()}
+function menuSub(type,key){s.menuSubs=s.menuSubs||{};s.menuSubs[type]=key;skipSave=true;render()}
 function menuTabs(type,items){s.menuSubs=s.menuSubs||{};const active=s.menuSubs[type]||items[0][0];return '<div class="menu-tabs">'+items.map(x=>`<button class="${active===x[0]?'on':''}" onclick="menuSub('${type}','${x[0]}')">${x[1]}</button>`).join('')+'</div>'}
 
 const LEISURE=[
@@ -922,7 +922,7 @@ function serviceVehicle(i){const c=s.cars[i];if(!c||s.dead||s.age<18||c.serviced
 function confirmGame(action,message){if(typeof confirm==="function"&&!confirm(message))return;action()}
 function esc(v){return String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x])}
 function viewKey(k,def){return s.ui?.[k]??def}
-function setView(k,v){(s.ui??={})[k]=v;render()}
+function setView(k,v){(s.ui??={})[k]=v;skipSave=true;render()}
 function filterSort(rows,kind,priceIndex){const f=viewKey(kind+"Filter","all"),budget=viewKey(kind+"Budget",false);return rows.map((x,i)=>({x,i})).filter(({x,i})=>(f==="all"||(kind==="car"?(f==="m"?x[2]==="m":f==="ev"?x[2]==="c"&&x[3]<.05:x[2]==="c"&&x[3]>=.05):f==="apt"?x[0].startsWith("Apartamento"):!x[0].startsWith("Apartamento")))&&(!budget||s.m>=x[priceIndex]*(kind==="rent"?1/12:kind==="car" ? .1 : .2))).sort((a,b)=>viewKey(kind+"Sort","default")==="low"?a.x[priceIndex]-b.x[priceIndex]:viewKey(kind+"Sort","default")==="high"?b.x[priceIndex]-a.x[priceIndex]:a.i-b.i)}
 function filterBar(kind){
  const options=kind==="car"?[["all","Todos"],["c","Carros convencionais"],["ev","Elétricos"],["m","Motas"]]:[["all","Todos"],["apt","Apartamentos"],["house","Moradias"]];
@@ -1022,7 +1022,7 @@ const HR=[["Apartamento T0",7200],["Apartamento T1",9600],["Apartamento T2",1200
 const hico=n=>/luxo/.test(n)?"🏰":/Moradia/.test(n)?"🏡":"🏢";
 const homeType=()=>s.props.some(p=>p.st=="moro")?"prop":s.rent?"alug":s.pais?"pais":null;
 
-function sub(t){s.sub=t;render()}
+function sub(t){s.sub=t;skipSave=true;render()}
 
 function home(a){
   if(s.dead)return;
@@ -1059,10 +1059,10 @@ function careerEvent(){const d=eventType();return ["offer","course","company","t
 function familyEvent(a){return (randomEvent(10)&&a==="find")||(randomEvent(11,13)&&["w1","w2","end","kid"].includes(a))||(randomEvent(12)&&["end","kid"].includes(a))}
 function vehicleEvent(i){return i===0&&randomEvent(7)}
 function propertyEvent(i){return randomEvent(6)&&!!s.props[i]}
-function tab(t){if(!GROUPS.some(g=>g[3].some(x=>x[0]===t)))return;s.tab=t;(s.ui??={})["group-"+currentGroup()[0]]=t;render()}
+function tab(t){if(!GROUPS.some(g=>g[3].some(x=>x[0]===t)))return;s.tab=t;(s.ui??={})["group-"+currentGroup()[0]]=t;skipSave=true;render()}
 
 function render(){
- normalizeSecurity();if(s.dead||!GROUPS.some(g=>g[3].some(x=>x[0]===s.tab)))s.tab="vida";
+ const keepY=window.scrollY;normalizeSecurity();if(s.dead||!GROUPS.some(g=>g[3].some(x=>x[0]===s.tab)))s.tab="vida";
  applyTheme();renderTop();
  const g=currentGroup();
  $('tabs').innerHTML=GROUPS.map(t=>`<button class="${g[0]===t[0]?"on":""}${t[0]==="vida"&&s.pending?" nav-pending":""}" aria-current="${g[0]===t[0]?"page":"false"}" onclick="groupNav('${t[0]}')"><span class="nav-icon" aria-hidden="true">${t[0]==="vida"?ageFace(s.age):t[2]}</span><span>${t[1]}</span></button>`).join("");
@@ -1071,7 +1071,7 @@ function render(){
  if(s.tab==="vida"){$('pane').innerHTML='<div class="card" id="act"></div><div class="card" id="lifeContent"></div>';renderLife()}
  else $('pane').innerHTML='<div class="card">'+groupSub(g)+PANES[s.tab]()+'</div>';
  if(typeof document.querySelectorAll==="function")for(const nav of document.querySelectorAll(".group-tabs,.menu-tabs,.inv-tabs")){const active=nav.querySelector("button.on");if(active&&active.offsetLeft+active.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=active.offsetLeft+active.offsetWidth-nav.clientWidth}
- updateFab();saveGame();
+ updateFab();if(skipSave)skipSave=false;else scheduleSave();if(lastRenderTab===s.tab)window.scrollTo(0,keepY);lastRenderTab=s.tab;
 }
 
 const FIX=[
@@ -1193,13 +1193,16 @@ function financeDetails(){
 }
 function metric(title,value,css=""){return '<div class="metric"><small>'+title+'</small><strong class="'+css+'">'+value+'</strong></div>'}
 
-function renderTop(){
+function fillRules(){
  $('justicePayTable').innerHTML=JUSTICE_KEYS.map(k=>'<p><b>'+COURSES[k].n+'</b></p>'+SECURITY[k].map(([n,b],r)=>'<p>'+n+' · '+b[0].toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €/mês base · '+eur(securityAnnual(b[0],k,r))+'/ano'+(b.length>1?' (até '+eur(securityAnnual(b[b.length-1],k,r))+'/ano)':'')+'</p>').join('')).join('');
   $('securityPayTable').innerHTML=Object.entries(SECURITY).filter(([k])=>!isJustice(k)).map(([k,rows])=>'<p><b>'+COURSES[k].n+'</b></p>'+rows.map(([n,b],r)=>'<p>'+n+' · '+b[0].toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €/mês · '+eur(securityAnnual(b[0],k,r))+'/ano</p>').join('')).join('');
   $('rulesHouses').innerHTML='<div class="sub">'+HOUSES.map(x=>'<p><b>'+x[0]+'</b> · Compra '+eur(x[1])+' · Encargos/manutenção '+eur(Math.round(x[1]*.01))+'/ano · Água/luz '+eur(x[2])+'/ano quando habitada</p>').join('')+'</div>';
   $('rulesVehicles').innerHTML='<div class="sub">'+VEH.map(x=>'<p><b>'+x[0]+'</b> · Compra '+eur(x[1])+' · Utilização '+eur(Math.round(x[1]*x[3]))+'/ano · Depreciação estimada 12%/ano</p>').join('')+'</div>';
-  const f=annualForecast(),job=s.job|| (s.pen?"Reformado":s.age>=18?"Desempregado":"Sem emprego"),relation=s.partner?(s.married?"Casado(a)":"Relação")+" · "+esc(s.partner.n):"Solteiro(a)",course=s.study?"A estudar "+COURSES[s.study.k].n:s.course!=="none"?COURSES[s.course].n:"Nenhum";
-  $('top').innerHTML=`<div class="profile-row"><div class="avatar">${ageFace(s.age)}</div><div class="profile-info"><input class="nm" value="${esc(s.name)}" maxlength="30" aria-label="Nome" onchange="updateName(this.value)"><div class="sub">${s.age} anos · ${esc(job)}${s.dead?" · Vida terminada":""}</div></div><button class="btn-icon" onclick="$('rulesModal').style.display='flex'" aria-label="Ajuda e regras">⚙️</button></div>
+}
+function openRules(){fillRules();$('rulesModal').style.display='flex'}
+function renderTop(){
+ const f=annualForecast(),job=s.job|| (s.pen?"Reformado":s.age>=18?"Desempregado":"Sem emprego"),relation=s.partner?(s.married?"Casado(a)":"Relação")+" · "+esc(s.partner.n):"Solteiro(a)",course=s.study?"A estudar "+COURSES[s.study.k].n:s.course!=="none"?COURSES[s.course].n:"Nenhum";
+  $('top').innerHTML=`<div class="profile-row"><div class="avatar">${ageFace(s.age)}</div><div class="profile-info"><input class="nm" value="${esc(s.name)}" maxlength="30" aria-label="Nome" onchange="updateName(this.value)"><div class="sub">${s.age} anos · ${esc(job)}${s.dead?" · Vida terminada":""}</div></div><button class="btn-icon" onclick="openRules()" aria-label="Ajuda e regras">⚙️</button></div>
    <div class="stat-list">${bar("Saúde",s.h,"#e5484d")}${bar("Felicidade",s.f,"#e8a23b")}${bar("Inteligência",s.i,"#5089dc")}</div>
    <div class="money-grid">${metric("Saldo",eur(s.m),s.m<0?"negative":"positive")}${metric("Património",eur(wealth()))}${metric("Rendimento/ano (est.)",eur(f.incomeTotal))}${metric("Despesas/ano (est.)",eur(f.expenseTotal))}</div>
    <details class="profile-detail"><summary>Perfil · ${relation} · ${s.kids} filhos</summary><div class="info"><div><span>Trabalho</span><br>${esc(job)}${s.job?" · "+eur(s.sal)+"/ano":""}</div><div><span>Curso</span><br>${esc(course)}</div><div><span>Relação</span><br>${relation}</div><div><span>Geração</span><br>${s.generation}</div></div></details>`;
@@ -1225,6 +1228,10 @@ function eventContext(){const {pending,log,...state}=s;return JSON.parse(JSON.st
 function captureEvent(kind,index,fn){const random=Math.random,tape=[];let ev;try{Math.random=()=>{const v=random();tape.push(v);return v};ev=fn()}finally{Math.random=random}if(ev)ev.saveEvent={kind,index,tape,context:eventContext()};return ev}
 function restoreEvent(d){if(!d)return null;if(removedCareerJob()&&(d.kind==="company"||(d.kind==="rand"&&(d.index===4||d.index===5))))return null;if(d.kind==="offer")return offerEv(d.args);if(d.kind==="course")return courseEv();if(d.kind==="company")return companyOffer(d.args);const random=Math.random,live=s,context=d.context||eventContext();let i=0;try{if(d.context)s={...JSON.parse(JSON.stringify(context)),pending:d,log:[]};Math.random=()=>{if(i>=d.tape.length)throw Error("Evento incompatível");return d.tape[i++]};const ev=d.kind==="term"?termEv():d.kind==="fix"?FIX[d.index](s):d.kind==="rand"?RAND[d.index](s):null;if(!ev)throw Error("Evento incompatível");if(d.kind==="rand"&&d.index===0&&REMOVED_COURSES.has(s.course))return ev;ev.saveEvent={...d,context};return ev}finally{s=live;Math.random=random}}
 function snapshot(){return {version:1,state:{...s,pending:s.pending?s.pending.saveEvent:null},used,catalog:ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]))}}
+let saveTimer=null,saveDirty=false,skipSave=false,lastRenderTab=null;
+function scheduleSave(){saveDirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,400)}
+function flushSave(){clearTimeout(saveTimer);if(saveDirty){saveDirty=false;saveGame()}}
+addEventListener("pagehide",flushSave);document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSave()});
 function saveGame(){try{if(s.pending&&!s.pending.saveEvent)throw Error("Evento não guardado");localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));$('saveStatus').textContent="Jogo guardado"}catch(e){$('saveStatus').textContent="Erro ao guardar"}}
 function restoreGame(data){if(!data||data.version!==1||!data.state||!Number.isInteger(data.state.age)||!Array.isArray(data.state.log)||!Array.isArray(data.state.children)||!Array.isArray(data.catalog)||data.catalog.length!==ECON_CATALOG.length)throw Error("Ficheiro incompatível");const old=s,oldUsed=used,oldCatalog=ECON_CATALOG.map(([rows])=>rows.map(x=>[...x]));try{data.catalog.forEach((rows,i)=>{if(rows.length!==ECON_CATALOG[i][0].length)throw Error("Catálogo incompatível");rows.forEach((x,j)=>{if(!Array.isArray(x)||!Number.isFinite(x[1]))throw Error("Preço inválido");ECON_CATALOG[i][0][j].splice(0,Infinity,...x)})});s=data.state;used=data.used||{};s.pending=restoreEvent(s.pending);migrateRemovedCareers();render()}catch(e){s=old;used=oldUsed;oldCatalog.forEach((rows,i)=>rows.forEach((x,j)=>ECON_CATALOG[i][0][j].splice(0,Infinity,...x)));throw e}}
 function exportGame(){const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="simulador-progresso.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
