@@ -564,6 +564,19 @@ function care(i){
   log(c[0]+(s.age<18?".":" ("+c[1]+" €)."),"good");norm();render();
 }
 
+function playerF(){return s.gender==='F'}
+function partnerAge(){return s.partner?(s.partner.a||s.age)+(s.age-(s.partner.since??s.age)):null}
+function womanAge(){if(!s.partner)return null;return playerF()?s.age:partnerAge()}
+function manAge(){if(!s.partner)return null;return playerF()?partnerAge():s.age}
+function partnerIsWoman(){if(!s.partner)return false;const g=s.partner.g||(playerF()?'M':'F');return g==='F'}
+function kidWindow(){if(!s.partner||s.age<18)return false;if(playerF())return s.age<=45&&!s.partner.g||(s.partner.g!=='F'&&s.age<=45);return partnerIsWoman()&&s.age<=65}
+function kidChance(){
+  if(!kidWindow())return 0;
+  const w=womanAge(),m=manAge();if(w>45)return 0;
+  let p=w<=35?.8:w<=40?.4:.15;
+  if(m>55)p*=.6;else if(m>45)p*=.85;
+  return p;
+}
 function haveKid(){const g=Math.random()<.5?'M':'F';s.children.push({n:pick(g==='M'?N1_M:N1_F),g,a:0,education:0});s.kidAges.push(0);s.kids=s.kidAges.length}
 function familyRegime(k){if(s.dead||s.married||!['comunhao','separacao','geral'].includes(k))return;s.regime=k;render()}
 function marry(){s.marriageBase=wealth();s.married=true;s.cohabiting=true}
@@ -659,21 +672,21 @@ function love(a){
   if(s.dead||familyEvent(a))return;
   if(a.startsWith("pick:")){const i=+a.slice(5),c=(s.candidates||[])[i];if(!c||s.partner||familyEvent("find")){render();return}
     const gap=Math.abs(c.a-s.age),p=Math.min(.9,.3+s.f/300+c.compat/250-(gap>10?.12:0));
-    if(Math.random()<p){s.partner={n:c.n,a:c.a,sal:c.sal,job:c.job,trait:c.trait};s.q=Math.round(35+c.compat/2);s.f+=8;s.candidates=[];log("Começas a namorar com "+c.n+" ("+c.a+" anos).","good")}
+    if(Math.random()<p){s.partner={since:s.age,g:c.g,n:c.n,a:c.a,sal:c.sal,job:c.job,trait:c.trait};s.q=Math.round(35+c.compat/2);s.f+=8;s.candidates=[];log("Começas a namorar com "+c.n+" ("+c.a+" anos).","good")}
     else{s.candidates.splice(i,1);s.f-=3;log(c.n+" recusa o convite.","bad")}}
   if(a=="find"){used.lf=1;s.candidates=makeCandidates();s.candidatesYear=s.age;log("Conheces "+s.candidates.length+" pessoas. Escolhe com quem queres sair.","good")}
   if(a=="date"){used.d=1;s.q=Math.min(100,s.q+10);s.f+=3;s.m-=120;log("Passas uma noite especial com "+s.partner.n+".","good")}
   if(a=="move"){s.cohabiting=true;s.f+=8;log(s.partner.n+" passa a morar contigo · contribuição "+eur(Math.round(s.partner.sal*0.4))+"/ano.","good")}
   if(a=="w1"||a=="w2"){const c=a=="w1"?4000:15000;if(Math.random()<.3+s.q/130){marry();s.m-=c;s.q=Math.min(100,s.q+10);s.f+=15;log("Casas com "+s.partner.n+" ("+eur(c)+").","good")}else{s.q-=15;s.f-=8;log(s.partner.n+" ainda não está pronto(a) para casar.","bad")}}
   if(a=="end"){log("Terminas com "+s.partner.n+".","bad");separate();s.f-=10}
-  if(a=="kid"){used.k=1;if(Math.random()<(s.age<=35?.8:s.age<=42?.4:.1)){haveKid();s.f+=10;s.h-=1;s.q=Math.min(100,s.q+5);log("Nasce o teu filho número "+s.kids+".","good")}else log("Não conseguem ter um filho este ano.","bad")}
+  if(a=="kid"){used.k=1;if(Math.random()<kidChance()){haveKid();s.f+=10;s.h-=1;s.q=Math.min(100,s.q+5);log("Nasce o teu filho número "+s.kids+".","good")}else log("Não conseguem ter um filho este ano.","bad")}
   norm();render();
 }
 
 const TRAITS=["Sociável","Calmo(a)","Ambicioso(a)","Criativo(a)","Aventureiro(a)","Caseiro(a)"];
 function prefRange(){const p=s.pref||{},fl=s.age>=18?18:16;let a=p.min||Math.max(fl,s.age-5),b=p.max||s.age+5;if(s.age<18){a=Math.max(16,s.age-2);b=Math.min(19,s.age+3)}if(a>b)[a,b]=[b,a];return [a,b]}
 function setPref(k,v){s.pref=s.pref||{};s.pref[k]=Math.max(s.age>=18?18:16,Math.min(90,+v||0));render()}
-function makeCandidates(){const [lo,hi]=prefRange(),out=[];for(let i=0;i<4;i++){const g=getPartnerGender();out.push({n:g==='M'?pick(N1_M):pick(N1_F),a:rnd(lo,hi+1),sal:rnd(12000,34000),job:pick(JOBS.none)[0],trait:pick(TRAITS),compat:rnd(35,96)})}return out}
+function makeCandidates(){const [lo,hi]=prefRange(),out=[];for(let i=0;i<4;i++){const g=getPartnerGender();out.push({g,n:g==='M'?pick(N1_M):pick(N1_F),a:rnd(lo,hi+1),sal:rnd(12000,34000),job:pick(JOBS.none)[0],trait:pick(TRAITS),compat:rnd(35,96)})}return out}
 let lastToast=null,toastTimer;
 function toast(x){const el=$('toast');el.textContent=x;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
 function updateFab(){
@@ -962,7 +975,7 @@ rel(){
     else h+=grid([tile('❤️',s.partner.n,(s.married?'Casados':s.cohabiting?'A morar juntos':'A namorar')+' · Qualidade '+s.q+'/100',B('Sair a dois (120 €)',"love('date')",used.d||s.m<120)),tile('🏠','Morar juntos','',B(s.cohabiting?'Já vivem juntos':'Convidar',"love('move')",s.age<18||s.cohabiting)),...(s.married?[]:[tile('💍','Casamento simples','4 000 €',B('Casar',"love('w1')",s.age<18||s.m<4000||familyEvent("w1"))),tile('💒','Grande casamento','15 000 €',B('Grande casamento',"love('w2')",s.age<18||s.m<15000||familyEvent("w2")))]),tile('💔','Terminar relação','Divisão de bens conforme o regime',B('Terminar',"love('end')",familyEvent("end")))]);
   }
   if(active==='familia')h+=familyHtml();
-  if(active==='filhos')h+=s.children.map((c,i)=>tile('👶',c.n,c.a+' anos · Educação '+c.education,B('Educação ('+eur(1000*s.priceIndex)+')','educate('+i+')',c.a<6||c.a>=25||used['edu'+i]||s.m<1000*s.priceIndex))).join('')+'<p>'+(s.kids?s.kidAges.map(a=>a+' anos').join(', ')+'.':'Sem filhos.')+'</p>'+grid([tile('👶','Ter um filho','',B('Tentar ter um filho',"love('kid')",!s.partner||used.k||s.age<18||s.age>48||familyEvent("kid")))]);
+  if(active==='filhos')h+=s.children.map((c,i)=>tile('👶',c.n,c.a+' anos · Educação '+c.education,B('Educação ('+eur(1000*s.priceIndex)+')','educate('+i+')',c.a<6||c.a>=25||used['edu'+i]||s.m<1000*s.priceIndex))).join('')+'<p>'+(s.kids?s.kidAges.map(a=>a+' anos').join(', ')+'.':'Sem filhos.')+'</p>'+grid([tile('👶','Ter um filho','',B('Tentar ter um filho',"love('kid')",!kidWindow()||used.k||kidChance()===0||familyEvent("kid")))]);
   return h;
 },
 car(){
@@ -1103,9 +1116,9 @@ s=>s.props.some(p=>p.st=="moro"||p.st=="arrendada")&&Math.random()<.05&&{t:"Avar
 s=>s.cars.length>0&&Math.random()<.06&&{t:"Avaria grave no veículo.",ch:[["Levar à oficina (850 €)",s=>{s.m-=850;return"Veículo reparado."}],["Vender para a sucata",s=>{sellV(0);return"Teve de ir para a sucata."}]]},
 s=>Math.random()<.05+(100-s.h)/600&&{t:"Ficas doente.",ch:[["Ir ao médico"+(s.age<18?" (gratuito)":" (200 €)"),s=>{if(s.age>=18)s.m-=200;s.h-=2;return"Recebes tratamento."}],["Esperar",s=>{s.h-=rnd(2,14);return"Demora a passar."}]]},
 s=>Math.random()<.03+s.cars.filter(c=>c.t=="m").length*.02&&{t:"Tens um acidente.",ch:[["Continuar",s=>{s.h-=rnd(8,28);s.f-=4;return"Recuperação demorada."}]]},
-s=>s.age>=18&&s.age<=45&&!s.partner&&Math.random()<.12&&(()=>{const pg=getPartnerGender();const n=(pg==='M'?pick(N1_M):pick(N1_F));const a=Math.max(16,s.age+rnd(-3,4));const sal=rnd(12000,28000);return{t:"Conheces "+n+" ("+a+" anos).",ch:[["Convidar para sair",s=>{if(Math.random()<.4+s.f/250){s.partner={n,a,sal};s.q=50;s.f+=10;return"Começas a namorar com "+n+"."}s.f-=5;return n+" diz que não."}],["Ignorar",s=>"Não avançaste."]]}})(),
+s=>s.age>=18&&s.age<=45&&!s.partner&&Math.random()<.12&&(()=>{const pg=getPartnerGender();const n=(pg==='M'?pick(N1_M):pick(N1_F));const a=Math.max(16,s.age+rnd(-3,4));const sal=rnd(12000,28000);return{t:"Conheces "+n+" ("+a+" anos).",ch:[["Convidar para sair",s=>{if(Math.random()<.4+s.f/250){s.partner={since:s.age,n,a,sal};s.q=50;s.f+=10;return"Começas a namorar com "+n+"."}s.f-=5;return n+" diz que não."}],["Ignorar",s=>"Não avançaste."]]}})(),
 s=>s.partner&&!s.married&&s.age>=22&&Math.random()<.1&&{t:s.partner.n+" quer casar contigo.",ch:[["Casar (4 000 €)",s=>{marry();s.m-=4000;s.f+=15;return"Casas com "+s.partner.n+"."}],["Não casar",s=>{s.f-=3;return"Adiam o casamento."}]]},
-s=>s.married&&s.age>=22&&s.age<=40&&s.kids<3&&Math.random()<.1&&{t:"Esperam um bebé.",ch:[["Ter o filho",s=>{haveKid();s.f+=10;s.h-=2;return"Nasce o teu filho número "+s.kids+"."}],["Ainda não",s=>"Adiam a decisão."]]},
+s=>s.married&&s.kids<3&&kidChance()>0&&Math.random()<.1*kidChance()/.8&&{t:"Esperam um bebé.",ch:[["Ter o filho",s=>{haveKid();s.f+=10;s.h-=2;return"Nasce o teu filho número "+s.kids+"."}],["Ainda não",s=>"Adiam a decisão."]]},
 s=>s.partner&&Math.random()<.03&&{t:"A relação com "+s.partner.n+" chega ao fim.",ch:[["Continuar",s=>{const n=s.partner.n;separate();s.f-=15;return"Separas-te de "+n+"."}]]},
 s=>s.age>=20&&Math.random()<.05&&{t:"Um amigo pede 1 000 €.",ch:[["Emprestar",s=>{s.f+=3;if(Math.random()<.5){s.m-=1000;return"Nunca mais viste o dinheiro."}return"Devolve o dinheiro."}],["Recusar",s=>{s.f-=2;return"A amizade arrefece."}]]},
 s=>s.age>40&&Math.random()<.02&&{t:"Recebes uma herança.",ch:[["Continuar",s=>{const v=rnd(5000,40000);s.m+=v;return"Herdas "+eur(v)+"."}]]},
