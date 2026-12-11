@@ -565,7 +565,7 @@ function care(i){
 }
 
 function playerF(){return s.gender==='F'}
-function partnerAge(){return s.partner?(s.partner.a||s.age)+(s.age-(s.partner.since??s.age)):null}
+function partnerAge(){return s.partner?(s.partner.a??null):null}
 function womanAge(){if(!s.partner)return null;return playerF()?s.age:partnerAge()}
 function manAge(){if(!s.partner)return null;return playerF()?partnerAge():s.age}
 function partnerIsWoman(){if(!s.partner)return false;const g=s.partner.g||(playerF()?'M':'F');return g==='F'}
@@ -576,6 +576,13 @@ function kidChance(){
   let p=w<=35?.8:w<=40?.4:.15;
   if(m>55)p*=.6;else if(m>45)p*=.85;
   return p;
+}
+function kidHint(){
+  if(!s.partner)return 'Precisas de um(a) parceiro(a).';
+  if(s.age<18)return 'Disponível a partir dos 18 anos.';
+  if(!kidWindow())return playerF()?'Disponível até aos 45 anos.':'Só com parceira até aos 65 anos.';
+  if(kidChance()===0)return 'A parceira tem mais de 45 anos.';
+  return 'Probabilidade este ano: '+Math.round(kidChance()*100)+'%. A parceira tem '+partnerAge()+' anos.';
 }
 function haveKid(){const g=Math.random()<.5?'M':'F';s.children.push({n:pick(g==='M'?N1_M:N1_F),g,a:0,education:0});s.kidAges.push(0);s.kids=s.kidAges.length}
 function familyRegime(k){if(s.dead||s.married||!['comunhao','separacao','geral'].includes(k))return;s.regime=k;render()}
@@ -972,10 +979,10 @@ rel(){
   if(active==='namoro'){
     if(!s.partner){const [lo,hi]=prefRange();h+=`<p class="sub">Solteiro(a). Define a idade que procuras.</p><div class="filter-row"><label>Idade mínima <input type="number" min="16" max="90" value="${lo}" onchange="setPref('min',this.value)"></label><label>Idade máxima <input type="number" min="16" max="90" value="${hi}" onchange="setPref('max',this.value)"></label></div>`+grid([tile('💘','Procurar relação','Conheces 4 pessoas e escolhes uma',B('Procurar',"love('find')",used.lf||s.age<16||familyEvent('find')))]);
       if((s.candidates||[]).length&&s.candidatesYear===s.age)h+='<h2>Pessoas que conheceste</h2>'+grid(s.candidates.map((c,i)=>tile('🙂',c.n,c.a+' anos · '+c.job+'<br>'+c.trait+' · Compatibilidade '+c.compat+'%',B('Convidar para sair',`love('pick:${i}')`,familyEvent('find')||s.dead))))}
-    else h+=grid([tile('❤️',s.partner.n,(s.married?'Casados':s.cohabiting?'A morar juntos':'A namorar')+' · Qualidade '+s.q+'/100',B('Sair a dois (120 €)',"love('date')",used.d||s.m<120)),tile('🏠','Morar juntos','',B(s.cohabiting?'Já vivem juntos':'Convidar',"love('move')",s.age<18||s.cohabiting)),...(s.married?[]:[tile('💍','Casamento simples','4 000 €',B('Casar',"love('w1')",s.age<18||s.m<4000||familyEvent("w1"))),tile('💒','Grande casamento','15 000 €',B('Grande casamento',"love('w2')",s.age<18||s.m<15000||familyEvent("w2")))]),tile('💔','Terminar relação','Divisão de bens conforme o regime',B('Terminar',"love('end')",familyEvent("end")))]);
+    else h+=grid([tile('❤️',s.partner.n,(s.partner.a!=null?s.partner.a+' anos · ':'')+(s.married?'Casados':s.cohabiting?'A morar juntos':'A namorar')+' · Qualidade '+s.q+'/100',B('Sair a dois (120 €)',"love('date')",used.d||s.m<120)),tile('🏠','Morar juntos','',B(s.cohabiting?'Já vivem juntos':'Convidar',"love('move')",s.age<18||s.cohabiting)),...(s.married?[]:[tile('💍','Casamento simples','4 000 €',B('Casar',"love('w1')",s.age<18||s.m<4000||familyEvent("w1"))),tile('💒','Grande casamento','15 000 €',B('Grande casamento',"love('w2')",s.age<18||s.m<15000||familyEvent("w2")))]),tile('💔','Terminar relação','Divisão de bens conforme o regime',B('Terminar',"love('end')",familyEvent("end")))]);
   }
   if(active==='familia')h+=familyHtml();
-  if(active==='filhos')h+=s.children.map((c,i)=>tile('👶',c.n,c.a+' anos · Educação '+c.education,B('Educação ('+eur(1000*s.priceIndex)+')','educate('+i+')',c.a<6||c.a>=25||used['edu'+i]||s.m<1000*s.priceIndex))).join('')+'<p>'+(s.kids?s.kidAges.map(a=>a+' anos').join(', ')+'.':'Sem filhos.')+'</p>'+grid([tile('👶','Ter um filho','',B('Tentar ter um filho',"love('kid')",!kidWindow()||used.k||kidChance()===0||familyEvent("kid")))]);
+  if(active==='filhos')h+=s.children.map((c,i)=>tile('👶',c.n,c.a+' anos · Educação '+c.education,B('Educação ('+eur(1000*s.priceIndex)+')','educate('+i+')',c.a<6||c.a>=25||used['edu'+i]||s.m<1000*s.priceIndex))).join('')+'<p>'+(s.kids?s.kidAges.map(a=>a+' anos').join(', ')+'.':'Sem filhos.')+'</p>'+grid([tile('👶','Ter um filho',kidHint(),B('Tentar ter um filho',"love('kid')",!kidWindow()||used.k||kidChance()===0||familyEvent("kid")))]);
   return h;
 },
 car(){
@@ -1214,7 +1221,7 @@ function fillRules(){
 }
 function openRules(){fillRules();$('rulesModal').style.display='flex'}
 function renderTop(){
- const f=annualForecast(),job=s.job|| (s.pen?"Reformado":s.age>=18?"Desempregado":"Sem emprego"),relation=s.partner?(s.married?"Casado(a)":"Relação")+" · "+esc(s.partner.n):"Solteiro(a)",course=s.study?"A estudar "+COURSES[s.study.k].n:s.course!=="none"?COURSES[s.course].n:"Nenhum";
+ const f=annualForecast(),job=s.job|| (s.pen?"Reformado":s.age>=18?"Desempregado":"Sem emprego"),relation=s.partner?(s.married?"Casado(a)":"Relação")+" · "+esc(s.partner.n)+(s.partner.a!=null?" ("+s.partner.a+" anos)":""):"Solteiro(a)",course=s.study?"A estudar "+COURSES[s.study.k].n:s.course!=="none"?COURSES[s.course].n:"Nenhum";
   $('top').innerHTML=`<div class="profile-row"><div class="avatar">${ageFace(s.age)}</div><div class="profile-info"><input class="nm" value="${esc(s.name)}" maxlength="30" aria-label="Nome" onchange="updateName(this.value)"><div class="sub">${s.age} anos · ${esc(job)}${s.dead?" · Vida terminada":""}</div></div><button class="btn-icon" onclick="openRules()" aria-label="Ajuda e regras">⚙️</button></div>
    <div class="stat-list">${bar("Saúde",s.h,"#e5484d")}${bar("Felicidade",s.f,"#e8a23b")}${bar("Inteligência",s.i,"#5089dc")}</div>
    <div class="money-grid">${metric("Saldo",eur(s.m),s.m<0?"negative":"positive")}${metric("Património",eur(wealth()))}${metric("Rendimento/ano (est.)",eur(f.incomeTotal))}${metric("Despesas/ano (est.)",eur(f.expenseTotal))}</div>
